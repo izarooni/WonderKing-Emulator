@@ -27,7 +27,7 @@ public class PlayerCreateRequest extends PacketRequest {
 
     public static EndianWriter getCreatePlayer(Player player) {
         EndianWriter w = new EndianWriter();
-        w.writeShort(PacketOperations.Character_Create.Id);
+        w.writeShort(PacketOperations.CharacterCreate.Id);
         w.write(0);
         LoginPacketCreator.encodePlayerSelect(w, player);
         return w;
@@ -41,7 +41,7 @@ public class PlayerCreateRequest extends PacketRequest {
      */
     public static EndianWriter getCreatePlayerFailed() {
         EndianWriter w = new EndianWriter();
-        w.writeShort(PacketOperations.Character_Create.Id);
+        w.writeShort(PacketOperations.CharacterCreate.Id);
         w.write(2);
         return w;
     }

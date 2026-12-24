@@ -33,11 +33,11 @@ public class WarehouseAddRequest extends WarehouseRequest {
     @Override
     EndianWriter handle(Player player, Warehouse warehouse) {
         if (!warehouse.deposit(player, inventory, inventorySlot, itemID, quantity, slot)) return null;
-        return WarehousePackets.getItemResult(PacketOperations.Warehouse_Add_Item, player, warehouse, inventory, inventorySlot, slot);
+        return WarehousePackets.getItemResult(PacketOperations.WarehouseAddItem, player, warehouse, inventory, inventorySlot, slot);
     }
 
     @Override
     EndianWriter getFailed() {
-        return WarehousePackets.getItemFailed(PacketOperations.Warehouse_Add_Item);
+        return WarehousePackets.getItemFailed(PacketOperations.WarehouseAddItem);
     }
 }

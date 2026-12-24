@@ -8,7 +8,7 @@ import java.util.Collection;
 
 class FriendPackets {
 
-    // results of Buddy_Response [004C7040]; the text of the client is in quotes
+    // results of BuddyResponse [004C7040]; the text of the client is in quotes
     static final int Accepted = 0; // "is now your friend."
     static final int RefusesAll = 1; // "refuses to be friends with anyone."
     static final int Refused = 2; // "has refused to be your friend."
@@ -16,7 +16,7 @@ class FriendPackets {
     static final int AlreadyFriend = 4; // "is already your friend."
     static final int ListFull = 5; // "Your friends list is full."
 
-    // results of Player_Whisper [004C60C0] and Talk_To [004C7710]
+    // results of PlayerWhisper [004C60C0] and TalkTo [004C7710]
     static final int Delivered = 0;
     static final int Offline = 1; // "Not connected"
     static final int RefusesWhispers = 2; // "Refusing to listen to whispers"
@@ -55,14 +55,14 @@ class FriendPackets {
 
     // [004C6FA0]
     static EndianWriter getRequest(String name) {
-        EndianWriter w = create(PacketOperations.Buddy_Request, 20);
+        EndianWriter w = create(PacketOperations.BuddyRequest, 20);
         w.writeAsciiString(name, NameLength);
         return w;
     }
 
     // [004C7040]
     static EndianWriter getResult(int result, String name) {
-        EndianWriter w = create(PacketOperations.Buddy_Response, 21);
+        EndianWriter w = create(PacketOperations.BuddyResponse, 21);
         w.write(result); // 0
         w.writeAsciiString(name, NameLength); // 1
         return w;
@@ -74,7 +74,7 @@ class FriendPackets {
      */
     // [004C7260]
     static EndianWriter getList(Collection<Friend> friends) {
-        EndianWriter w = create(PacketOperations.Buddy_List, 1 + 23 * friends.size());
+        EndianWriter w = create(PacketOperations.BuddyList, 1 + 23 * friends.size());
         w.write(friends.size());
         for (Friend f : friends) {
             w.write(f.slot); // 0
@@ -90,7 +90,7 @@ class FriendPackets {
      */
     // [004C7390]
     static EndianWriter getDelete(int slot) {
-        EndianWriter w = create(PacketOperations.Buddy_Delete, 1);
+        EndianWriter w = create(PacketOperations.BuddyDelete, 1);
         w.write(slot);
         return w;
     }
@@ -125,7 +125,7 @@ class FriendPackets {
 
     // [004C60C0]
     static EndianWriter getWhisper(String sender, String text) {
-        EndianWriter w = create(PacketOperations.Player_Whisper, 22 + text.length());
+        EndianWriter w = create(PacketOperations.PlayerWhisper, 22 + text.length());
         w.write(Delivered); // 0
         w.writeAsciiString(sender, NameLength); // 1
         w.write(text.length()); // 21
@@ -135,7 +135,7 @@ class FriendPackets {
 
     // [004C7710]
     static EndianWriter getTalk(String sender, String text, int kind) {
-        EndianWriter w = create(PacketOperations.Talk_To, 23 + text.length());
+        EndianWriter w = create(PacketOperations.TalkTo, 23 + text.length());
         w.write(Delivered); // 0
         w.writeAsciiString(sender, NameLength); // 1
         w.write(text.length()); // 21
@@ -153,7 +153,7 @@ class FriendPackets {
 
     // [004C4310]
     static EndianWriter getGameOptions(byte[] options) {
-        EndianWriter w = create(PacketOperations.Game_Options, GameOptions.Size);
+        EndianWriter w = create(PacketOperations.GameOptions, GameOptions.Size);
         w.write(options);
         return w;
     }

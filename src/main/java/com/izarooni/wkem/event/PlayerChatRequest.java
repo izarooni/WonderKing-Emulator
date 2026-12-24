@@ -17,7 +17,7 @@ public class PlayerChatRequest extends PacketRequest {
 
     public static EndianWriter getChatText(short playerID, String text) {
         EndianWriter w = new EndianWriter(5 + text.length());
-        w.writeShort(PacketOperations.Player_Chat.Id);
+        w.writeShort(PacketOperations.PlayerChat.Id);
         w.write(text.length());
         w.writeShort(playerID);
         w.writeAsciiString(text);

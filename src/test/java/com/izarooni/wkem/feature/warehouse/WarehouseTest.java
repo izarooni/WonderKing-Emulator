@@ -85,8 +85,8 @@ public class WarehouseTest {
         request.setUser(player.getUser());
         if (request.process(new EndianReader(body))) request.run();
         check(!session.sent.isEmpty(), "no answer to " + opcode);
-        PacketOperations op = opcode == 101 ? PacketOperations.Warehouse_Add_Item : opcode == 102 ? PacketOperations.Warehouse_Remove_Item
-                : opcode == 103 ? PacketOperations.Unk0x0067 : PacketOperations.Warehouse_Move_Item;
+        PacketOperations op = opcode == 101 ? PacketOperations.WarehouseAddItem : opcode == 102 ? PacketOperations.WarehouseRemoveItem
+                : opcode == 103 ? PacketOperations.Unk0x0067 : PacketOperations.WarehouseMoveItem;
         return body(session.sent.removeLast(), op, -1);
     }
 
@@ -188,7 +188,7 @@ public class WarehouseTest {
             Trunk.migrate(con); // idempotent
         }
         Features.init();
-        for (PacketOperations op : new PacketOperations[]{PacketOperations.Warehouse_Add_Item, PacketOperations.Warehouse_Remove_Item, PacketOperations.Unk0x0067, PacketOperations.Warehouse_Move_Item}) {
+        for (PacketOperations op : new PacketOperations[]{PacketOperations.WarehouseAddItem, PacketOperations.WarehouseRemoveItem, PacketOperations.Unk0x0067, PacketOperations.WarehouseMoveItem}) {
             check(op.handler != null && PacketOperations.handlerOf(op.Id) == op.handler, "handler of " + op);
         }
         for (short i = 1; i < 6000 && potion2 == 0; i++) {
@@ -228,7 +228,7 @@ public class WarehouseTest {
         check(p.getStorage().get(StorageType.Warehouse).getBags() == 2, "bags as the inventory feature reads them");
         check(w.deposit(p, 1, 5, potion, 3, 25), "deposit");
         check(w.depositMoney(p, 600), "deposit money");
-        ByteBuffer b = body(GamePacketCreator.getPlayerInfo(p).array(), PacketOperations.Game_Enter, -1);
+        ByteBuffer b = body(GamePacketCreator.getPlayerInfo(p).array(), PacketOperations.GameEnter, -1);
         check(b.get(0) == 0 && b.get(1) == 1 && b.get(736) == 1 && b.get(737) == 1, "bag counts");
         check(b.getShort(738 + 3 * 2) == Sword && b.getShort(738 + 40 + 3 * 2) == 1, "equip bag");
         check(b.getShort(1038 + 5 * 2) == potion && b.getShort(1038 + 40 + 5 * 2) == 4, "item bag");
@@ -240,7 +240,7 @@ public class WarehouseTest {
         check(b.get(at + 4) == 0 && b.get(at + 5) == 0 && b.limit() == at + 6, "skills, hotkeys and end");
 
         WarehouseFeature.unlockedByDefault = false;
-        b = body(GamePacketCreator.getPlayerInfo(p).array(), PacketOperations.Game_Enter, -1);
+        b = body(GamePacketCreator.getPlayerInfo(p).array(), PacketOperations.GameEnter, -1);
         check(b.get(1338) == 0 && b.limit() == 1341, "locked");
         check(open(p) == null || open(p) == w, "");
         Player q = login(3);
@@ -250,7 +250,7 @@ public class WarehouseTest {
         body(s.sent.poll(), PacketOperations.Unk0x00B0, 0);
         b = body(s.sent.poll(), PacketOperations.Unk0x010D, 3);
         check(b.get(0) == 1 && b.get(1) == 1 && b.get(2) == 1, "bag counts");
-        b = body(s.sent.poll(), PacketOperations.Warehouse_Add_Item, 4 + 320);
+        b = body(s.sent.poll(), PacketOperations.WarehouseAddItem, 4 + 320);
         check(b.get(0) == 0 && b.get(2) == 0 && b.get(3) == 20 && b.get(4 + 16 * 19) == 19, "bag");
         body(s.sent.poll(), PacketOperations.Unk0x0067, 9);
         check(open(q) != null, "unlocked");
@@ -416,7 +416,7 @@ public class WarehouseTest {
 
     private static int countLoaded(Player p) {
         // without opening it
-        ByteBuffer b = body(GamePacketCreator.getPlayerInfo(p).array(), PacketOperations.Game_Enter, -1);
+        ByteBuffer b = body(GamePacketCreator.getPlayerInfo(p).array(), PacketOperations.GameEnter, -1);
         int n = 0;
         for (int i = 0; i < 20; i++) n += b.getShort(1339 + 40 + i * 2);
         return n;

@@ -29,7 +29,7 @@ public class PlayerMapTransferRequest extends PacketRequest {
 
         if (player == null) return;
         if (!MapTransfers.usePortal(player, mapID)) {
-            user.sendPacket(MapPackets.getFailed(PacketOperations.Map_Transfer));
+            user.sendPacket(MapPackets.getFailed(PacketOperations.MapTransfer));
         }
     }
 }

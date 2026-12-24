@@ -40,7 +40,7 @@ public class PlayerAttackRequest extends PacketRequest {
         Map map = player.getMap();
 
         EndianWriter w = new EndianWriter();
-        w.writeShort(PacketOperations.Player_Attack.Id);
+        w.writeShort(PacketOperations.PlayerAttack.Id);
         w.writeShort(player.getId());
         w.writeShort(n_0); // not used?
         w.writeShort(b); // dword_9850C0[dwPlayer] + 41024

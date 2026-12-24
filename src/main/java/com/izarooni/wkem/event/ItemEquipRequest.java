@@ -42,7 +42,7 @@ public class ItemEquipRequest extends PacketRequest {
             Item item = PlayerItems.find(inventory, slot, itemID);
             if (item == null || item.getTemplate().slotNo != slotNo
                     || !EquipRules.canEquip(player, item.getTemplate(), equipped)) {
-                getUser().sendPacket(InventoryPackets.getFailed(PacketOperations.Item_Equip));
+                getUser().sendPacket(InventoryPackets.getFailed(PacketOperations.ItemEquip));
                 return;
             }
             Item previous = equipped.getItem(slotNo);

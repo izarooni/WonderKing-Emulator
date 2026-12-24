@@ -12,7 +12,7 @@ import java.util.List;
  */
 public class SkillPacketCreator {
 
-    /** target types of Skill_Effect */
+    /** target types of SkillEffect */
     static final int TargetPlayer = 0, TargetNpc = 1;
 
     private SkillPacketCreator() {
@@ -69,7 +69,7 @@ public class SkillPacketCreator {
     // [004C4010]
     public static EndianWriter getSkillLearned(int skillID, int level, int skillPoints) {
         EndianWriter w = new EndianWriter(8);
-        w.writeShort(PacketOperations.Skill_Point.Id);
+        w.writeShort(PacketOperations.SkillPoint.Id);
         w.write(0); // 0
         w.writeShort(skillID); // 1
         w.write(level); // 3
@@ -78,7 +78,7 @@ public class SkillPacketCreator {
     }
 
     /**
-     * Skill_Point, Equip_Arrows, Unequip_Arrows and Unk0x0046 begin with a byte that isn't 0 when refused
+     * SkillPoint, EquipArrows, UnequipArrows and Unk0x0046 begin with a byte that isn't 0 when refused
      */
     // [004C4010] [004C3D60] [004C3E40] [004C3F10]
     public static EndianWriter getFailed(PacketOperations op) {
@@ -91,7 +91,7 @@ public class SkillPacketCreator {
     // [00441790]
     public static EndianWriter getSkillPoints(int skillPoints) {
         EndianWriter w = new EndianWriter(7);
-        w.writeShort(PacketOperations.Dev_Command.Id);
+        w.writeShort(PacketOperations.DevCommand.Id);
         w.write(3); // 0
         w.writeInt(skillPoints); // 1
         return w;
@@ -100,7 +100,7 @@ public class SkillPacketCreator {
     // [00441790]
     public static EndianWriter getSkillsCleared() {
         EndianWriter w = new EndianWriter(7);
-        w.writeShort(PacketOperations.Dev_Command.Id);
+        w.writeShort(PacketOperations.DevCommand.Id);
         w.write(10); // 0
         w.writeInt(0); // 1
         return w;
@@ -109,7 +109,7 @@ public class SkillPacketCreator {
     // [004C3D60]
     static EndianWriter getHotkeySet(int slot, SkillBook.Hotkey hotkey) {
         EndianWriter w = new EndianWriter(7);
-        w.writeShort(PacketOperations.Equip_Arrows.Id);
+        w.writeShort(PacketOperations.EquipArrows.Id);
         w.write(0); // 0
         w.write(slot); // 1
         w.writeShort(hotkey.id); // 2
@@ -120,7 +120,7 @@ public class SkillPacketCreator {
     // [004C3E40]
     static EndianWriter getHotkeyCleared(int slot) {
         EndianWriter w = new EndianWriter(4);
-        w.writeShort(PacketOperations.Unequip_Arrows.Id);
+        w.writeShort(PacketOperations.UnequipArrows.Id);
         w.write(0); // 0
         w.write(slot); // 1
         return w;
@@ -176,7 +176,7 @@ public class SkillPacketCreator {
     // [004404A0]
     public static EndianWriter getSkillCast(Player player, int skillID, int level, int direction, int x, int y) {
         EndianWriter w = new EndianWriter(26);
-        w.writeShort(PacketOperations.Player_Skill_Attack.Id);
+        w.writeShort(PacketOperations.PlayerSkillAttack.Id);
         w.writeShort(0); // 0 - not used by the client
         w.writeShort(player.getId()); // 2
         w.writeShort(skillID); // 4
@@ -197,7 +197,7 @@ public class SkillPacketCreator {
     static EndianWriter getSkillEffect(int targetType, int casterID, int targetID, int skillID, int level,
                                        int x, int y, float walkSpeed, float jumpSpeed) {
         EndianWriter w = new EndianWriter(28);
-        w.writeShort(PacketOperations.Skill_Effect.Id);
+        w.writeShort(PacketOperations.SkillEffect.Id);
         w.write(targetType); // 0
         w.writeShort(casterID); // 1
         w.writeShort(targetID); // 3

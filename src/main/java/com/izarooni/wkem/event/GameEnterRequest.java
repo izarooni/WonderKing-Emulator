@@ -98,7 +98,7 @@ public class GameEnterRequest extends PacketRequest {
         Channel channel = user.getChannel();
         channel.getPlayers().put(selectedPlayer.getId(), selectedPlayer);
         channel.getMap(selectedPlayer.getMapId()).addEntity(selectedPlayer);
-        // must be last: the client discards other packets until it has all parts of Game_Enter [00450900]
+        // must be last: the client discards other packets until it has all parts of GameEnter [00450900]
         Features.onGameEnter(selectedPlayer);
     }
 }

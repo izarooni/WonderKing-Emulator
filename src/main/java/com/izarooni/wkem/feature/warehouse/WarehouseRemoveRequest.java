@@ -33,11 +33,11 @@ public class WarehouseRemoveRequest extends WarehouseRequest {
     @Override
     EndianWriter handle(Player player, Warehouse warehouse) {
         if (!warehouse.withdraw(player, slot, itemID, quantity, inventory, inventorySlot)) return null;
-        return WarehousePackets.getItemResult(PacketOperations.Warehouse_Remove_Item, player, warehouse, inventory, inventorySlot, slot);
+        return WarehousePackets.getItemResult(PacketOperations.WarehouseRemoveItem, player, warehouse, inventory, inventorySlot, slot);
     }
 
     @Override
     EndianWriter getFailed() {
-        return WarehousePackets.getItemFailed(PacketOperations.Warehouse_Remove_Item);
+        return WarehousePackets.getItemFailed(PacketOperations.WarehouseRemoveItem);
     }
 }

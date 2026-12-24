@@ -109,7 +109,7 @@ public class Map implements PacketAnnouncer, Disposable {
     public void addEntity(Entity entity) {
         if (entity instanceof Player) {
             Player player = (Player) entity;
-            enter(player, player.getMap() == null ? PacketOperations.Game_Enter : PacketOperations.Map_Transfer);
+            enter(player, player.getMap() == null ? PacketOperations.GameEnter : PacketOperations.MapTransfer);
         } else if (entity instanceof Npc) {
             addNpc((Npc) entity);
         }

@@ -75,7 +75,7 @@ class GuildPackets {
 
     // [004C8D30]
     static EndianWriter getData(Guild guild) {
-        EndianWriter w = create(PacketOperations.Guild_Data, 2 + MaxNotice + guild.members.size() * 38);
+        EndianWriter w = create(PacketOperations.GuildData, 2 + MaxNotice + guild.members.size() * 38);
         w.write(guild.notice.length() + 1);
         w.writeAsciiString(guild.notice, guild.notice.length() + 1); // the client doesn't clear the previous one
         w.write(guild.members.size());
@@ -216,7 +216,7 @@ class GuildPackets {
 
     // [004CA700]
     static EndianWriter getOnline(GuildMember m, boolean online) {
-        EndianWriter w = create(PacketOperations.Guild_Member_Status, 21);
+        EndianWriter w = create(PacketOperations.GuildMemberStatus, 21);
         w.write(online ? 0 : 1);
         w.writeAsciiString(m.name, NameSize);
         return w;
@@ -279,7 +279,7 @@ class GuildPackets {
      */
     // [004D7FC0]
     static EndianWriter getCharacterGuilds(List<Player> players) {
-        EndianWriter w = create(PacketOperations.Character_Guild, 1 + players.size() * 18);
+        EndianWriter w = create(PacketOperations.CharacterGuild, 1 + players.size() * 18);
         w.write(players.size());
         for (Player player : players) {
             w.write(player.getLoginPosition());

@@ -26,11 +26,11 @@ public class WhisperRequest extends PacketRequest {
         Player player = getUser().getPlayer();
         Player target = Friends.findOnline(name);
         if (target == null) {
-            getUser().sendPacket(FriendPackets.getUndelivered(PacketOperations.Player_Whisper, FriendPackets.Offline, name));
+            getUser().sendPacket(FriendPackets.getUndelivered(PacketOperations.PlayerWhisper, FriendPackets.Offline, name));
             return;
         }
         if (target != player && GameOptions.isRefused(target, GameOptions.RefuseWhispers)) {
-            getUser().sendPacket(FriendPackets.getUndelivered(PacketOperations.Player_Whisper, FriendPackets.RefusesWhispers, target.getUsername()));
+            getUser().sendPacket(FriendPackets.getUndelivered(PacketOperations.PlayerWhisper, FriendPackets.RefusesWhispers, target.getUsername()));
             return;
         }
         EndianWriter w = FriendPackets.getWhisper(player.getUsername(), text);

@@ -33,8 +33,8 @@ public class JobsFeature implements Feature {
         ItemStats.load();
 
         PacketOperations.Unk0x0043.handler = StatPointRequest.class; // 67
-        PacketOperations.Job_Change_ID.handler = JobChangeRequest.class; // 143
-        PacketOperations.Character_Info_To_Server.handler = StatReportRequest.class; // 425
+        PacketOperations.JobChangeId.handler = JobChangeRequest.class; // 143
+        PacketOperations.CharacterInfoToServer.handler = StatReportRequest.class; // 425
 
         Commands.register("level", "<1-" + ExpTable.MaxLevel + ">", (player, args) -> {
             int level = Integer.parseInt(args[0]);

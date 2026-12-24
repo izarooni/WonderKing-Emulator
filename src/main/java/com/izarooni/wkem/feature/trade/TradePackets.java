@@ -21,7 +21,7 @@ class TradePackets {
     // [004C45A0] 5 bytes; both players must be in the map of the receiver
     static EndianWriter getRequest(Player from, Player to) {
         EndianWriter w = new EndianWriter(7);
-        w.writeShort(PacketOperations.Trade_Request.Id);
+        w.writeShort(PacketOperations.TradeRequest.Id);
         w.write(0); // 0
         w.writeShort(from.getId()); // 1
         w.writeShort(to.getId()); // 3
@@ -35,7 +35,7 @@ class TradePackets {
     // [004C45A0] 6 bytes
     static EndianWriter getAnswer(Player from, Player to, boolean accepted) {
         EndianWriter w = new EndianWriter(8);
-        w.writeShort(PacketOperations.Trade_Request.Id);
+        w.writeShort(PacketOperations.TradeRequest.Id);
         w.write(1); // 0
         w.write(accepted ? 0 : 1); // 1 - "has refused to trade with you."
         w.writeShort(from.getId()); // 2 - not used
@@ -46,7 +46,7 @@ class TradePackets {
     // [004C45A0] 1 byte
     static EndianWriter getRequestFailed(int result) {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.Trade_Request.Id);
+        w.writeShort(PacketOperations.TradeRequest.Id);
         w.write(result);
         return w;
     }
@@ -57,7 +57,7 @@ class TradePackets {
     // [004C4860] [0051F980] 21 bytes
     static EndianWriter getItem(Player owner, int slot, TradeOffer.Entry entry) {
         EndianWriter w = new EndianWriter(23);
-        w.writeShort(PacketOperations.Trade_Offer.Id);
+        w.writeShort(PacketOperations.TradeOffer.Id);
         w.write(0); // 0
         w.writeShort(owner.getId()); // 1
         w.write(slot); // 3 - 0 to 7
@@ -72,7 +72,7 @@ class TradePackets {
     // [004C4860] [0051FAB0] 8 bytes
     static EndianWriter getZed(Player owner, int zed) {
         EndianWriter w = new EndianWriter(10);
-        w.writeShort(PacketOperations.Trade_Offer.Id);
+        w.writeShort(PacketOperations.TradeOffer.Id);
         w.write(0); // 0
         w.writeShort(owner.getId()); // 1
         w.write(TradeOffer.ZedSlot); // 3
@@ -86,7 +86,7 @@ class TradePackets {
     // [004C4860] 1 byte
     static EndianWriter getPartnerFull() {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.Trade_Offer.Id);
+        w.writeShort(PacketOperations.TradeOffer.Id);
         w.write(1); // 0
         return w;
     }
@@ -97,7 +97,7 @@ class TradePackets {
     // [004C4940] 1 byte
     static EndianWriter getPartnerConfirmed() {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.Trade_Confirm.Id);
+        w.writeShort(PacketOperations.TradeConfirm.Id);
         w.write(0); // 0 - 1: not confirmed
         return w;
     }
@@ -109,7 +109,7 @@ class TradePackets {
     // [004C4960] 7 bytes + 300 per bag
     static EndianWriter getCompleted(Player player) {
         EndianWriter w = new EndianWriter(9 + 300 * 2);
-        w.writeShort(PacketOperations.Trade_Result.Id);
+        w.writeShort(PacketOperations.TradeResult.Id);
         w.write(0); // 0
         w.write(player.getStorage().get(StorageType.Equip).getBags()); // 1
         w.write(player.getStorage().get(StorageType.Item).getBags()); // 2
@@ -125,7 +125,7 @@ class TradePackets {
     // [004C4960] 1 byte
     static EndianWriter getCancelled() {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.Trade_Result.Id);
+        w.writeShort(PacketOperations.TradeResult.Id);
         w.write(1); // 0
         return w;
     }

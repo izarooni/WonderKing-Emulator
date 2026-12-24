@@ -64,7 +64,7 @@ class QuestPacketCreator {
     static EndianWriter getQuestMarks(List<State> active, boolean[] killsDone) {
         // 1 + 4 * count bytes
         EndianWriter w = new EndianWriter(3 + 4 * active.size());
-        w.writeShort(PacketOperations.Quest_Data.Id);
+        w.writeShort(PacketOperations.QuestData.Id);
         w.write(active.size());
         for (int i = 0; i < active.size(); i++) {
             w.writeShort(active.get(i).questID); // 0

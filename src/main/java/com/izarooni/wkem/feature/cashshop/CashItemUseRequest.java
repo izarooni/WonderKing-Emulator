@@ -44,7 +44,7 @@ public class CashItemUseRequest extends PacketRequest {
             return result;
         });
         if (status != Ok) {
-            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.Cash_ItemUse, status));
+            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.CashItemUse, status));
         }
     }
 }

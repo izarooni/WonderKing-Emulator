@@ -20,7 +20,7 @@ public class PlayerReviveRequest extends PacketRequest {
     public void run() {
         Player player = getUser().getPlayer();
         if (player != null && !MapTransfers.revive(player)) {
-            getUser().sendPacket(MapPackets.getFailed(PacketOperations.Player_Revive));
+            getUser().sendPacket(MapPackets.getFailed(PacketOperations.PlayerRevive));
         }
     }
 }

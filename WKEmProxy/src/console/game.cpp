@@ -92,7 +92,7 @@ namespace {
     void recordReceived(const char* channel, int opcode, int size) {
         auto body = read<uint32_t>(kPacket);
         record(false, injecting ? "injected" : channel, opcode, body, size);
-        if (opcode == 61 && size >= 3) { // Player_Chat: u8 length, u16 character id, text [00448EB0]
+        if (opcode == 61 && size >= 3) { // PlayerChat: u8 length, u16 character id, text [00448EB0]
             int length = read<uint8_t>(body);
             if (length > size - 3) length = size - 3;
             logLine("[chat] %s", readText(body + 3, length).c_str());
@@ -221,7 +221,7 @@ const std::vector<game::Hook>& game::hooks() { return installed; }
 bool game::available() { return ready; }
 
 const std::vector<game::PlayerField>& game::playerFields() {
-    // offsets in the player object, filled from Game_Enter by sub_4454C0 [004454C0]
+    // offsets in the player object, filled from GameEnter by sub_4454C0 [004454C0]
     static const std::vector<PlayerField> fields = {
         {"level", 46820},
         {"job1", 46828}, {"job2", 46832}, {"job3", 46836}, {"job4", 46840},
@@ -244,7 +244,7 @@ game::Player game::player() {
     p.name = readText(kCharacterName, 20);
     p.characterId = read<int>(kCharacterId);
     p.mapId = read<uint16_t>(kMapId);
-    p.x = read<float>(object + 188); // what Player_Move sends [0043F890]
+    p.x = read<float>(object + 188); // what PlayerMove sends [0043F890]
     p.y = read<float>(object + 192);
     for (const PlayerField& f : playerFields()) p.fields.push_back(read<int>(object + f.offset));
     return p;

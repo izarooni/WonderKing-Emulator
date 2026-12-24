@@ -57,7 +57,7 @@ public class TalkRequest extends PacketRequest {
                 : FriendPackets.Delivered;
         if (result != FriendPackets.Delivered) {
             // whoever closes the window doesn't need to know
-            if (message) getUser().sendPacket(FriendPackets.getUndelivered(PacketOperations.Talk_To, result, name));
+            if (message) getUser().sendPacket(FriendPackets.getUndelivered(PacketOperations.TalkTo, result, name));
             return;
         }
         EndianWriter w = FriendPackets.getTalk(player.getUsername(), text, kind);

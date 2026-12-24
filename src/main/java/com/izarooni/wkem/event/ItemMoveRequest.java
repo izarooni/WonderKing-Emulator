@@ -41,7 +41,7 @@ public class ItemMoveRequest extends PacketRequest {
             boolean valid = srcTab == dstTab && (srcTab == 0 || srcTab == 1) && dst < storage.getCapacity();
             Item item = valid ? PlayerItems.find(storage, src, itemID) : null;
             if (item == null) {
-                getUser().sendPacket(InventoryPackets.getFailed(PacketOperations.Item_Move));
+                getUser().sendPacket(InventoryPackets.getFailed(PacketOperations.ItemMove));
                 return;
             }
             if (src != dst) move(storage, item);

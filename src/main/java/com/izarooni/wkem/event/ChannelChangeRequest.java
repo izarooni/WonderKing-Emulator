@@ -35,7 +35,7 @@ public class ChannelChangeRequest extends PacketRequest {
 
         List<Channel> channels = Backbone.getServers().get(ch.getServerId()).getChannels();
         if (channelID < 0 || channelID >= channels.size() || player.getMap() == null) {
-            user.sendPacket(MapPackets.getFailed(PacketOperations.Channel_Change));
+            user.sendPacket(MapPackets.getFailed(PacketOperations.ChannelChange));
             return;
         }
         Channel channel = channels.get(channelID);
@@ -44,6 +44,6 @@ public class ChannelChangeRequest extends PacketRequest {
         channel.getPlayers().put(player.getId(), player); // first, or friends and guilds could see them offline
         ch.getPlayers().remove(player.getId(), player);
         user.setChannel(channel);
-        newMap.enter(player, PacketOperations.Channel_Change); // respawn character in new channel map instance
+        newMap.enter(player, PacketOperations.ChannelChange); // respawn character in new channel map instance
     }
 }

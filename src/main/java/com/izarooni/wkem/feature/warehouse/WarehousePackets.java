@@ -81,7 +81,7 @@ class WarehousePackets {
      */
     // [004C4ED0] [004C5190]
     static EndianWriter getItemResult(PacketOperations op, Player player, Warehouse warehouse, int inventory, int inventorySlot, int slot) {
-        if (op != PacketOperations.Warehouse_Add_Item && op != PacketOperations.Warehouse_Remove_Item)
+        if (op != PacketOperations.WarehouseAddItem && op != PacketOperations.WarehouseRemoveItem)
             throw new IllegalArgumentException();
         EndianWriter w = new EndianWriter(38);
         w.writeShort(op.Id);
@@ -111,7 +111,7 @@ class WarehousePackets {
     // [004C4ED0]
     static EndianWriter getBag(Warehouse warehouse, int bag) {
         EndianWriter w = new EndianWriter(6 + Warehouse.SlotsPerBag * 16);
-        w.writeShort(PacketOperations.Warehouse_Add_Item.Id);
+        w.writeShort(PacketOperations.WarehouseAddItem.Id);
         w.write(0); // 0
         w.write(0); // 1
         w.write(0); // 2 - no inventory slots
@@ -151,7 +151,7 @@ class WarehousePackets {
     // [004CB3F0]
     static EndianWriter getMove(Warehouse warehouse, int source, int destination) {
         EndianWriter w = new EndianWriter(35);
-        w.writeShort(PacketOperations.Warehouse_Move_Item.Id);
+        w.writeShort(PacketOperations.WarehouseMoveItem.Id);
         w.write(1); // 0
         encodeItem(w, source, warehouse.getItem(source)); // 1
         encodeItem(w, destination, warehouse.getItem(destination)); // 17
@@ -164,7 +164,7 @@ class WarehousePackets {
     // [004CB3F0]
     static EndianWriter getMoveFailed() {
         EndianWriter w = new EndianWriter(35);
-        w.writeShort(PacketOperations.Warehouse_Move_Item.Id);
+        w.writeShort(PacketOperations.WarehouseMoveItem.Id);
         w.skip(33);
         return w;
     }

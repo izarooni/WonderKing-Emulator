@@ -23,7 +23,7 @@ public class PlayerNpcTalkRequest extends PacketRequest {
     // [004C4B00]
     public static EndianWriter getNpcQuests(short npcID, EnumMap<QuestMission.Status, HashSet<QuestMission>> quests) {
         EndianWriter w = new EndianWriter();
-        w.writeShort(PacketOperations.Npc_Talk.Id);
+        w.writeShort(PacketOperations.NpcTalk.Id);
         w.writeShort(npcID);
 
         HashSet<QuestMission> q = quests.get(QuestMission.Status.Complete);

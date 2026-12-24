@@ -13,9 +13,9 @@ public class TradeFeature implements Feature {
     @Override
     public void init() throws Exception {
         TradeRules.load();
-        PacketOperations.Trade_Request.handler = TradeRequest.class;
-        PacketOperations.Trade_Offer.handler = TradeOfferRequest.class;
-        PacketOperations.Trade_Confirm.handler = TradeConfirmRequest.class;
+        PacketOperations.TradeRequest.handler = TradeRequest.class;
+        PacketOperations.TradeOffer.handler = TradeOfferRequest.class;
+        PacketOperations.TradeConfirm.handler = TradeConfirmRequest.class;
 
         Commands.register("trade", "trade [info | with <name> | cancel | refuse | allow]", TradeFeature::runCommand);
     }

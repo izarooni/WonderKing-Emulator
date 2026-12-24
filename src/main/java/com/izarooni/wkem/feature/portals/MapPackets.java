@@ -14,10 +14,10 @@ import java.util.stream.Collectors;
 /**
  * The packets that move the local player into a map. Four operations share the same steps:
  * <ul>
- *     <li>{@link PacketOperations#Game_Enter} [00446B10] first map after login; creates the local player</li>
- *     <li>{@link PacketOperations#Map_Transfer} [00455320] keeps the local player and only moves it</li>
- *     <li>{@link PacketOperations#Player_Revive} [00440F50] as above and ends the death state</li>
- *     <li>{@link PacketOperations#Channel_Change} [00442760]</li>
+ *     <li>{@link PacketOperations#GameEnter} [00446B10] first map after login; creates the local player</li>
+ *     <li>{@link PacketOperations#MapTransfer} [00455320] keeps the local player and only moves it</li>
+ *     <li>{@link PacketOperations#PlayerRevive} [00440F50] as above and ends the death state</li>
+ *     <li>{@link PacketOperations#ChannelChange} [00442760]</li>
  * </ul>
  * The client only stores the lists of steps 2 to 4 and loads the map about half a second after step 5. Until then
  * it queues other packets [00450900], but every one of these four operations with a body of more than 2 bytes
@@ -35,8 +35,8 @@ public class MapPackets {
     }
 
     /**
-     * "You cannot move." for Map_Transfer, "You cannot teleport." for Player_Revive. The client doesn't send any
-     * movement after using a portal until it gets this or step 5 of a Map_Transfer.
+     * "You cannot move." for MapTransfer, "You cannot teleport." for PlayerRevive. The client doesn't send any
+     * movement after using a portal until it gets this or step 5 of a MapTransfer.
      */
     // [00455320] other codes show "Index 60 Error"
     public static EndianWriter getFailed(PacketOperations op) {
@@ -52,7 +52,7 @@ public class MapPackets {
     public static List<EndianWriter> getEnterMap(PacketOperations op, Player player, Map map) {
         // The receiving player must be in the list, it's the only thing that marks the local player as being in the map
         // [0044F650]. Without the mark the client never assigns its attacker id and every attack goes through monsters
-        // [00457620] [00454540]. The client ignores its own id in Player_Appear.
+        // [00457620] [00454540]. The client ignores its own id in PlayerAppear.
         List<Player> players = new ArrayList<>();
         players.add(player);
         map.getPlayers().values().stream().filter(p -> p.getId() != player.getId()).forEach(players::add);
@@ -75,12 +75,12 @@ public class MapPackets {
         w.writeShort(op.Id);
         w.write(0); // 0 - error code
         w.write(2); // 1 - step
-        if (op != PacketOperations.Game_Enter) { // step 1 of Game_Enter already has these
+        if (op != PacketOperations.GameEnter) { // step 1 of GameEnter already has these
             w.writeShort(map.getId()); // 2
             w.writeShort(player.getId()); // 4
             w.writeShort(player.getLocation().getX()); // 6
             w.writeShort(player.getLocation().getY()); // 8
-            if (op == PacketOperations.Player_Revive) {
+            if (op == PacketOperations.PlayerRevive) {
                 w.writeShort(player.getHp()); // 10
             }
         }

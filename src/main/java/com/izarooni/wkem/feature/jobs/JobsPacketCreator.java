@@ -17,7 +17,7 @@ public class JobsPacketCreator {
     // [00440AC0]
     public static EndianWriter getExpLevel(Player player, int gained) {
         EndianWriter w = new EndianWriter(14);
-        w.writeShort(PacketOperations.Player_EXP_Level.Id);
+        w.writeShort(PacketOperations.PlayerExpLevel.Id);
         w.writeShort(player.getLevel()); // 0
         w.writeInt(gained); // 2
         w.writeFloat(ExpTable.getPercent(player)); // 6
@@ -28,7 +28,7 @@ public class JobsPacketCreator {
     // [00449060]
     public static EndianWriter getLevelUpEffect(Player player) {
         EndianWriter w = new EndianWriter(4);
-        w.writeShort(PacketOperations.LevelUp_Effect.Id);
+        w.writeShort(PacketOperations.LevelUpEffect.Id);
         w.writeShort(player.getId());
         return w;
     }
@@ -36,7 +36,7 @@ public class JobsPacketCreator {
     // [00448BA0]
     public static EndianWriter getHpMp(Player player) {
         EndianWriter w = new EndianWriter(8);
-        w.writeShort(PacketOperations.Player_UpdateHPMP.Id);
+        w.writeShort(PacketOperations.PlayerUpdateHpMp.Id);
         w.writeShort(DynamicStats.limit(player.getHp())); // 0
         w.writeShort(DynamicStats.limit(player.getMp())); // 2
         w.writeShort(StatFormula.MaxFuel); // 4
@@ -63,7 +63,7 @@ public class JobsPacketCreator {
     // [004C6290]
     public static EndianWriter getJobChangeOffer(int stage) {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.Job_Change_IDRequest.Id);
+        w.writeShort(PacketOperations.JobChangeIdRequest.Id);
         w.write(stage);
         return w;
     }
@@ -76,7 +76,7 @@ public class JobsPacketCreator {
     // [004C6350]
     public static EndianWriter getJobChangeResult(int result) {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.Job_Change_ID.Id);
+        w.writeShort(PacketOperations.JobChangeId.Id);
         w.write(result);
         return w;
     }
@@ -87,7 +87,7 @@ public class JobsPacketCreator {
     // [004D02B0]
     public static EndianWriter getStatReportRequest() {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.Character_Info_To_Server.Id);
+        w.writeShort(PacketOperations.CharacterInfoToServer.Id);
         w.write(1);
         return w;
     }

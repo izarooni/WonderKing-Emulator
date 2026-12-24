@@ -173,10 +173,10 @@ class FakeBridgeTest(Base):
         self.assertEqual(1, len(self.client.connections), "the connection is reused")
 
     def test_opcodes_by_name(self):
-        for opcode in (61, "61", "0x3D", "player_chat"):
+        for opcode in (61, "61", "0x3D", "playerchat"):
             self.assertEqual(61, self.mcp.ok("client_send_packet", opcode=opcode, hex="")["echo"]["params"]["opcode"])
         self.assertIn("No opcode is called 'x'", self.mcp.call("client_send_packet", opcode="x", hex="")[0])
-        self.assertEqual([{"opcode": 61, "name": "Player_Chat", "handled": "PlayerChatRequest"}], self.mcp.ok("opcodes", query="61")["opcodes"])
+        self.assertEqual([{"opcode": 61, "name": "PlayerChat", "handled": "PlayerChatRequest"}], self.mcp.ok("opcodes", query="61")["opcodes"])
         self.assertGreater(len(self.mcp.ok("opcodes")["opcodes"]), 400)
 
     def test_bad_arguments(self):
@@ -198,9 +198,9 @@ class FakeBridgeTest(Base):
             {"seq": 2, "direction": "received", "opcode": 61, "name": "", "hex": "41"},
             {"seq": 3, "direction": "received", "opcode": 73, "name": "", "hex": " ".join(["41"] * 33)}], "next": 3}
         login, chat, restart = self.mcp.ok("client_get_packets")["packets"]
-        self.assertEqual("Game_Enter", login["name"])
+        self.assertEqual("GameEnter", login["name"])
         self.assertEqual(" ".join(["41"] * 20 + ["**"] * 32 + ["41"] * 8), login["hex"])
-        self.assertEqual(("Player_Chat", "41"), (chat["name"], chat["hex"]))
+        self.assertEqual(("PlayerChat", "41"), (chat["name"], chat["hex"]))
         self.assertEqual(" ".join(["41"] + ["**"] * 32), restart["hex"])
         self.server.answers["get_log"] = {"lines": [{"seq": 1, "text": "No handler for packet '106'\r\n6A 00"}, {"seq": 2, "text": "x"}]}
         lines = self.mcp.ok("server_get_log")["lines"]
@@ -291,7 +291,7 @@ class RealServerTest(Base):
         self.assertIn("zed", [c["name"] for c in mcp.ok("server_list_commands")["commands"]])
         self.assertEqual("server: No map has the id 99999", mcp.call("server_run_command", player="Guest", command="map 99999")[0])
         since = mcp.ok("server_get_log")["next"]
-        self.assertEqual({"sent": 5}, mcp.ok("server_send_packet", player="Guest", opcode="Dev_Command", hex="02 05 00 00 00"))
+        self.assertEqual({"sent": 5}, mcp.ok("server_send_packet", player="Guest", opcode="DevCommand", hex="02 05 00 00 00"))
         lines = mcp.ok("server_get_log", since=since)["lines"]
         self.assertTrue(any("bridge sent opcode 94" in x["text"] for x in lines), lines)
 

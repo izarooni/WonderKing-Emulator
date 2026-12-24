@@ -256,7 +256,7 @@ static void testGame(HWND window, const std::string& folder) {
             CHECK(tail);
         }
         Json sent = c.call("get_packets", "{\"direction\":\"sent\",\"opcode\":61}")["result"]["packets"];
-        CHECK(sent.items.size() == 1 && sent.items[0]["name"].text == "Player_Chat" && contains(sent.items[0]["hex"].text, "120700546573746572203a20"));
+        CHECK(sent.items.size() == 1 && sent.items[0]["name"].text == "PlayerChat" && contains(sent.items[0]["hex"].text, "120700546573746572203a20"));
 
         // opcode 64: u16 npc, i32 hp, i32 mp [00441360]
         CHECK(c.call("inject_packet", "{\"opcode\":64,\"hex\":\"0500 f4010000 0a000000\"}")["result"]["injected"].number == 1);

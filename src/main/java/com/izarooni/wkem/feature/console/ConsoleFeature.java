@@ -18,7 +18,7 @@ public class ConsoleFeature implements Feature {
 
     @Override
     public void init() {
-        PacketOperations.Dev_Command.handler = DevCommandRequest.class;
+        PacketOperations.DevCommand.handler = DevCommandRequest.class;
     }
 
     @Override

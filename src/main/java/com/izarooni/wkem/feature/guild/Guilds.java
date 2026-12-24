@@ -367,7 +367,7 @@ public class Guilds {
         synchronized (lock) {
             int result = !isValidName(name) ? GuildPackets.Error
                     : guilds.containsKey(name.toLowerCase()) ? GuildPackets.NameCheck_InUse : GuildPackets.Ok;
-            send(player, GuildPackets.getResult(PacketOperations.Guild_Name_Check, result));
+            send(player, GuildPackets.getResult(PacketOperations.GuildNameCheck, result));
         }
     }
 
@@ -400,7 +400,7 @@ public class Guilds {
                 return;
             }
         }
-        if (result != GuildPackets.Ok) send(player, GuildPackets.getResult(PacketOperations.Guild_Create, result));
+        if (result != GuildPackets.Ok) send(player, GuildPackets.getResult(PacketOperations.GuildCreate, result));
     }
 
     /**
@@ -430,7 +430,7 @@ public class Guilds {
         })) return false;
         synchronized (lock) {
             guilds.put(name.toLowerCase(), guild[0]);
-            send(player, GuildPackets.getResult(PacketOperations.Guild_Create, GuildPackets.Ok));
+            send(player, GuildPackets.getResult(PacketOperations.GuildCreate, GuildPackets.Ok));
             add(master[0], player);
         }
         LOGGER.info("{} created {}", player, guild[0]);

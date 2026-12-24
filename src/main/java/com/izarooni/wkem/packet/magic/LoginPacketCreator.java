@@ -43,7 +43,7 @@ public enum LoginPacketCreator {
     public static EndianWriter getLoginResponse(int r) {
         if (r > LoginResponse_NotMoreTries.Id) throw new IllegalArgumentException("invalid response");
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.Login_Response.Id);
+        w.writeShort(PacketOperations.LoginResponse.Id);
         w.write(r);
         return w;
     }
@@ -75,7 +75,7 @@ public enum LoginPacketCreator {
         Channel channel = user.getChannel();
 
         EndianWriter w = new EndianWriter();
-        w.writeShort(PacketOperations.Channel_Select.Id);
+        w.writeShort(PacketOperations.ChannelSelect.Id);
         w.write(0);
         w.writeAsciiString(channel.getAddress(), 16);
         w.writeShort(channel.getPort());
@@ -121,21 +121,21 @@ public enum LoginPacketCreator {
     public static EndianWriter getNameCheckResponse(int r) {
         if (r > NameCheckResponse_Incorrect.Id) throw new IllegalArgumentException("invalid response");
         EndianWriter w = new EndianWriter();
-        w.writeShort(PacketOperations.Character_Name_Check.Id);
+        w.writeShort(PacketOperations.CharacterNameCheck.Id);
         w.write(r);
         return w;
     }
 
     public static EndianWriter getDeletePlayer(byte loginPosition) {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.Character_Delete.Id);
+        w.writeShort(PacketOperations.CharacterDelete.Id);
         w.write(loginPosition);
         return w;
     }
 
     public static EndianWriter getSelectPlayer(User user) {
         EndianWriter w = new EndianWriter();
-        w.writeShort(PacketOperations.Character_Select.Id);
+        w.writeShort(PacketOperations.CharacterSelect.Id);
         w.write(0);
         w.writeAsciiString(user.getPassword(), 32);
         w.write(0);

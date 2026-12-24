@@ -35,7 +35,7 @@ public class ItemUseRequest extends PacketRequest {
             Storage storage = player.getStorage().get(StorageType.Item);
             Item item = tab == 1 ? PlayerItems.find(storage, slot, itemID) : null;
             if (item == null || !ItemUse.apply(player, item)) {
-                getUser().sendPacket(InventoryPackets.getFailed(PacketOperations.Inventory_Update));
+                getUser().sendPacket(InventoryPackets.getFailed(PacketOperations.InventoryUpdate));
                 return;
             }
             // the effect may have given or taken items

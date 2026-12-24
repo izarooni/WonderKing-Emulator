@@ -29,6 +29,6 @@ public class NoteDeleteRequest extends PacketRequest {
             getLogger().error("Failed to delete messages of {}", getUser().getPlayer(), e);
         }
         // the client asks for the page again [004CF260]
-        getUser().sendPacket(NotePackets.getResult(PacketOperations.Mail_Delete, ok ? 0 : 1));
+        getUser().sendPacket(NotePackets.getResult(PacketOperations.MailDelete, ok ? 0 : 1));
     }
 }

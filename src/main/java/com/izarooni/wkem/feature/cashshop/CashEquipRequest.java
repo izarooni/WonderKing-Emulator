@@ -31,7 +31,7 @@ public class CashEquipRequest extends PacketRequest {
     public void run() {
         int status = CashShop.execute(getUser().getPlayer(), this::equip);
         if (status != Ok) {
-            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.Cash_Equip, status));
+            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.CashEquip, status));
         }
     }
 

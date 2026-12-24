@@ -21,7 +21,7 @@ public class PlayerRestartRequest extends PacketRequest {
     public void run() {
         User user = getUser();
         EndianWriter w = new EndianWriter();
-        w.writeShort(PacketOperations.Player_Restart.Id);
+        w.writeShort(PacketOperations.PlayerRestart.Id);
         w.write(user.getChannel().getId());
         w.writeAsciiString(user.getPassword(), 32);
         user.sendPacket(w);

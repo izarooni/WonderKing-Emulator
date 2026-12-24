@@ -14,7 +14,7 @@ public class PlayerEmoteRequest extends PacketRequest {
 
     public static EndianWriter getPlayerEmote(short playerID, byte emote) {
         EndianWriter w = new EndianWriter(5);
-        w.writeShort(PacketOperations.Player_Emote.Id);
+        w.writeShort(PacketOperations.PlayerEmote.Id);
         w.write(emote);
         w.writeShort(playerID);
         return w;

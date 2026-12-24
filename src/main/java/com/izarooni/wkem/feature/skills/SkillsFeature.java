@@ -28,12 +28,12 @@ public class SkillsFeature implements Feature {
     public void init() throws Exception {
         LOGGER.info("{} skill templates cached", SkillFactory.load(new File("value", "basemagicdata.dat")));
 
-        PacketOperations.Skill_Point.handler = SkillLearnRequest.class;
-        PacketOperations.Player_Skill_Attack.handler = SkillCastRequest.class;
-        PacketOperations.Skill_Effect.handler = SkillEffectRequest.class;
+        PacketOperations.SkillPoint.handler = SkillLearnRequest.class;
+        PacketOperations.PlayerSkillAttack.handler = SkillCastRequest.class;
+        PacketOperations.SkillEffect.handler = SkillEffectRequest.class;
         PacketOperations.Unk0x0063.handler = SkillEffectEndRequest.class;
-        PacketOperations.Equip_Arrows.handler = HotkeyRequest.Set.class;
-        PacketOperations.Unequip_Arrows.handler = HotkeyRequest.Clear.class;
+        PacketOperations.EquipArrows.handler = HotkeyRequest.Set.class;
+        PacketOperations.UnequipArrows.handler = HotkeyRequest.Clear.class;
         PacketOperations.Unk0x0046.handler = HotkeyRequest.Swap.class;
         PacketOperations.Keyboard.handler = KeyboardRequest.class;
 

@@ -25,7 +25,7 @@ public class PlayerMoveRequest extends PacketRequest {
      */
     public static EndianWriter getPlayerMove(int playerID, short flag1, short flag2, int flag3, Vector2D location) {
         EndianWriter w = new EndianWriter(15);
-        w.writeShort(PacketOperations.Player_Move.Id);
+        w.writeShort(PacketOperations.PlayerMove.Id);
         w.writeShort(playerID);
         w.writeShort(flag1);
         w.writeShort(location.getX());

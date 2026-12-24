@@ -227,8 +227,8 @@ public class SkillsTest {
         equal(w.getShort(o + 6), 392, "second id");
         equal(o + 8, w.capacity(), "end of the packet");
 
-        equal(GamePacketCreator.getPlayerUpdateLocalStats(p).length(), 2 + 120, "Player_Update_Stats");
-        equal(GamePacketCreator.getPlayerAppear(p).length(), 2 + 160, "Player_Appear");
+        equal(GamePacketCreator.getPlayerUpdateLocalStats(p).length(), 2 + 120, "PlayerUpdateStats");
+        equal(GamePacketCreator.getPlayerAppear(p).length(), 2 + 160, "PlayerAppear");
     }
 
     private static void learning() throws Exception {
@@ -286,7 +286,7 @@ public class SkillsTest {
         equal(q.getMaxHp(), hp + 11, "maximum hp");
         q.recalculate();
         equal(q.getMaxHp(), hp + 11, "bonus isn't added twice");
-        equal(session(q).last(59).getShort(16), hp + 11, "maximum hp in Player_Update_Stats");
+        equal(session(q).last(59).getShort(16), hp + 11, "maximum hp in PlayerUpdateStats");
         request(q, 72, s(WeaponMastery));
         equal(q.getDynamicStats().getMaxWeaponAttack(), attack + 4, "weapon mastery");
         Skills.resetSkills(q);

@@ -26,7 +26,7 @@ public class PortalsFeature implements Feature {
 
     @Override
     public void init() {
-        PacketOperations.Player_Revive.handler = PlayerReviveRequest.class;
+        PacketOperations.PlayerRevive.handler = PlayerReviveRequest.class;
         MapTransfers.onEnter(player -> TaskExecutor.executeAsynchronously(() -> saveNow(player)));
 
         Commands.register("goto", "goto <map> [x y]", (player, args) -> {

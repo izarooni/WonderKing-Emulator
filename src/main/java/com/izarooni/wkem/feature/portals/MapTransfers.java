@@ -63,7 +63,7 @@ public class MapTransfers {
      * @return false if there is no such map
      */
     public static boolean transfer(Player player, int mapID, Vector2D location) {
-        return transfer(player, mapID, location, PacketOperations.Map_Transfer);
+        return transfer(player, mapID, location, PacketOperations.MapTransfer);
     }
 
     private static boolean transfer(Player player, int mapID, Vector2D location, PacketOperations op) {
@@ -143,7 +143,7 @@ public class MapTransfers {
             }
             TemplateMap template = player.getMap().getTemplate();
             int townID = template.townID == 0 ? template.id : template.townID;
-            return transfer(player, townID, getSpawn(townID), PacketOperations.Player_Revive);
+            return transfer(player, townID, getSpawn(townID), PacketOperations.PlayerRevive);
         }
     }
 

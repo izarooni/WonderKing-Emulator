@@ -19,17 +19,17 @@ public class FriendsFeature implements Feature {
 
     @Override
     public void init() throws Exception {
-        PacketOperations.Buddy_Request.handler = FriendAddRequest.class;
-        PacketOperations.Buddy_Response.handler = FriendAnswerRequest.class;
-        PacketOperations.Buddy_Delete.handler = FriendDeleteRequest.class;
+        PacketOperations.BuddyRequest.handler = FriendAddRequest.class;
+        PacketOperations.BuddyResponse.handler = FriendAnswerRequest.class;
+        PacketOperations.BuddyDelete.handler = FriendDeleteRequest.class;
         PacketOperations.Unk0x00AB.handler = FriendInfoRequest.class; // 171
-        PacketOperations.Player_Whisper.handler = WhisperRequest.class;
-        PacketOperations.Talk_To.handler = TalkRequest.class;
-        PacketOperations.Game_Options.handler = GameOptionsRequest.class;
-        PacketOperations.Mail_List.handler = NoteListRequest.class;
-        PacketOperations.Mail_Read.handler = NoteReadRequest.class;
-        PacketOperations.Mail_Delete.handler = NoteDeleteRequest.class;
-        PacketOperations.Mail_Write.handler = NoteSendRequest.class;
+        PacketOperations.PlayerWhisper.handler = WhisperRequest.class;
+        PacketOperations.TalkTo.handler = TalkRequest.class;
+        PacketOperations.GameOptions.handler = GameOptionsRequest.class;
+        PacketOperations.MailList.handler = NoteListRequest.class;
+        PacketOperations.MailRead.handler = NoteReadRequest.class;
+        PacketOperations.MailDelete.handler = NoteDeleteRequest.class;
+        PacketOperations.MailWrite.handler = NoteSendRequest.class;
 
         MapTransfers.onEnter(Friends::moved);
 

@@ -54,7 +54,7 @@ public class CashPacketCreator {
     // [00455320] case 6
     public static EndianWriter getShopEnter() {
         EndianWriter w = new EndianWriter(6);
-        w.writeShort(PacketOperations.Map_Transfer.Id);
+        w.writeShort(PacketOperations.MapTransfer.Id);
         w.write(0);
         w.write(6);
         w.writeShort(CashShop.MAP_ID);
@@ -66,7 +66,7 @@ public class CashPacketCreator {
      */
     // [00455320]
     public static EndianWriter getMapTransferDenied() {
-        return getStatus(PacketOperations.Map_Transfer, 1);
+        return getStatus(PacketOperations.MapTransfer, 1);
     }
 
     /**
@@ -80,7 +80,7 @@ public class CashPacketCreator {
     // [004D2AB0]
     public static EndianWriter getInventory(CashTransaction t) {
         EndianWriter w = new EndianWriter(13 + 10 * (t.getInventory().size() + t.getEquipped().size()));
-        w.writeShort(PacketOperations.Cash_Inventory.Id);
+        w.writeShort(PacketOperations.CashInventory.Id);
         w.writeInt(t.getBalance()); // 0
         w.writeInt(t.getPoints()); // 4
         w.write(CashTransaction.BAGS); // 8
@@ -101,7 +101,7 @@ public class CashPacketCreator {
     // [004CDDB0]
     public static EndianWriter getUpdate(CashTransaction t, Collection<Byte> slots) {
         EndianWriter w = new EndianWriter(4 + 10 * slots.size());
-        w.writeShort(PacketOperations.Update_Inventory.Id);
+        w.writeShort(PacketOperations.UpdateInventory.Id);
         w.write(slots.size());
         for (byte slot : slots) {
             encodeSlot(w, slot, t.getItem(slot));
@@ -113,7 +113,7 @@ public class CashPacketCreator {
     // [004CC5D0]
     public static EndianWriter getBuy(CashTransaction t, Collection<CashItem> items) {
         EndianWriter w = new EndianWriter(12 + 10 * items.size());
-        w.writeShort(PacketOperations.Cash_BuyItem.Id);
+        w.writeShort(PacketOperations.CashBuyItem.Id);
         w.write(Ok); // 0
         w.writeInt(t.getBalance()); // 1
         w.writeInt(t.getPoints()); // 5
@@ -136,7 +136,7 @@ public class CashPacketCreator {
     // [004CC920]
     public static EndianWriter getGiftPage(int page, List<CashGift> gifts) {
         EndianWriter w = new EndianWriter(6 + 44 * gifts.size());
-        w.writeShort(PacketOperations.Gift_Box.Id);
+        w.writeShort(PacketOperations.GiftBox.Id);
         w.write(Ok); // 0
         w.writeShort(page); // 1
         w.write(gifts.size()); // 3
@@ -160,7 +160,7 @@ public class CashPacketCreator {
     // [004CC9E0]
     public static EndianWriter getGiftReceived(CashItem item) {
         EndianWriter w = new EndianWriter(14);
-        w.writeShort(PacketOperations.Receive_Gift.Id);
+        w.writeShort(PacketOperations.ReceiveGift.Id);
         w.write(Ok); // 0
         w.write(1); // 1
         encodeSlot(w, item.getInventorySlot(), item); // 2
@@ -174,7 +174,7 @@ public class CashPacketCreator {
     public static EndianWriter getEquip(CashTransaction t, byte slot, byte equipSlot) {
         CashItem equip = t.getEquip(equipSlot);
         EndianWriter w = new EndianWriter(21);
-        w.writeShort(PacketOperations.Cash_Equip.Id);
+        w.writeShort(PacketOperations.CashEquip.Id);
         w.write(Ok); // 0
         encodeSlot(w, slot, t.getItem(slot)); // 1
         w.write(equipSlot); // 11
@@ -190,7 +190,7 @@ public class CashPacketCreator {
     public static EndianWriter getUnequip(CashTransaction t, byte equipSlot, byte slot) {
         CashItem equip = t.getEquip(equipSlot);
         EndianWriter w = new EndianWriter(21);
-        w.writeShort(PacketOperations.Cash_UnEquip.Id);
+        w.writeShort(PacketOperations.CashUnequip.Id);
         w.write(Ok); // 0
         w.write(equipSlot); // 1
         w.writeShort(equip == null ? 0 : equip.getId()); // 2
@@ -205,7 +205,7 @@ public class CashPacketCreator {
     // [004CCEE0]
     public static EndianWriter getMove(CashTransaction t, byte src, byte dst) {
         EndianWriter w = new EndianWriter(23);
-        w.writeShort(PacketOperations.Cash_Move.Id);
+        w.writeShort(PacketOperations.CashMove.Id);
         w.write(Ok); // 0
         encodeSlot(w, src, t.getItem(src)); // 1
         encodeSlot(w, dst, t.getItem(dst)); // 11
@@ -215,7 +215,7 @@ public class CashPacketCreator {
     // [004D2C70]
     public static EndianWriter getItemUse(CashTransaction t, Collection<Byte> slots) {
         EndianWriter w = new EndianWriter(4 + 10 * slots.size());
-        w.writeShort(PacketOperations.Cash_ItemUse.Id);
+        w.writeShort(PacketOperations.CashItemUse.Id);
         w.write(Ok); // 0
         w.write(slots.size()); // 1
         for (byte slot : slots) {
@@ -252,7 +252,7 @@ public class CashPacketCreator {
     // [004D2EA0]
     public static EndianWriter getMegaphone(int kind, String text, short itemID) {
         EndianWriter w = new EndianWriter(6 + text.length());
-        w.writeShort(PacketOperations.Purple_Announcement.Id);
+        w.writeShort(PacketOperations.PurpleAnnouncement.Id);
         w.write(kind); // 0
         w.write(text.length()); // 1
         w.writeAsciiString(text); // 2

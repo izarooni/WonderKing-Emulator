@@ -26,6 +26,6 @@ public class NoteReadRequest extends PacketRequest {
             getLogger().error("Failed to load message {}", id, e);
         }
         // "Unable to see the message."
-        getUser().sendPacket(lines == null ? NotePackets.getResult(PacketOperations.Mail_Read, 1) : NotePackets.getNote(lines));
+        getUser().sendPacket(lines == null ? NotePackets.getResult(PacketOperations.MailRead, 1) : NotePackets.getNote(lines));
     }
 }

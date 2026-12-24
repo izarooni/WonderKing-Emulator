@@ -92,7 +92,7 @@ public class ShopsTest {
         w.writeShort(quantity);
         w.writeShort(999);
         eq("buy request size", 10, w.length()); // [0051C7E0]
-        return handle(user, PacketOperations.NPC_Buy_Item, w);
+        return handle(user, PacketOperations.NpcBuyItem, w);
     }
 
     private static EndianReader sell(TestUser user, int npc, int[]... lines) throws Exception {
@@ -106,7 +106,7 @@ public class ShopsTest {
             w.writeShort(line[3]);
         }
         w.writeShort(999);
-        return handle(user, PacketOperations.NPC_Sell_Item, w);
+        return handle(user, PacketOperations.NpcSellItem, w);
     }
 
     private static Item find(Player p, StorageType type, int id) {
@@ -280,7 +280,7 @@ public class ShopsTest {
             if (sold.getInventorySlot() == 0) continue;
             eq("sell the second", (byte) 0, sell(user, Weapons, new int[]{0, sold.getInventorySlot(), 70, 1}).readByte());
             eq("the other stays", (byte) 0, find(p, StorageType.Equip, WoodenClub).getInventorySlot());
-            EndianReader slot = new EndianReader(user.last(PacketOperations.Update_Inventory_Slot.Id));
+            EndianReader slot = new EndianReader(user.last(PacketOperations.UpdateInventorySlot.Id));
             eq("slot update size", 2 + 6, slot.length()); // [004C4C30]
             eq("slot update tab", 0, slot.readByte(2));
             eq("slot update slot", (int) sold.getInventorySlot(), slot.readByte(3));

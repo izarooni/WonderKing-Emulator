@@ -20,7 +20,7 @@ public class QuestCompleteRequest extends PacketRequest {
      */
     // [004D8220]
     public static EndianWriter getQuestComplete(short npcID, short questID, byte status) {
-        return GamePacketCreator.getQuestStatus(PacketOperations.Quest_Complete, npcID, questID, status);
+        return GamePacketCreator.getQuestStatus(PacketOperations.QuestComplete, npcID, questID, status);
     }
 
     // [004E1CC0]

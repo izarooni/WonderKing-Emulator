@@ -60,7 +60,7 @@ public class SkillEffectRequest extends PacketRequest {
     private static SkillBook.Cast getCast(Player player, TemplateSkill t) {
         SkillBook book = Skills.getBook(player);
         if (Skills.getRecentCast(player, t.id, CastTimeout) == 0) {
-            // not every skill is announced by Player_Skill_Attack, but every one has to be paid for
+            // not every skill is announced by PlayerSkillAttack, but every one has to be paid for
             if (t.effectKind == TemplateSkill.Debuff
                     || !Skills.startCast(player, t, Skills.getUsableLevel(player, t))) return null;
         }

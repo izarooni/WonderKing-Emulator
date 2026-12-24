@@ -48,7 +48,7 @@ public abstract class HotkeyRequest extends PacketRequest {
         private int slot, id, type;
 
         public Set() {
-            super(PacketOperations.Equip_Arrows);
+            super(PacketOperations.EquipArrows);
         }
 
         @Override
@@ -73,7 +73,7 @@ public abstract class HotkeyRequest extends PacketRequest {
         private int slot;
 
         public Clear() {
-            super(PacketOperations.Unequip_Arrows);
+            super(PacketOperations.UnequipArrows);
         }
 
         @Override

@@ -34,6 +34,6 @@ public class NoteSendRequest extends PacketRequest {
     @Override
     public void run() {
         int result = Notes.send(getUser().getPlayer(), name, lines);
-        getUser().sendPacket(NotePackets.getResult(PacketOperations.Mail_Write, result));
+        getUser().sendPacket(NotePackets.getResult(PacketOperations.MailWrite, result));
     }
 }

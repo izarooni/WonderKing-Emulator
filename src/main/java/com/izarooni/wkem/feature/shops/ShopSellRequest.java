@@ -42,7 +42,7 @@ public class ShopSellRequest extends PacketRequest {
     // [004C3B50]
     public static EndianWriter getSellFailed(byte result) {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.NPC_Sell_Item.Id);
+        w.writeShort(PacketOperations.NpcSellItem.Id);
         w.write(result);
         return w;
     }
@@ -53,7 +53,7 @@ public class ShopSellRequest extends PacketRequest {
     // [004C4C30]
     private static EndianWriter getSlot(Line line, Item left) {
         EndianWriter w = new EndianWriter(8);
-        w.writeShort(PacketOperations.Update_Inventory_Slot.Id);
+        w.writeShort(PacketOperations.UpdateInventorySlot.Id);
         w.write(line.type); // 0
         w.write(line.slot); // 1
         w.writeShort(left == null ? 0 : left.getId()); // 2
@@ -69,7 +69,7 @@ public class ShopSellRequest extends PacketRequest {
     // [004C3B50]
     public static EndianWriter getSellSuccess(int zed) {
         EndianWriter w = new EndianWriter(7);
-        w.writeShort(PacketOperations.NPC_Sell_Item.Id);
+        w.writeShort(PacketOperations.NpcSellItem.Id);
         w.write(0); // 0 - result
         w.writeInt(zed); // 1
         return w;

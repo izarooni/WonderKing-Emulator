@@ -6,8 +6,8 @@ import com.izarooni.wkem.life.Player;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Items that are used up to enter a map. The client first sends the item in an Inventory_Update (63) request and
- * then the Map_Transfer request [006413C0].
+ * Items that are used up to enter a map. The client first sends the item in an InventoryUpdate (63) request and
+ * then the MapTransfer request [006413C0].
  */
 public class PortalKeys {
 

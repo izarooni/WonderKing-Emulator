@@ -30,7 +30,7 @@ public class CashGiftPageRequest extends PacketRequest {
             getUser().sendPacket(CashPacketCreator.getGiftPage(page, CashGift.getPage(con, getUser().getPlayer().getId(), page)));
         } catch (SQLException e) {
             getLogger().error("Failed to load gifts", e);
-            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.Gift_Box, Error));
+            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.GiftBox, Error));
         }
     }
 }

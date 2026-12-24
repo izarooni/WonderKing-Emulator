@@ -21,7 +21,7 @@ public class QuestReceiveRequest extends PacketRequest {
      */
     // [004D8070]
     public static EndianWriter getQuestReceive(short npcID, short questID, byte status, int slot, int itemID) {
-        EndianWriter w = GamePacketCreator.getQuestStatus(PacketOperations.Quest_Receive, npcID, questID, status);
+        EndianWriter w = GamePacketCreator.getQuestStatus(PacketOperations.QuestReceive, npcID, questID, status);
         w.write(slot); // 5
         w.writeShort(itemID); // 6
         return w;

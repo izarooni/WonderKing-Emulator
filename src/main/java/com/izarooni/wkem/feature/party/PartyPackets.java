@@ -45,7 +45,7 @@ class PartyPackets {
     // [004C55E0]
     static EndianWriter getInvitation(Player inviter, int lootMode, int payment) {
         // 25 bytes
-        EndianWriter w = packet(PacketOperations.Party_Request, 25);
+        EndianWriter w = packet(PacketOperations.PartyRequest, 25);
         w.write(0); // 0 - anything else is ignored
         w.writeShort(inviter.getId()); // 1
         w.writeAsciiString(inviter.getUsername(), 20); // 3
@@ -56,12 +56,12 @@ class PartyPackets {
 
     /**
      * Ends the waiting of whoever sent an invitation, whatever the result is. The client answers {@link #Joined} with
-     * a Party_Option_Change
+     * a PartyOptionChange
      */
     // [004D1000]
     static EndianWriter getInvitationResult(int result, String username, int lootMode, int payment) {
         // 24 bytes
-        EndianWriter w = packet(PacketOperations.Party_Request_Response, 24);
+        EndianWriter w = packet(PacketOperations.PartyRequestResponse, 24);
         w.write(0); // 0 - overwritten by the client
         w.write(result); // 1
         w.writeAsciiString(username, 20); // 2
@@ -73,7 +73,7 @@ class PartyPackets {
     // [004C56D0]
     static EndianWriter getMembers(Party party) {
         // 5 + 39 * count bytes
-        EndianWriter w = packet(PacketOperations.Party_List, 5 + party.members.size() * 39);
+        EndianWriter w = packet(PacketOperations.PartyList, 5 + party.members.size() * 39);
         w.writeShort(party.getLeader().getId()); // 0
         w.writeShort(0); // 2 - not used by the client
         w.write(party.members.size()); // 4
@@ -138,7 +138,7 @@ class PartyPackets {
     // [004C7A90]
     static EndianWriter getHealth(Party.Member m) {
         // 10 bytes
-        EndianWriter w = packet(PacketOperations.Party_Update_HP_MP, 10);
+        EndianWriter w = packet(PacketOperations.PartyUpdateHpMp, 10);
         w.writeShort(m.player.getId()); // 0
         writeHealth(w, m.hp, m.maxHp, m.mp, m.maxMp); // 2
         return w;
@@ -153,7 +153,7 @@ class PartyPackets {
 
     private static EndianWriter getVote(int step, int kind, String username) {
         // 22 bytes
-        EndianWriter w = packet(PacketOperations.Player_Quit, 22); // 152
+        EndianWriter w = packet(PacketOperations.PlayerQuit, 22); // 152
         w.write(step); // 0
         w.write(kind); // 1
         w.writeAsciiString(username, 20); // 2 - only read for Expel
@@ -189,7 +189,7 @@ class PartyPackets {
      */
     // [004CB1A0]
     static EndianWriter getLeaderOffer() {
-        return packet(PacketOperations.Party_Change_Leader_Request, 0);
+        return packet(PacketOperations.PartyChangeLeaderRequest, 0);
     }
 
     /**
@@ -198,7 +198,7 @@ class PartyPackets {
     // [004CB200]
     static EndianWriter getLeaderResult(int result, int leaderID) {
         // 3 bytes
-        EndianWriter w = packet(PacketOperations.Party_Change_Leader, 3);
+        EndianWriter w = packet(PacketOperations.PartyChangeLeader, 3);
         w.write(result); // 0
         w.writeShort(leaderID); // 1
         return w;
@@ -210,7 +210,7 @@ class PartyPackets {
     // [004D3A20] [004EE050]
     static EndianWriter getOptions(int lootMode, int payment) {
         // 2 bytes
-        EndianWriter w = packet(PacketOperations.Party_Option_Change, 2);
+        EndianWriter w = packet(PacketOperations.PartyOptionChange, 2);
         w.write(lootMode); // 0
         w.write(payment == Party.PayZed ? 0 : 1); // 1
         return w;
@@ -234,7 +234,7 @@ class PartyPackets {
     static EndianWriter getLooted(Player player, short itemID, int quantity) {
         if ((itemID & 0xFFFF) >= MaxPickupMessageItem) return null;
         // 10 bytes
-        EndianWriter w = packet(PacketOperations.Item_Pickup, 10);
+        EndianWriter w = packet(PacketOperations.ItemPickup, 10);
         w.write(0); // 0
         w.write(2); // 1 - message only
         w.writeShort(player.getId()); // 2

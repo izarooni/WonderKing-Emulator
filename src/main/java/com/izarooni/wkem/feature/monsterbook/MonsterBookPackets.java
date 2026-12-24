@@ -109,7 +109,7 @@ public class MonsterBookPackets {
     // [00418C90]
     public static EndianWriter getTransformEffect(Player player, CardCollection c) {
         EndianWriter w = new EndianWriter(28);
-        w.writeShort(PacketOperations.Skill_Effect.Id);
+        w.writeShort(PacketOperations.SkillEffect.Id);
         w.write(0); // 0 - target type: player
         w.writeShort(player.getId()); // 1 - source
         w.writeShort(player.getId()); // 3 - target

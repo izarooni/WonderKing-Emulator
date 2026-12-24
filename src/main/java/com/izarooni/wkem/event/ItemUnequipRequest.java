@@ -37,7 +37,7 @@ public class ItemUnequipRequest extends PacketRequest {
         if (player == null) return;
         synchronized (PlayerGains.class) {
             if (!unequip(player)) {
-                getUser().sendPacket(InventoryPackets.getFailed(PacketOperations.Item_Unequip));
+                getUser().sendPacket(InventoryPackets.getFailed(PacketOperations.ItemUnequip));
             }
         }
     }

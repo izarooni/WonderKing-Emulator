@@ -544,7 +544,7 @@ public class FriendsTest {
 
         // quit from the menu, then the connection ends
         b.player();
-        b.send(PacketOperations.Player_Quit.Id, new W());
+        b.send(PacketOperations.PlayerQuit.Id, new W());
         a.one(170);
         b.drop();
         a.nothing();
@@ -657,7 +657,7 @@ public class FriendsTest {
         // a name that was only checked on the login server
         Client login = new Client(0);
         login.user = new User(login);
-        login.send(PacketOperations.Character_Name_Check.Id, new W().name("Admin"));
+        login.send(PacketOperations.CharacterNameCheck.Id, new W().name("Admin"));
         check(login.player() != null, "has a player");
         login.take(0);
         login.whisper("p2", "give me your password");
@@ -835,8 +835,8 @@ public class FriendsTest {
         user.login("u100", "pw");
         Client login = (Client) user.getSession();
         login.user = user;
-        login.send(PacketOperations.Character_Delete.Id, new W().b(0).name("p100"));
-        equal(1, login.take(PacketOperations.Character_Delete.Id).size(), "deleted");
+        login.send(PacketOperations.CharacterDelete.Id, new W().b(0).name("p100"));
+        equal(1, login.take(PacketOperations.CharacterDelete.Id).size(), "deleted");
         a.one(169);
         equal("[p2]", a.list().keySet().toString(), "list of an online friend");
         equal(1, friendships(), "friendships of the deleted character");

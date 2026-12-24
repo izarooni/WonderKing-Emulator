@@ -25,8 +25,8 @@ public class ShopsFeature implements Feature {
     public void init() throws Exception {
         ShopFactory.load();
 
-        PacketOperations.NPC_Buy_Item.handler = ShopBuyRequest.class;
-        PacketOperations.NPC_Sell_Item.handler = ShopSellRequest.class;
+        PacketOperations.NpcBuyItem.handler = ShopBuyRequest.class;
+        PacketOperations.NpcSellItem.handler = ShopSellRequest.class;
 
         Commands.register("shops", "shops", (player, args) -> getShops(player));
         Commands.register("shopstock", "shopstock <npc id> [first index]", ShopsFeature::getStock);

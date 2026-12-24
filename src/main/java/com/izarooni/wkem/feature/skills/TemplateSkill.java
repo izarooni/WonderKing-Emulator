@@ -10,7 +10,7 @@ public class TemplateSkill {
     public static final int Active = 0, Passive = 1, BasicAttack = 2;
     /** values of {@link #effectKind} */
     public static final int NoEffect = 0, Buff = 1, Debuff = 2;
-    /** value of {@link #effectType}: Skill_Effect also moves the target [00418C90] */
+    /** value of {@link #effectType}: SkillEffect also moves the target [00418C90] */
     public static final int MovesTarget = 4;
     /** value of {@link #weaponType} that every weapon satisfies [00606480] */
     public static final int AnyWeapon = 55;

@@ -134,7 +134,7 @@ def prop(kind, description, **more) -> dict:
     return {"type": kind, "description": description, **more}
 
 
-OPCODE = prop(["integer", "string"], "Number or name, for example 61 or Player_Chat")
+OPCODE = prop(["integer", "string"], "Number or name, for example 61 or PlayerChat")
 HEX = prop("string", "Body without the opcode, for example '01 FF 0A'. May be empty.")
 PLAYER = prop(["string", "integer"], "Name or id of an online player")
 SINCE = prop("integer", "The 'next' value of the previous call, to get only what is new. Omit for the most recent.", minimum=0)

@@ -203,7 +203,7 @@ public class PortalsTest {
 
         List<byte[]> first = take(players.get(0));
         check("first entry", "25/0/2 25/0/3 25/0/4 25/0/5", ops(first.subList(0, 4)));
-        check("others appear", 129, (int) first.stream().filter(b -> u16(b, -2) == PacketOperations.Player_Appear.Id && b.length == 162).count());
+        check("others appear", 129, (int) first.stream().filter(b -> u16(b, -2) == PacketOperations.PlayerAppear.Id && b.length == 162).count());
         check("25/0/2 size", 6 + 160, first.get(0).length); // the list has the player itself
         check("25/0/3 size", 2 + 4 + 74 * 69, first.get(1).length);
         check("empty lists", "6 6", first.get(2).length + " " + first.get(3).length);
@@ -213,7 +213,7 @@ public class PortalsTest {
         for (byte[] b : l) check("size below the client's limit", true, b.length - 2 + 8 < 20000);
         int listed = u16(l.get(0), 2);
         check("list size", 2 + 4 + listed * 160, l.get(0).length);
-        check("all players, including itself", 130, listed + (int) l.stream().filter(b -> u16(b, -2) == PacketOperations.Player_Appear.Id).count());
+        check("all players, including itself", 130, listed + (int) l.stream().filter(b -> u16(b, -2) == PacketOperations.PlayerAppear.Id).count());
 
         // the same map with another operation
         Map other = channel.getMap(302);

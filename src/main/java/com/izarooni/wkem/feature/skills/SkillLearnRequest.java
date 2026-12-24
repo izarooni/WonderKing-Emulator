@@ -25,7 +25,7 @@ public class SkillLearnRequest extends PacketRequest {
         int level = Skills.learn(player, t);
         if (level == 0) {
             getLogger().info("{} can't learn skill {}: {}", player.getUsername(), skillID, Skills.checkLearn(player, t));
-            Skills.send(player, SkillPacketCreator.getFailed(PacketOperations.Skill_Point));
+            Skills.send(player, SkillPacketCreator.getFailed(PacketOperations.SkillPoint));
             return;
         }
         Skills.send(player, SkillPacketCreator.getSkillLearned(skillID, level, Skills.getSkillPoints(player)));

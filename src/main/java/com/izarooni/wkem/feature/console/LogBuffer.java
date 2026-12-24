@@ -27,7 +27,7 @@ class LogBuffer extends AbstractAppender {
 
     // the login requests log what the user typed
     private static final Pattern Password = Pattern.compile("(password[(:]\\s*').*('\\))", Pattern.CASE_INSENSITIVE | Pattern.DOTALL);
-    // hex of a failed Login_Info (11), Player_Reconnect (18) or Game_Enter (25); the body has the password
+    // hex of a failed LoginInfo (11), PlayerReconnect (18) or GameEnter (25); the body has the password
     private static final Pattern PasswordPacket = Pattern.compile("\\b((?:0B|12|19) 00)(?: [0-9A-F]{2}){50,}");
 
     private static class Line {

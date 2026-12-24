@@ -17,7 +17,7 @@ public class PlayerJumpRequest extends PacketRequest {
 
     public static EndianWriter getPlayerJump(short playerID, short jumpAction, short b, long c) {
         EndianWriter w = new EndianWriter(16);
-        w.writeShort(PacketOperations.Player_Jump.Id);
+        w.writeShort(PacketOperations.PlayerJump.Id);
         w.writeShort(playerID);
         w.writeShort(jumpAction);
         w.writeShort(b);

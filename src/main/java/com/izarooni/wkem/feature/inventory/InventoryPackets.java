@@ -67,7 +67,7 @@ public class InventoryPackets {
     public static EndianWriter getMove(Storage storage, int src, int dst) {
         int tab = tabOf(storage.getType());
         EndianWriter w = new EndianWriter(37);
-        w.writeShort(PacketOperations.Item_Move.Id);
+        w.writeShort(PacketOperations.ItemMove.Id);
         w.write(1); // 0
         encodeSlot(w, tab, src, storage.getItem(src)); // 1
         encodeSlot(w, tab, dst, storage.getItem(dst)); // 18
@@ -77,7 +77,7 @@ public class InventoryPackets {
     // [004C2E40] 33 bytes
     public static EndianWriter getEquip(int slot, Item inSlot, boolean cash, int slotNo, Item equipped) {
         EndianWriter w = new EndianWriter(35);
-        w.writeShort(PacketOperations.Item_Equip.Id);
+        w.writeShort(PacketOperations.ItemEquip.Id);
         w.write(1); // 0
         encodeSlot(w, 0, slot, inSlot); // 1
         encodeEquipped(w, cash, slotNo, equipped); // 18
@@ -87,7 +87,7 @@ public class InventoryPackets {
     // [004C2F90] 33 bytes
     public static EndianWriter getUnequip(boolean cash, int slotNo, Item equipped, int slot, Item inSlot) {
         EndianWriter w = new EndianWriter(35);
-        w.writeShort(PacketOperations.Item_Unequip.Id);
+        w.writeShort(PacketOperations.ItemUnequip.Id);
         w.write(1); // 0
         encodeEquipped(w, cash, slotNo, equipped); // 1
         encodeSlot(w, 0, slot, inSlot); // 16
@@ -97,7 +97,7 @@ public class InventoryPackets {
     // [004C30E0] 18 bytes; what is left in the slot
     public static EndianWriter getDrop(int tab, int slot, Item left) {
         EndianWriter w = new EndianWriter(20);
-        w.writeShort(PacketOperations.Item_Drop.Id);
+        w.writeShort(PacketOperations.ItemDrop.Id);
         w.write(1); // 0
         encodeSlot(w, tab, slot, left); // 1
         return w;
@@ -106,7 +106,7 @@ public class InventoryPackets {
     // [004C30E0] 18 bytes
     public static EndianWriter getDropMoney(int zed) {
         EndianWriter w = new EndianWriter(20);
-        w.writeShort(PacketOperations.Item_Drop.Id);
+        w.writeShort(PacketOperations.ItemDrop.Id);
         w.write(1); // 0
         w.writeShort(0); // 1
         w.writeShort(PlayerItems.ZedItemID); // 3
@@ -129,7 +129,7 @@ public class InventoryPackets {
     // [004D0AF0] 7 bytes; what is left in the slot
     public static EndianWriter getUse(int tab, int slot, Item left) {
         EndianWriter w = new EndianWriter(9);
-        w.writeShort(PacketOperations.Inventory_Update.Id);
+        w.writeShort(PacketOperations.InventoryUpdate.Id);
         w.write(1); // 0
         w.write(tab); // 1
         w.write(slot); // 2
@@ -142,7 +142,7 @@ public class InventoryPackets {
     public static EndianWriter getSlot(Storage storage, int slot) {
         Item item = storage.getItem(slot);
         EndianWriter w = new EndianWriter(8);
-        w.writeShort(PacketOperations.Update_Inventory_Slot.Id);
+        w.writeShort(PacketOperations.UpdateInventorySlot.Id);
         w.write(tabOf(storage.getType())); // 0
         w.write(slot); // 1
         w.writeShort(item == null ? 0 : item.getId()); // 2
@@ -154,7 +154,7 @@ public class InventoryPackets {
     public static EndianWriter getGain(Player player, Storage storage, List<Byte> slots) {
         if (slots.size() > MaxGainEntries) throw new IllegalArgumentException("too many slots");
         EndianWriter w = new EndianWriter(10 + (slots.size() * 16));
-        w.writeShort(PacketOperations.Item_Pickup.Id);
+        w.writeShort(PacketOperations.ItemPickup.Id);
         w.write(0); // 0
         w.write(0); // 1 - 0: inventory slots, 1: remove from ground, otherwise: chat message
         w.write(tabOf(storage.getType())); // 2
@@ -173,7 +173,7 @@ public class InventoryPackets {
     // [004C3B50] 5 bytes; the answer to selling an item, which is also the only silent way to change the money
     public static EndianWriter getMoney(Player player) {
         EndianWriter w = new EndianWriter(7);
-        w.writeShort(PacketOperations.NPC_Sell_Item.Id);
+        w.writeShort(PacketOperations.NpcSellItem.Id);
         w.write(0); // 0
         w.writeInt(player.getZed()); // 1
         return w;
@@ -202,7 +202,7 @@ public class InventoryPackets {
     // [004D2C70] 2 bytes + 10 per slot
     public static EndianWriter getCashSlots(Storage storage, List<Byte> slots) {
         EndianWriter w = new EndianWriter(4 + (slots.size() * 10));
-        w.writeShort(PacketOperations.Cash_ItemUse.Id);
+        w.writeShort(PacketOperations.CashItemUse.Id);
         w.write(0); // 0
         w.write(slots.size()); // 1
         for (byte slot : slots) { // 2

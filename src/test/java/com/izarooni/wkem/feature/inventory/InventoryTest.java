@@ -187,7 +187,7 @@ public class InventoryTest {
         Client c = new Client();
         check("give", PlayerGains.giveItem(c.player, Arrow, 1500));
         equal("stacks", 2, c.get(StorageType.Item).getItems().size());
-        EndianReader r = c.find(PacketOperations.Item_Pickup);
+        EndianReader r = c.find(PacketOperations.ItemPickup);
         equal("gain size", 4 + 2 * 16 + 4, r.length());
         equal("gain type", 0, r.readByte(1));
         equal("gain tab", 1, r.readByte(2));
@@ -212,7 +212,7 @@ public class InventoryTest {
         check("take", PlayerGains.takeItem(c.player, Arrow, 1100));
         equal("rest", 1000, PlayerGains.countItem(c.player, Arrow));
         equal("one packet per slot", 2, c.packets.size());
-        equal("slot size", 6, c.find(PacketOperations.Update_Inventory_Slot).length());
+        equal("slot size", 6, c.find(PacketOperations.UpdateInventorySlot).length());
 
         for (int i = 0; i < 20; i++) check("club " + i, PlayerGains.giveItem(c.player, Club, 1));
         check("full", !PlayerGains.giveItem(c.player, Club, 1));
@@ -222,7 +222,7 @@ public class InventoryTest {
 
         c = new Client();
         PlayerItems.give(c.player, stats(Club));
-        r = c.find(PacketOperations.Item_Pickup);
+        r = c.find(PacketOperations.ItemPickup);
         equal("level", 3, r.readByte(4 + 5));
         equal("rarity", 2, r.readByte(4 + 6));
         equal("add option", 6, r.readByte(4 + 9));
@@ -233,7 +233,7 @@ public class InventoryTest {
     private static void money() {
         Client c = new Client();
         check("gain", PlayerGains.gainZed(c.player, 500));
-        EndianReader r = c.find(PacketOperations.NPC_Sell_Item);
+        EndianReader r = c.find(PacketOperations.NpcSellItem);
         equal("size", 5, r.length());
         equal("amount", 500, r.readUnsignedInt(1));
         check("not enough", !PlayerGains.gainZed(c.player, -501));
@@ -245,26 +245,26 @@ public class InventoryTest {
         Client c = new Client();
         PlayerGains.giveItem(c.player, Arrow, 1500);
         Storage s = c.get(StorageType.Item);
-        EndianReader r = c.request(new ItemMoveRequest(), PacketOperations.Item_Move, 1, 0, lo(Arrow), hi(Arrow), 1, 7);
+        EndianReader r = c.request(new ItemMoveRequest(), PacketOperations.ItemMove, 1, 0, lo(Arrow), hi(Arrow), 1, 7);
         equal("size", 35, r.length());
         equal("code", 1, r.readByte(0));
         equal("source slot is empty", 0, u16(r, 3));
         equal("destination slot", 7, r.readByte(19));
         equal("destination id", Arrow, u16(r, 20));
         equal("destination quantity", 1000, u16(r, 22));
-        c.request(new ItemMoveRequest(), PacketOperations.Item_Move, 1, 7, lo(Arrow), hi(Arrow), 1, 1);
+        c.request(new ItemMoveRequest(), PacketOperations.ItemMove, 1, 7, lo(Arrow), hi(Arrow), 1, 1);
         equal("merged", 1000, s.getItem(1).getQuantity());
         equal("left over", 500, s.getItem(7).getQuantity());
         PlayerGains.giveItem(c.player, Potion, 1);
         int potion = s.findItem(i -> i.getId() == Potion).findFirst().get().getInventorySlot();
-        c.request(new ItemMoveRequest(), PacketOperations.Item_Move, 1, potion, lo(Potion), hi(Potion), 1, 7);
+        c.request(new ItemMoveRequest(), PacketOperations.ItemMove, 1, potion, lo(Potion), hi(Potion), 1, 7);
         equal("swapped", Potion, s.getItem(7).getId());
         equal("swapped back", Arrow, s.getItem(potion).getId());
 
         int[][] invalid = {{1, 1, lo(Potion), hi(Potion), 1, 2}, {1, 200, lo(Arrow), hi(Arrow), 1, 2}, {1, 1, lo(Arrow), hi(Arrow), 1, 20},
                 {1, 1, lo(Arrow), hi(Arrow), 1, 255}, {1, 1, lo(Arrow), hi(Arrow), 0, 2}, {9, 1, lo(Arrow), hi(Arrow), 9, 2}, {1, 15, 0, 0, 1, 2}};
         for (int[] b : invalid) {
-            r = c.request(new ItemMoveRequest(), PacketOperations.Item_Move, b);
+            r = c.request(new ItemMoveRequest(), PacketOperations.ItemMove, b);
             check("answered with 0", r.length() == 1 && r.readByte(0) == 0);
         }
         equal("nothing lost", 1500, PlayerGains.countItem(c.player, Arrow));
@@ -281,7 +281,7 @@ public class InventoryTest {
         PlayerGains.giveItem(c.player, Club, 1);
         other.packets.clear();
 
-        EndianReader r = c.request(new ItemEquipRequest(), PacketOperations.Item_Equip, 0, 0, Club, 0, 0, 3);
+        EndianReader r = c.request(new ItemEquipRequest(), PacketOperations.ItemEquip, 0, 0, Club, 0, 0, 3);
         equal("size", 33, r.length());
         equal("code", 1, r.readByte(0));
         equal("slot is empty", 0, u16(r, 3));
@@ -289,41 +289,41 @@ public class InventoryTest {
         equal("equipped id", Club, u16(r, 20));
         equal("equipped level", 3, r.readByte(22));
         equal("equipped option 3", 302, u16(r, 31));
-        equal("stats", 120, c.find(PacketOperations.Player_Update_Stats).length());
+        equal("stats", 120, c.find(PacketOperations.PlayerUpdateStats).length());
         check("attack changed", c.player.getDynamicStats().getMaxWeaponAttack() > 0);
 
-        r = other.find(PacketOperations.Remote_Player_Update_Avatar);
+        r = other.find(PacketOperations.RemotePlayerUpdateAvatar);
         equal("avatar size", 90, r.length());
         equal("avatar player", 1, u16(r, 0));
         equal("avatar weapon", Club, u16(r, 2 + 3 * 2));
         check("avatar speed", Float.intBitsToFloat((int) r.readUnsignedInt(82)) == Physics.XVelocity
                 && Float.intBitsToFloat((int) r.readUnsignedInt(86)) == Physics.YVelocity);
 
-        r = c.request(new ItemEquipRequest(), PacketOperations.Item_Equip, 0, 1, Club, 0, 0, 3);
+        r = c.request(new ItemEquipRequest(), PacketOperations.ItemEquip, 0, 1, Club, 0, 0, 3);
         equal("previous item is in the slot", 3, r.readByte(1 + 6));
         equal("previous quantity", 1, u16(r, 5));
         check("still two", c.get(StorageType.Equip).getItems().size() == 1 && c.get(StorageType.Equipped).getItems().size() == 1);
 
-        r = c.request(new ItemUnequipRequest(), PacketOperations.Item_Unequip, 0, 3, Club, 0, 0, 5);
+        r = c.request(new ItemUnequipRequest(), PacketOperations.ItemUnequip, 0, 3, Club, 0, 0, 5);
         equal("unequip size", 33, r.length());
         equal("nothing equipped", 0, u16(r, 3));
         equal("tab", 0, r.readByte(16));
         equal("slot", 5, r.readByte(17));
         equal("id", Club, u16(r, 18));
         equal("quantity", 1, u16(r, 20));
-        r = c.request(new ItemUnequipRequest(), PacketOperations.Item_Unequip, 0, 3, Club, 0, 0, 6);
+        r = c.request(new ItemUnequipRequest(), PacketOperations.ItemUnequip, 0, 3, Club, 0, 0, 6);
         check("nothing left to unequip", r.length() == 1 && r.readByte(0) == 0);
 
         // with a full inventory
-        c.request(new ItemEquipRequest(), PacketOperations.Item_Equip, 0, 5, Club, 0, 0, 3);
+        c.request(new ItemEquipRequest(), PacketOperations.ItemEquip, 0, 5, Club, 0, 0, 3);
         while (PlayerGains.giveItem(c.player, (short) 49, 1)) ;
         equal("full", 20, c.get(StorageType.Equip).getItems().size());
         int shirt = c.get(StorageType.Equip).findItem(i -> i.getId() == 49).findFirst().get().getInventorySlot();
-        r = c.request(new ItemUnequipRequest(), PacketOperations.Item_Unequip, 0, 3, Club, 0, 0, shirt);
+        r = c.request(new ItemUnequipRequest(), PacketOperations.ItemUnequip, 0, 3, Club, 0, 0, shirt);
         check("no space", r.readByte(0) == 0 && c.get(StorageType.Equipped).getItem(3) != null);
 
         c.get(StorageType.Equipped).equipItem(new Item((short) 1));
-        r = c.request(new ItemUnequipRequest(), PacketOperations.Item_Unequip, 0, 12, 1, 0, 0, 0);
+        r = c.request(new ItemUnequipRequest(), PacketOperations.ItemUnequip, 0, 12, 1, 0, 0, 0);
         check("hair can't be taken off", r.readByte(0) == 0 && c.get(StorageType.Equipped).getItem(12) != null);
     }
 
@@ -362,26 +362,26 @@ public class InventoryTest {
         PlayerGains.giveItem(c.player, Potion, 2);
         c.player.setMaxHp(120);
         c.player.setHp(40);
-        EndianReader r = c.request(new ItemUseRequest(), PacketOperations.Inventory_Update, 1, 0, lo(Potion), hi(Potion), 0);
+        EndianReader r = c.request(new ItemUseRequest(), PacketOperations.InventoryUpdate, 1, 0, lo(Potion), hi(Potion), 0);
         equal("size", 7, r.length());
         equal("code", 1, r.readByte(0));
         equal("id", Potion, u16(r, 3));
         equal("left", 1, u16(r, 5));
         equal("hp", 90, c.player.getHp());
-        equal("hp packet", 90, u16(c.find(PacketOperations.Player_UpdateHPMP), 0));
-        r = c.request(new ItemUseRequest(), PacketOperations.Inventory_Update, 1, 0, lo(Potion), hi(Potion), 0);
+        equal("hp packet", 90, u16(c.find(PacketOperations.PlayerUpdateHpMp), 0));
+        r = c.request(new ItemUseRequest(), PacketOperations.InventoryUpdate, 1, 0, lo(Potion), hi(Potion), 0);
         equal("clamped", 120, c.player.getHp());
         equal("slot empty", 0, u16(r, 3));
-        r = c.request(new ItemUseRequest(), PacketOperations.Inventory_Update, 1, 0, lo(Potion), hi(Potion), 0);
+        r = c.request(new ItemUseRequest(), PacketOperations.InventoryUpdate, 1, 0, lo(Potion), hi(Potion), 0);
         check("none left", r.length() == 1 && r.readByte(0) == 0);
 
         PlayerGains.giveItem(c.player, (short) 382, 1);
-        r = c.request(new ItemUseRequest(), PacketOperations.Inventory_Update, 1, 0, lo(382), hi(382), 0);
+        r = c.request(new ItemUseRequest(), PacketOperations.InventoryUpdate, 1, 0, lo(382), hi(382), 0);
         check("a buff is used up", r.readByte(0) == 1 && PlayerGains.countItem(c.player, (short) 382) == 0);
-        check("and is shown", c.find(PacketOperations.Skill_Effect) != null);
+        check("and is shown", c.find(PacketOperations.SkillEffect) != null);
         c.player.setHp(0);
         PlayerGains.giveItem(c.player, Potion, 1);
-        r = c.request(new ItemUseRequest(), PacketOperations.Inventory_Update, 1, 0, lo(Potion), hi(Potion), 0);
+        r = c.request(new ItemUseRequest(), PacketOperations.InventoryUpdate, 1, 0, lo(Potion), hi(Potion), 0);
         check("dead", r.readByte(0) == 0 && c.player.getHp() == 0);
     }
 
@@ -391,37 +391,37 @@ public class InventoryTest {
         PlayerGains.giveItem(c.player, Arrow, 50);
         PlayerGains.gainZed(c.player, 100000);
         int[] some = {1, 0, lo(Potion), hi(Potion), 20, 0, 0};
-        EndianReader r = c.request(new ItemDropRequest(), PacketOperations.Item_Drop, some);
+        EndianReader r = c.request(new ItemDropRequest(), PacketOperations.ItemDrop, some);
         check("refused without a handler", r.length() == 1 && r.readByte(0) == 0 && PlayerGains.countItem(c.player, Potion) == 50);
 
         List<Item> ground = new ArrayList<>();
         ItemDrops.handler = (p, i) -> ground.add(i);
         try {
-            r = c.request(new ItemDropRequest(), PacketOperations.Item_Drop, some);
+            r = c.request(new ItemDropRequest(), PacketOperations.ItemDrop, some);
             equal("size", 18, r.length());
             equal("left", 30, u16(r, 5));
             equal("on the ground", 20, ground.get(0).getQuantity());
-            r = c.request(new ItemDropRequest(), PacketOperations.Item_Drop, 1, 0, lo(Potion), hi(Potion), 31, 0, 0);
+            r = c.request(new ItemDropRequest(), PacketOperations.ItemDrop, 1, 0, lo(Potion), hi(Potion), 31, 0, 0);
             check("more than there are", r.readByte(0) == 0);
-            r = c.request(new ItemDropRequest(), PacketOperations.Item_Drop, 1, 0, lo(Potion), hi(Potion), 0, 0, 0);
+            r = c.request(new ItemDropRequest(), PacketOperations.ItemDrop, 1, 0, lo(Potion), hi(Potion), 0, 0, 0);
             check("nothing", r.readByte(0) == 0);
-            r = c.request(new ItemDropRequest(), PacketOperations.Item_Drop, 1, 1, lo(Arrow), hi(Arrow), 1, 0, 0);
+            r = c.request(new ItemDropRequest(), PacketOperations.ItemDrop, 1, 1, lo(Arrow), hi(Arrow), 1, 0, 0);
             check("untradeable", r.readByte(0) == 0);
-            r = c.request(new ItemDropRequest(), PacketOperations.Item_Drop, 1, 0, lo(435), hi(435), lo(50000), hi(50000), 0, 0);
+            r = c.request(new ItemDropRequest(), PacketOperations.ItemDrop, 1, 0, lo(435), hi(435), lo(50000), hi(50000), 0, 0);
             equal("money id", 435, u16(r, 3));
             equal("money left", 50000, r.readUnsignedInt(5));
             equal("money on the ground", 50000, ground.get(1).getQuantity());
-            r = c.request(new ItemDropRequest(), PacketOperations.Item_Drop, 1, 0, lo(435), hi(435), lo(50001), hi(50001), 0, 0);
+            r = c.request(new ItemDropRequest(), PacketOperations.ItemDrop, 1, 0, lo(435), hi(435), lo(50001), hi(50001), 0, 0);
             check("too much money", r.readByte(0) == 0 && c.player.getZed() == 50000);
-            r = c.request(new ItemDropRequest(), PacketOperations.Item_Drop, 1, 0, lo(435), hi(435), 1, 0, 1, 0);
+            r = c.request(new ItemDropRequest(), PacketOperations.ItemDrop, 1, 0, lo(435), hi(435), 1, 0, 1, 0);
             check("more than 65535", r.readByte(0) == 0 && c.player.getZed() == 50000);
-            r = c.request(new ItemDropRequest(), PacketOperations.Item_Drop, 1, 0, lo(435), hi(435), 255, 255, 255, 255);
+            r = c.request(new ItemDropRequest(), PacketOperations.ItemDrop, 1, 0, lo(435), hi(435), 255, 255, 255, 255);
             check("negative money", r.readByte(0) == 0 && c.player.getZed() == 50000);
 
             ItemDrops.handler = (p, i) -> {
                 throw new IllegalStateException("expected by the test");
             };
-            c.request(new ItemDropRequest(), PacketOperations.Item_Drop, 1, 0, lo(Potion), hi(Potion), 30, 0, 0);
+            c.request(new ItemDropRequest(), PacketOperations.ItemDrop, 1, 0, lo(Potion), hi(Potion), 30, 0, 0);
             equal("returned when the handler fails", 30, PlayerGains.countItem(c.player, Potion));
         } finally {
             ItemDrops.handler = null;
@@ -468,7 +468,7 @@ public class InventoryTest {
         equal("slots", 3, s.getItems().size());
         check("no gaps", s.getItem(0) != null && s.getItem(1) != null && s.getItem(2) != null);
         for (Item i : s.getItems()) check("slot matches", s.getItem(i.getInventorySlot()) == i);
-        equal("every changed slot is sent", 6, c.find(PacketOperations.Item_Pickup).readByte(3));
+        equal("every changed slot is sent", 6, c.find(PacketOperations.ItemPickup).readByte(3));
 
         for (int i = 0; i < 4; i++) check("bag", PlayerItems.addBag(c.player, StorageType.Item));
         check("no sixth bag", !PlayerItems.addBag(c.player, StorageType.Item));

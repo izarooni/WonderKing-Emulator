@@ -35,7 +35,7 @@ public class CashBuyRequest extends PacketRequest {
         int count = Byte.toUnsignedInt(reader.readByte()); // 1
         if (getUser().getPlayer() == null) return false;
         if (currency < 0 || currency > 1 || count < 1 || count > MAX_PRODUCTS || reader.available() < count * 5) {
-            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.Cash_BuyItem, Error));
+            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.CashBuyItem, Error));
             return false;
         }
         itemIDs = new short[count];
@@ -53,7 +53,7 @@ public class CashBuyRequest extends PacketRequest {
     public void run() {
         int status = CashShop.execute(getUser().getPlayer(), this::buy);
         if (status != Ok) {
-            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.Cash_BuyItem, status));
+            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.CashBuyItem, status));
         }
     }
 

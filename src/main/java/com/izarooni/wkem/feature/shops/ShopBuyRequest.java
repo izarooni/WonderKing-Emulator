@@ -36,7 +36,7 @@ public class ShopBuyRequest extends PacketRequest {
     // [004C38F0]
     public static EndianWriter getBuyFailed(byte result) {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.NPC_Buy_Item.Id);
+        w.writeShort(PacketOperations.NpcBuyItem.Id);
         w.write(result);
         return w;
     }
@@ -50,7 +50,7 @@ public class ShopBuyRequest extends PacketRequest {
     public static EndianWriter getBuySuccess(int type, List<Item> items, int zed) {
         if (items.size() > MaxSlots) throw new IllegalArgumentException("too many slots: " + items.size());
         EndianWriter w = new EndianWriter(9 + items.size() * 16);
-        w.writeShort(PacketOperations.NPC_Buy_Item.Id);
+        w.writeShort(PacketOperations.NpcBuyItem.Id);
         w.write(0); // 0 - result
         w.write(type); // 1
         w.write(items.size()); // 2

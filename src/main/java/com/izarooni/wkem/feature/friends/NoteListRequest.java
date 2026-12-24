@@ -25,7 +25,7 @@ public class NoteListRequest extends PacketRequest {
             w = NotePackets.getList(Notes.list(getUser().getPlayer(), page));
         } catch (SQLException e) {
             getLogger().error("Failed to load the messages of {}", getUser().getPlayer(), e);
-            w = NotePackets.getResult(PacketOperations.Mail_List, 1);
+            w = NotePackets.getResult(PacketOperations.MailList, 1);
         }
         getUser().sendPacket(w);
     }

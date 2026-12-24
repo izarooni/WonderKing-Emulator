@@ -22,7 +22,7 @@ public class GamePacketCreator {
 
     public static EndianWriter getPlayerInfo(Player player) {
         EndianWriter w = new EndianWriter(2000);
-        w.writeShort(PacketOperations.Game_Enter.Id);
+        w.writeShort(PacketOperations.GameEnter.Id);
         w.write(0);
         w.write(1);
         w.writeShort(player.getMapId());
@@ -63,7 +63,7 @@ public class GamePacketCreator {
     // [0004CF810]
     public static EndianWriter getPlayerViewInfo(Player player) {
         EndianWriter w = new EndianWriter();
-        w.writeShort(PacketOperations.Player_ViewInfo.Id);
+        w.writeShort(PacketOperations.PlayerViewInfo.Id);
         w.write(player == null ? 1 : 0);
         if (player != null) {
             // 353 bytes; the client always copies the full struct [00547C40]
@@ -87,7 +87,7 @@ public class GamePacketCreator {
 
     public static EndianWriter getPlayerAppear(Player player) {
         EndianWriter w = new EndianWriter(3);
-        w.writeShort(PacketOperations.Player_Appear.Id);
+        w.writeShort(PacketOperations.PlayerAppear.Id);
         player.encode(w);
         return w;
     }
@@ -95,7 +95,7 @@ public class GamePacketCreator {
 
     public static EndianWriter getPlayerDisappear(Player player) {
         EndianWriter w = new EndianWriter(6);
-        w.writeShort(PacketOperations.Player_Disappear.Id);
+        w.writeShort(PacketOperations.PlayerDisappear.Id);
         w.writeShort(player.getId());
         w.writeShort(0);
         return w;
@@ -104,7 +104,7 @@ public class GamePacketCreator {
     // [0004436F0]
     public static EndianWriter getPlayerAttraction(Player player) {
         EndianWriter w = new EndianWriter(13);
-        w.writeShort(PacketOperations.Player_RightClick.Id);
+        w.writeShort(PacketOperations.PlayerRightClick.Id);
         w.write(player == null ? 1 : 0);
         if (player == null) {
             return w;
@@ -118,7 +118,7 @@ public class GamePacketCreator {
     // [004D83AA]
     public static EndianWriter getPlayerUpdateLocalStats(Player player) {
         EndianWriter w = new EndianWriter(122);
-        w.writeShort(PacketOperations.Player_Update_Stats.Id);
+        w.writeShort(PacketOperations.PlayerUpdateStats.Id);
         player.encodeBasicStats(w);
         player.encodeStats(w);
         return w;
@@ -127,18 +127,18 @@ public class GamePacketCreator {
     // [00447BE0] 90 bytes
     public static EndianWriter getRemotePlayerUpdateAvatar(Player player) {
         EndianWriter w = new EndianWriter(92);
-        w.writeShort(PacketOperations.Remote_Player_Update_Avatar.Id);
+        w.writeShort(PacketOperations.RemotePlayerUpdateAvatar.Id);
         w.writeShort(player.getId()); // 0
         player.getStorage().get(StorageType.Equipped).encodeItemIDs(w, 20); // 2
         player.getStorage().get(StorageType.EquippedCash).encodeItemIDs(w, 20); // 42
-        w.writeFloat(player.getDynamicStats().getWalkSpeed()); // 82 - same fields as offsets 62 and 66 of Player_Update_Stats
+        w.writeFloat(player.getDynamicStats().getWalkSpeed()); // 82 - same fields as offsets 62 and 66 of PlayerUpdateStats
         w.writeFloat(player.getDynamicStats().getJumpSpeed()); // 86
         return w;
     }
 
     public static EndianWriter getNpcAppear(Npc npc) {
         EndianWriter w = new EndianWriter(71);
-        w.writeShort(PacketOperations.Npc_Appear.Id);
+        w.writeShort(PacketOperations.NpcAppear.Id);
         npc.encode(w);
         return w;
     }
@@ -146,7 +146,7 @@ public class GamePacketCreator {
     // [00440990]
     public static EndianWriter getNpcDisappear(int objectID) {
         EndianWriter w = new EndianWriter(4);
-        w.writeShort(PacketOperations.Npc_Disappear.Id);
+        w.writeShort(PacketOperations.NpcDisappear.Id);
         w.writeShort(objectID);
         // if (objectId >= 500): "%s index - %d value - %d id - %s size - %d"
         return w;
@@ -154,7 +154,7 @@ public class GamePacketCreator {
 
     // [00435660]
     public static EndianWriter getQuestStatus(PacketOperations op, short npcID, short questID, byte status) {
-        if (op != PacketOperations.Quest_Complete && op != PacketOperations.Quest_Receive)
+        if (op != PacketOperations.QuestComplete && op != PacketOperations.QuestReceive)
             throw new IllegalArgumentException();
         EndianWriter w = new EndianWriter(10);
         w.writeShort(op.Id);
@@ -168,7 +168,7 @@ public class GamePacketCreator {
     public static EndianWriter getNpcMove(Npc npc, Vector2D destination) {
         // 20 bytes
         EndianWriter w = new EndianWriter(22);
-        w.writeShort(PacketOperations.NPC_Move.Id);
+        w.writeShort(PacketOperations.NpcMove.Id);
         w.writeShort(npc.getObjectID()); // 0
         w.write(npc.getDirection()); // 2 - left: -1, right: 1, idle: 0 (destination is ignored)
         w.write(0); // 3 - vertical direction
@@ -206,7 +206,7 @@ public class GamePacketCreator {
     // [00441850]
     public static EndianWriter getAdminNotice(String message) {
         EndianWriter w = new EndianWriter(5 + message.length());
-        w.writeShort(PacketOperations.Admin_Chat.Id);
+        w.writeShort(PacketOperations.AdminChat.Id);
         w.write(1);
         w.writeShort(message.length());
         w.writeAsciiString(message);
@@ -215,7 +215,7 @@ public class GamePacketCreator {
 
     public static EndianWriter getPlayerHpMp(Player player) {
         EndianWriter w = new EndianWriter();
-        w.writeShort(PacketOperations.Player_UpdateHPMP.Id);
+        w.writeShort(PacketOperations.PlayerUpdateHpMp.Id);
         w.writeShort(player.getHp());
         w.writeShort(player.getMp());
         w.writeShort(StatFormula.MaxFuel); // the same as on login

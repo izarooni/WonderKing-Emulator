@@ -24,14 +24,14 @@ public class PartyFeature implements Feature {
 
     @Override
     public void init() throws Exception {
-        PacketOperations.Party_Request.handler = PartyInviteRequest.class;
-        PacketOperations.Party_Request_Response.handler = PartyAnswerRequest.class;
+        PacketOperations.PartyRequest.handler = PartyInviteRequest.class;
+        PacketOperations.PartyRequestResponse.handler = PartyAnswerRequest.class;
         PacketOperations.Unk0x0086.handler = PartyLeaveRequest.class; // 134
-        PacketOperations.Player_Quit.handler = PartyVoteRequest.class; // 152, both
+        PacketOperations.PlayerQuit.handler = PartyVoteRequest.class; // 152, both
         PacketOperations.Unk0x00AE.handler = PartyChatRequest.class; // 174
-        PacketOperations.Party_Change_Leader_Request.handler = PartyLeaderRequest.class;
-        PacketOperations.Party_Change_Leader.handler = PartyLeaderRequest.Answer.class;
-        PacketOperations.Party_Option_Change.handler = PartyOptionsRequest.class;
+        PacketOperations.PartyChangeLeaderRequest.handler = PartyLeaderRequest.class;
+        PacketOperations.PartyChangeLeader.handler = PartyLeaderRequest.Answer.class;
+        PacketOperations.PartyOptionChange.handler = PartyOptionsRequest.class;
 
         PacketOperations.Unk0x00F3.handler = PartyBoardRequest.class; // 243
         PacketOperations.Unk0x00F4.handler = PartyBoardRequest.Post.class; // 244
@@ -82,7 +82,7 @@ public class PartyFeature implements Feature {
         if (arg.equals("off")) return "party cleared";
 
         int count = Math.max(2, Math.min(PartyRules.MaxMembers, Integer.parseInt(arg)));
-        EndianWriter w = PartyPackets.packet(PacketOperations.Party_List, 5 + count * 39);
+        EndianWriter w = PartyPackets.packet(PacketOperations.PartyList, 5 + count * 39);
         w.writeShort(player.getId());
         w.writeShort(0);
         w.write(count);

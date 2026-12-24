@@ -28,7 +28,7 @@ public class CombatFeature implements Feature {
 
         PacketOperations.Damage.handler = DamageRequest.class;
         PacketOperations.Unk0x0192.handler = DelayedDamageRequest.class; // 402
-        PacketOperations.Item_Pickup.handler = ItemPickupRequest.class;
+        PacketOperations.ItemPickup.handler = ItemPickupRequest.class;
 
         Commands.register("npclist", "npclist", CombatFeature::listNpcs);
         Commands.register("npchit", "npchit <object id> <damage>", CombatFeature::hitNpc);

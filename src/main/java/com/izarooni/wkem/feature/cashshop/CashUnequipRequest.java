@@ -29,7 +29,7 @@ public class CashUnequipRequest extends PacketRequest {
     public void run() {
         int status = CashShop.execute(getUser().getPlayer(), this::unequip);
         if (status != Ok) {
-            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.Cash_UnEquip, status));
+            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.CashUnequip, status));
         }
     }
 

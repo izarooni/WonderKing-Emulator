@@ -44,17 +44,17 @@ public class CashShopFeature implements Feature {
     public void init() throws Exception {
         CashCatalogue.load();
 
-        PacketOperations.Cashshop_Enter.handler = CashShopTransferRequest.class;
-        PacketOperations.Cash_BuyItem.handler = CashBuyRequest.class;
+        PacketOperations.CashshopEnter.handler = CashShopTransferRequest.class;
+        PacketOperations.CashBuyItem.handler = CashBuyRequest.class;
         PacketOperations.Unk0x0100.handler = CashGiftRequest.class;
         PacketOperations.Unk0x0114.handler = CashGiftNameRequest.class;
-        PacketOperations.Gift_Box.handler = CashGiftPageRequest.class;
-        PacketOperations.Receive_Gift.handler = CashGiftReceiveRequest.class;
-        PacketOperations.Cash_Inventory.handler = CashInventoryRequest.class;
-        PacketOperations.Cash_Equip.handler = CashEquipRequest.class;
-        PacketOperations.Cash_UnEquip.handler = CashUnequipRequest.class;
-        PacketOperations.Cash_Move.handler = CashItemMoveRequest.class;
-        PacketOperations.Cash_ItemUse.handler = CashItemUseRequest.class;
+        PacketOperations.GiftBox.handler = CashGiftPageRequest.class;
+        PacketOperations.ReceiveGift.handler = CashGiftReceiveRequest.class;
+        PacketOperations.CashInventory.handler = CashInventoryRequest.class;
+        PacketOperations.CashEquip.handler = CashEquipRequest.class;
+        PacketOperations.CashUnequip.handler = CashUnequipRequest.class;
+        PacketOperations.CashMove.handler = CashItemMoveRequest.class;
+        PacketOperations.CashItemUse.handler = CashItemUseRequest.class;
         PacketOperations.Unk0x0108.handler = CashPackageOpenRequest.class;
         PacketOperations.Unk0x013A.handler = CashCouponRequest.class;
         if (PacketOperations.Unk0x00BA.handler == null) {

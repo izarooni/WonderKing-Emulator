@@ -21,8 +21,8 @@ public class InventoryFeature implements Feature {
         ItemUse.load();
 
         // move, equip and unequip already have handlers
-        PacketOperations.Item_Drop.handler = ItemDropRequest.class;
-        PacketOperations.Inventory_Update.handler = ItemUseRequest.class;
+        PacketOperations.ItemDrop.handler = ItemDropRequest.class;
+        PacketOperations.InventoryUpdate.handler = ItemUseRequest.class;
         PacketOperations.Unk0x00EA.handler = ItemDestroyRequest.class;
 
         Commands.register("takeitem", "takeitem <id> [quantity]", (player, args) -> {

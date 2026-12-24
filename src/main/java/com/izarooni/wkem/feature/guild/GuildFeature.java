@@ -21,9 +21,9 @@ public class GuildFeature implements Feature {
 
     @Override
     public void init() {
-        PacketOperations.Guild_Name_Check.handler = GuildRequests.NameCheck.class;
-        PacketOperations.Guild_Create.handler = GuildRequests.Create.class;
-        PacketOperations.Guild_Data.handler = GuildRequests.Data.class;
+        PacketOperations.GuildNameCheck.handler = GuildRequests.NameCheck.class;
+        PacketOperations.GuildCreate.handler = GuildRequests.Create.class;
+        PacketOperations.GuildData.handler = GuildRequests.Data.class;
         PacketOperations.Unk0x00CD.handler = GuildRequests.Invite.class;
         PacketOperations.Unk0x00CE.handler = GuildRequests.InviteAnswer.class;
         PacketOperations.Unk0x00D0.handler = GuildRequests.Title.class;

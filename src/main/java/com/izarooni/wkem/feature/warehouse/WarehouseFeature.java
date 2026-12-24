@@ -81,9 +81,9 @@ public class WarehouseFeature implements Feature {
     @Override
     public void init() throws Exception {
         ItemRules.load();
-        PacketOperations.Warehouse_Add_Item.handler = WarehouseAddRequest.class;
-        PacketOperations.Warehouse_Remove_Item.handler = WarehouseRemoveRequest.class;
-        PacketOperations.Warehouse_Move_Item.handler = WarehouseMoveRequest.class;
+        PacketOperations.WarehouseAddItem.handler = WarehouseAddRequest.class;
+        PacketOperations.WarehouseRemoveItem.handler = WarehouseRemoveRequest.class;
+        PacketOperations.WarehouseMoveItem.handler = WarehouseMoveRequest.class;
         PacketOperations.Unk0x0067.handler = WarehouseMoneyRequest.class;
 
         Commands.register("warehouse", "[list|refresh|unlock|bag]", WarehouseFeature::runCommand);

@@ -23,7 +23,7 @@ class NotePackets {
 
     // [004CF0B0], drawn by [0050C120]
     static EndianWriter getList(List<Notes.Note> notes) {
-        EndianWriter w = create(PacketOperations.Mail_List, 2 + 55 * notes.size());
+        EndianWriter w = create(PacketOperations.MailList, 2 + 55 * notes.size());
         w.write(0); // 0 - 1: "Failed to receive a message list."
         w.write(notes.size()); // 1
         for (Notes.Note n : notes) {
@@ -38,7 +38,7 @@ class NotePackets {
 
     // [004CF1A0]
     static EndianWriter getNote(String[] lines) {
-        EndianWriter w = create(PacketOperations.Mail_Read, 2 + 41 * lines.length);
+        EndianWriter w = create(PacketOperations.MailRead, 2 + 41 * lines.length);
         w.write(0); // 0
         w.write(lines.length); // 1
         for (int i = 0; i < lines.length; i++) {

@@ -31,7 +31,7 @@ public class CashGiftReceiveRequest extends PacketRequest {
     public void run() {
         int status = CashShop.execute(getUser().getPlayer(), this::receive);
         if (status != Ok) {
-            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.Receive_Gift, status));
+            getUser().sendPacket(CashPacketCreator.getStatus(PacketOperations.ReceiveGift, status));
         }
     }
 

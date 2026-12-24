@@ -39,7 +39,7 @@ public class ItemDropRequest extends PacketRequest {
         if (player == null) return;
         synchronized (PlayerGains.class) {
             if (!(itemID == PlayerItems.ZedItemID ? dropMoney(player) : dropItem(player))) {
-                getUser().sendPacket(InventoryPackets.getFailed(PacketOperations.Item_Drop));
+                getUser().sendPacket(InventoryPackets.getFailed(PacketOperations.ItemDrop));
             }
         }
     }

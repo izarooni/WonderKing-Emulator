@@ -85,7 +85,7 @@ public class GeneralCommands {
         add("reloadmap", "", GeneralCommands::reloadMap);
         add("test", "", (player, args) -> {
             EndianWriter w = new EndianWriter();
-            w.writeShort(PacketOperations.Give_Fame.Id);
+            w.writeShort(PacketOperations.GiveFame.Id);
             w.write(0);
             w.write(1);
             w.writeShort(player.getId());
