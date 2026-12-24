@@ -29,6 +29,8 @@ public class QuestProgress {
     private static final int MaxNpcQuests = 16;
     // the client measures time on its own, so allow it to be a little off
     private static final int TimeTolerance = 5000;
+    // "Let's look at the info!" needs an item that only comes from right clicking Loa
+    private static final int InfoQuest = 4, Loa = 523, LoasConfirmation = 4414;
 
     // status in the response to accept and complete requests
     private static final byte Failed = 0, Accepted = 1, Completed = 3;
@@ -335,6 +337,19 @@ public class QuestProgress {
         for (Stack item : items) {
             if (!PlayerGains.takeItem(player, (short) item.id, item.count)) LOGGER.error("{} kept {}", player, item);
         }
+    }
+
+    /**
+     * The client also asks if the quest isn't active or the player already has the item
+     */
+    static void onNpcClicked(Player player, int npcID) {
+        if (npcID != Loa || !isNpcPresent(player, npcID, 999)) return;
+        synchronized (PlayerGains.class) {
+            if (!isActive(player, InfoQuest) || count(player, LoasConfirmation) > 0) return;
+            if (!PlayerGains.giveItem(player, (short) LoasConfirmation, 1)) return; // no space, they can click again
+        }
+        sendMarks(player);
+        sendList(player);
     }
 
     public static void abandon(Player player, int questID) {

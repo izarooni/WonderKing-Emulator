@@ -25,6 +25,7 @@ public class QuestsFeature implements Feature {
 
         PacketOperations.QuestList.handler = QuestListRequest.class; // 87
         PacketOperations.Unk0x0058.handler = QuestAbandonRequest.class; // 88
+        PacketOperations.Unk0x0163.handler = QuestNpcClickRequest.class; // 355
 
         Commands.register("quest", Usage, QuestsFeature::run);
     }

@@ -355,6 +355,9 @@ public class SmokeTest {
             equal("start map", 301, a.info.u16(2));
             equal("start level", 1, a.info.u8(4 + 24));
             check("full hp", a.info.u16(4 + 33) > 0 && a.info.u16(4 + 33) == ((Number) bridge.player("Smoky").get("max_hp")).intValue());
+            // the amounts below are for a character without money
+            a.command("/zed -" + bridge.player("Smoky").get("zed"));
+            equal("no money", 0, bridge.player("Smoky").get("zed"));
             moveAndChat(a, b);
             quest(a, b, bridge);
             items(a, b, bridge);
@@ -365,6 +368,7 @@ public class SmokeTest {
             exp(a, bridge);
             growth(a, bridge);
             death(a, b, bridge);
+            loa(a, bridge);
             social(a, b, bridge);
             leave(a, b, bridge);
         }
@@ -477,13 +481,14 @@ public class SmokeTest {
         equal("money left", 200, p.i32(5));
         spawn = b.await(44);
         if (check("money on the ground", spawn != null && spawn.u16(6) == 435)) {
+            int before = ((Number) bridge.player("Watcher").get("zed")).intValue();
             b.clear();
             move(b, spawn.u16(10), 644);
             b.send(49, body().s(spawn.u16(4)));
             p = b.await(49);
             check("someone else picks it up", p != null && p.u16(2) == b.id);
             b.clear();
-            equal("and has it", 100, bridge.player("Watcher").get("zed"));
+            equal("and has it", before + 100, bridge.player("Watcher").get("zed"));
         }
     }
 
@@ -661,6 +666,16 @@ public class SmokeTest {
             if (s.contains(":" + itemID + "x")) return Integer.parseInt(s.substring(0, s.indexOf(':')));
         }
         return -1;
+    }
+
+    private static void loa(Client a, Bridge bridge) throws Exception {
+        a.command("/map 302");
+        Packet p = a.request("accept quest 4", 85, body().s(18).s(4).s(999), 85, 8);
+        equal("accepted", 1, p.u8(4));
+        a.send(355, body().s(523));
+        p = a.request("complete quest 4", 86, body().s(18).s(4).b(100).s(999), 86, 5);
+        equal("completed after a right click on Loa", 3, p.u8(4));
+        equal("her item was taken", -1, slotOf(bridge, "Smoky", 4414));
     }
 
     private static void social(Client a, Client b, Bridge bridge) throws Exception {

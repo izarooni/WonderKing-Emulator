@@ -162,6 +162,7 @@ public class QuestsTest {
         requirements();
         killQuest();
         itemQuest();
+        npcClickQuest();
         choiceQuest();
         deliverQuest();
         missionQuest();
@@ -397,6 +398,34 @@ public class QuestsTest {
         eq("rest", 2, PlayerGains.countItem(p, (short) 5311));
         eq("zed", 4000, p.getZed());
         eq("exp", 2050L, p.getExp());
+    }
+
+    private static void npcClickQuest() throws Exception {
+        final short item = 4414;
+        QuestDefinition q = QuestFactory.get(4);
+        eq("items", "[4414x1]", text(q.items));
+        Player p = player(q);
+        receive(p, 355, shorts(523));
+        eq("without the quest", 0, PlayerGains.countItem(p, item));
+        QuestProgress.accept(p, q, q.startNpc, false);
+        receive(p, 355, shorts(18));
+        eq("another npc", 0, PlayerGains.countItem(p, item));
+        complete(p, 18, 4, 255, 999);
+        eq("not completable yet", 0, status(p, 86));
+        receive(p, 355, shorts(523));
+        receive(p, 355, shorts(523));
+        eq("only one", 1, PlayerGains.countItem(p, item));
+        complete(p, 18, 4, 255, objectOf(p, 18));
+        eq("completed", 3, status(p, 86));
+        eq("item taken", 0, PlayerGains.countItem(p, item));
+        receive(p, 355, shorts(523));
+        eq("not again", 0, PlayerGains.countItem(p, item));
+
+        p = player(q);
+        QuestProgress.accept(p, q, q.startNpc, false);
+        enter(p, 301);
+        receive(p, 355, shorts(523));
+        eq("from another map", 0, PlayerGains.countItem(p, item));
     }
 
     private static void choiceQuest() throws Exception {
