@@ -31,3 +31,7 @@ hs_err_pid*
 /storage/
 /server.ini
 errors.txt
+
+# files of the game, only the folder is kept
+/value/*
+!/value/.gitkeep
