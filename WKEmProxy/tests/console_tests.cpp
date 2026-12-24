@@ -16,8 +16,10 @@
 #include "bridge.h"
 #include "game.h"
 #include "imgui.h"
+#include "imgui_internal.h"
 #include "input.h"
 #include "json.h"
+#include "log.h"
 #include "packet_log.h"
 #include "ui.h"
 
@@ -504,6 +506,47 @@ static void testUi(const std::string& folder) {
     };
     draw(0, 0, false);
     draw(0, 0, false);
+
+    // the log wraps at the window's width and scrolls down for every new line
+    logClear();
+    std::string longLine;
+    for (int i = 0; i < 40; i++) longLine += "word" + std::to_string(i) + " ";
+    for (int i = 0; i < 100; i++) logLine("%s", longLine.c_str());
+    ImGuiWindow *console = ImGui::FindWindowByName("WKEmProxy"), *log = nullptr;
+    for (ImGuiWindow* w : ImGui::GetCurrentContext()->Windows) if (strstr(w->Name, "/log_")) log = w;
+    CHECK(console && log);
+    if (!console || !log) return;
+    auto settle = [&] { for (int i = 0; i < 4; i++) draw(0, 0, false); };
+    auto atEnd = [&] { return log->ScrollMax.y > 0 && log->Scroll.y >= log->ScrollMax.y - 1; };
+    settle();
+    CHECK(atEnd());
+    CHECK(log->ScrollMax.x == 0);
+    float wide = log->ContentSize.y;
+    ImGui::SetWindowSize(console, ImVec2(420, 300));
+    settle();
+    CHECK(log->ContentSize.y > wide * 1.5f);
+    CHECK(log->ContentSize.x <= log->InnerRect.GetWidth());
+    CHECK(atEnd());
+    drawnPixels((folder + "\\tab_console_narrow.bmp").c_str());
+    ImGui::SetScrollY(log, 50);
+    settle();
+    CHECK(log->Scroll.y == 50); // stays where the user scrolled to
+    logLine("> /whereami");
+    settle();
+    CHECK(atEnd());
+    ImGui::SetWindowSize(console, ImVec2(760, 440));
+    settle();
+    CHECK(atEnd() && log->ContentSize.y < wide * 1.1f);
+    for (int i = 0; i < 2500; i++) logLine("line %d", i); // more than the log keeps
+    settle();
+    CHECK(atEnd());
+    logClear();
+    settle();
+    CHECK(log->ScrollMax.y == 0);
+    logLine("first after clearing");
+    for (int i = 0; i < 6; i++) logLine("%s", longLine.c_str());
+    settle();
+
     struct { const char* name; float x; } tabs[] = {{"console", 45}, {"packets", 108}, {"send", 160}, {"player", 207}, {"npcs", 256}, {"hooks", 300}};
     for (auto& tab : tabs) {
         click(tab.x, 47);

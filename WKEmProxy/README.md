@@ -15,7 +15,7 @@ Everything is in this one DLL, including the console and bridge below.
 (`src/direct3d_hook.cpp`). When the game calls it, `Load.exe` has unpacked itself and the client's code is hooked too. Not
 tried in the game yet. Press `~` in the game to open the console:
 
-- **Console**: log, received chat, and a line that sends chat text or a server command (`/whereami`); Up recalls earlier lines
+- **Console**: log, received chat (long lines wrap, new ones scroll down), and a line that sends chat text or a server command (`/whereami`); Up recalls earlier lines
 - **Packets**: everything sent and received, with names, filter, pause and a hex view of the body
 - **Send**: send a packet to the server, or make the client handle one as if it had arrived
 - **Player**, **NPCs**: live values; NPCs can be labelled in the game picture

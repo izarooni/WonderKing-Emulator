@@ -20,6 +20,13 @@ namespace {
     unsigned drawnOpening = 0;
     bool focusCommand = false;
 
+    bool followLog = true;
+    ImVec2 logSize;
+    // of the lines in logTops, which has where each line starts and the end of the last one
+    float logWidth = 0;
+    uint64_t logFirst = 0, logLast = 0;
+    std::vector<float> logTops{0.0f};
+
     char command[256];
     std::deque<std::string> history;
     int historyIndex = -1; // -1 is the line being typed
@@ -46,19 +53,46 @@ namespace {
         return 0;
     }
 
+    // Lines wrap at the edge of the window, so each has its own height and ImGuiListClipper can't be used
     void drawLog() {
         ImGui::BeginChild("log", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), true);
         std::vector<LogLine> lines = logSince(0, SIZE_MAX);
-        ImGuiListClipper clipper;
-        clipper.Begin(static_cast<int>(lines.size()));
-        while (clipper.Step()) {
-            for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; i++) {
-                ImGui::TextDisabled("%s", lines[i].time.c_str());
-                ImGui::SameLine();
-                ImGui::TextUnformatted(lines[i].text.c_str());
+        uint64_t first = lines.empty() ? 0 : lines.front().seq, last = lines.empty() ? 0 : lines.back().seq;
+
+        ImVec2 size = ImGui::GetWindowSize();
+        bool resized = size.x != logSize.x || size.y != logSize.y;
+        logSize = size;
+        // resizing moves the end of the log, which is not the same as scrolling away from it
+        if (!resized) followLog = ImGui::GetScrollY() >= ImGui::GetScrollMaxY() - 1;
+        if (last > logLast) followLog = true;
+
+        const float spacing = ImGui::GetStyle().ItemSpacing.y;
+        float textX = ImGui::CalcTextSize("00:00:00.000").x + ImGui::GetStyle().ItemSpacing.x;
+        float width = std::max(ImGui::GetContentRegionAvail().x - textX, 1.0f);
+        if (width != logWidth || first != logFirst || last != logLast || lines.size() + 1 != logTops.size()) {
+            logWidth = width;
+            logFirst = first;
+            logLast = std::max(last, logLast); // stays when the log is cleared
+            logTops.assign(1, 0.0f);
+            for (const LogLine& line : lines) {
+                logTops.push_back(logTops.back() + ImGui::CalcTextSize(line.text.c_str(), nullptr, false, width).y + spacing);
             }
         }
-        if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY()) ImGui::SetScrollHereY(1.0f);
+
+        ImVec2 start = ImGui::GetCursorPos();
+        float from = ImGui::GetScrollY() - start.y, to = from + size.y;
+        size_t i = std::upper_bound(logTops.begin(), logTops.end(), from) - logTops.begin();
+        for (i = i > 0 ? i - 1 : 0; i < lines.size() && logTops[i] < to; i++) {
+            ImGui::SetCursorPos(ImVec2(start.x, start.y + logTops[i]));
+            ImGui::TextDisabled("%s", lines[i].time.c_str());
+            ImGui::SetCursorPos(ImVec2(start.x + textX, start.y + logTops[i]));
+            ImGui::PushTextWrapPos(start.x + textX + width);
+            ImGui::TextUnformatted(lines[i].text.c_str());
+            ImGui::PopTextWrapPos();
+        }
+        ImGui::SetCursorPos(ImVec2(start.x, start.y + logTops.back()));
+        ImGui::Dummy(ImVec2(0, 0));
+        if (followLog) ImGui::SetScrollHereY(1.0f);
         ImGui::EndChild();
 
         if (focusCommand) ImGui::SetKeyboardFocusHere();
