@@ -147,6 +147,7 @@ public class PlayerCreateRequest extends PacketRequest {
         player.recalculate();
         player.setHp(player.getMaxHp());
         player.setMp(player.getMaxMp());
+        player.setZed(10000);
 
         try (Connection con = Trunk.getConnection()) {
             try (PreparedStatement ps = con.prepareStatement("insert into players (account_id, username, hair, eyes, gender) values (?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
