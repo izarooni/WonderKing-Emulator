@@ -106,7 +106,11 @@ public class Map implements PacketAnnouncer, Disposable {
             player.setMapId(getId());
 
             sendPacket(GamePacketCreator.getPlayerAppear(player));
-            user.sendPacket(GamePacketCreator.getPlayerMapTransfer(player, this));
+            if (oldMap == null) { // entering the game; the map id and location were in getPlayerInfo
+                user.sendPacket(GamePacketCreator.getPlayersInMap(player, this));
+            } else {
+                user.sendPacket(GamePacketCreator.getPlayerMapTransfer(player, this));
+            }
             user.sendPacket(GamePacketCreator.getGameEnter());
 
             for (Player others : players.values()) {

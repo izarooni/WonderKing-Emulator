@@ -7,6 +7,9 @@ import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.server.world.Map;
 import com.izarooni.wkem.util.Vector2D;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * @author izarooni
  */
@@ -107,19 +110,37 @@ public class GamePacketCreator {
         return w;
     }
 
-    public static EndianWriter getPlayersInMap(Map map) {
-        int npSize = map.getPlayers().size();
+    /**
+     * Players in the first map after login. {@link #getPlayerMapTransfer} can't be used for that: it writes to the local
+     * player object [004555D6] and the client doesn't create it until the first map is loaded.
+     */
+    // [00446B10]
+    public static EndianWriter getPlayersInMap(Player player, Map map) {
+        List<Player> players = getMapPlayers(player, map);
 
-        EndianWriter w = new EndianWriter(6 + (npSize * 160));
+        EndianWriter w = new EndianWriter(6 + (players.size() * 160));
         w.writeShort(PacketOperations.Game_Enter.Id);
         w.write(0);
         w.write(2);
 
-        w.writeShort(npSize);
-        for (Player player : map.getPlayers().values()) {
-            player.encode(w);
+        w.writeShort(players.size());
+        for (Player p : players) {
+            p.encode(w);
         }
         return w;
+    }
+
+    /**
+     * The list must contain the receiving player: it's the only thing that marks the local player as being in the map
+     * (dword_96EC28) and the client ignores its own id in {@link #getPlayerAppear}. Without the mark the client never
+     * assigns its attacker id (player + 62920) and every attack goes through monsters [00454540].
+     */
+    private static List<Player> getMapPlayers(Player player, Map map) {
+        // the player isn't in the map yet when the list is sent
+        List<Player> players = new ArrayList<>();
+        players.add(player);
+        map.getPlayers().values().stream().filter(p -> p.getId() != player.getId()).forEach(players::add);
+        return players;
     }
 
     public static EndianWriter getPlayerAppear(Player player) {
@@ -146,11 +167,14 @@ public class GamePacketCreator {
         return w;
     }
 
-    // [00055320]
+    /**
+     * Only for a player that is already in a map, see {@link #getPlayersInMap}
+     */
+    // [00455320]
     public static EndianWriter getPlayerMapTransfer(Player player, Map map) {
-        int npSize = map.getPlayers().size();
+        List<Player> players = getMapPlayers(player, map);
 
-        EndianWriter w = new EndianWriter(14 + (npSize * 160));
+        EndianWriter w = new EndianWriter(14 + (players.size() * 160));
         w.writeShort(PacketOperations.Map_Transfer.Id);
         w.write(0);
         w.write(2);
@@ -161,9 +185,9 @@ public class GamePacketCreator {
         w.writeShort(player.getLocation().getX());
         w.writeShort(player.getLocation().getY());
 
-        w.writeShort(npSize);
-        for (Player players : map.getPlayers().values()) {
-            players.encode(w);
+        w.writeShort(players.size());
+        for (Player p : players) {
+            p.encode(w);
         }
         return w;
     }
