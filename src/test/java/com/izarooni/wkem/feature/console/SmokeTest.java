@@ -365,6 +365,7 @@ public class SmokeTest {
             exp(a, bridge);
             growth(a, bridge);
             death(a, b, bridge);
+            social(a, b, bridge);
             leave(a, b, bridge);
         }
         b.close();
@@ -654,6 +655,82 @@ public class SmokeTest {
         equal("full hp", player.get("max_hp"), player.get("hp"));
     }
 
+    /** @return the slot of an item in the item bag */
+    private static int slotOf(Bridge bridge, String name, int itemID) throws Exception {
+        for (String s : bridge.storage(name, "Item").split(" ")) {
+            if (s.contains(":" + itemID + "x")) return Integer.parseInt(s.substring(0, s.indexOf(':')));
+        }
+        return -1;
+    }
+
+    private static void social(Client a, Client b, Bridge bridge) throws Exception {
+        a.command("/map 301");
+        a.command("/level 30");
+        a.command("/item 1675 1");
+        a.command("/item " + MpPotion + " 3");
+
+        b.clear();
+        a.send(165, body().text("Watcher", 20));
+        Packet p = b.await(165);
+        check("friend request", p != null && p.text(0, 20).equals("Smoky"));
+        a.clear();
+        b.send(166, body().b(0).text("Smoky", 20));
+        p = a.await(166);
+        check("now friends", p != null && p.u8(0) == 0 && p.text(1, 20).equals("Watcher"));
+        b.clear();
+        a.send(139, body().b(0).text("Watcher", 20).b(5).text("hello", 5));
+        p = b.await(139);
+        check("whisper", p != null && p.u8(0) == 0 && p.text(1, 20).equals("Smoky") && p.text(22, 5).equals("hello"));
+
+        b.clear();
+        a.send(126, body().b(0).s(b.id).text("Watcher", 20).b(0).b(0));
+        p = b.await(126);
+        check("party invitation", p != null && p.size() == 25);
+        a.clear();
+        b.send(127, body().b(1).b(0).s(a.id).text("Smoky", 20).b(0).b(0));
+        p = a.await(128);
+        check("both are in the party", p != null && p.size() == 5 + 2 * 39 && p.u16(0) == a.id);
+
+        a.clear();
+        a.send(202, body().text("Smokers", 17).b(1).b(slotOf(bridge, "Smoky", 1675)).s(1675));
+        p = a.await(202);
+        check("guild created", p != null && p.u8(0) == 0);
+        equal("the stone is used up", -1, slotOf(bridge, "Smoky", 1675));
+        b.clear();
+        a.send(205, body().text("Watcher", 20).text("Smokers", 17));
+        p = b.await(205);
+        check("guild invitation", p != null && p.size() == 37 && p.text(20, 17).equals("Smokers"));
+        a.clear();
+        b.send(206, body().b(0).text("Smoky", 20));
+        p = a.await(207);
+        check("joined the guild", p != null && p.size() == 28);
+
+        b.clear();
+        a.send(79, body().b(0).s(a.id).s(b.id));
+        p = b.await(79);
+        check("trade request", p != null && p.size() == 5 && p.u16(1) == a.id);
+        a.clear();
+        b.send(79, body().b(1).b(0).s(a.id).s(b.id));
+        p = a.await(79);
+        check("trade opened", p != null && p.size() == 6 && p.u8(1) == 0);
+        int before = ((Number) bridge.player("Watcher").get("zed")).intValue();
+        a.command("/zed 100");
+        a.send(80, body().s(a.id).b(8).i(100));
+        a.send(80, body().s(a.id).b(0).b(1).b(slotOf(bridge, "Smoky", MpPotion)).s(MpPotion).s(2).i(0).i(0).s(0).b(0));
+        p = b.await(80);
+        check("offered zed", p != null && p.size() == 8 && p.i32(4) == 100);
+        p = b.await(80);
+        check("offered potions", p != null && p.size() == 21 && p.u16(6) == MpPotion && p.u16(8) == 2);
+        a.send(81, body().b(0));
+        p = b.await(81);
+        check("partner confirmed", p != null && p.u8(0) == 0);
+        b.send(81, body().b(0));
+        p = b.await(82);
+        check("trade completed", p != null && p.u8(0) == 0);
+        equal("zed received", before + 100, ((Number) bridge.player("Watcher").get("zed")).intValue());
+        check("potions received", bridge.storage("Watcher", "Item").contains(":" + MpPotion + "x"));
+    }
+
     /** everything that must survive a restart */
     private static String describe(Bridge bridge, String name) throws Exception {
         Map<?, ?> p = bridge.player(name);
@@ -705,6 +782,8 @@ public class SmokeTest {
         try (Bridge bridge = new Bridge()) {
             System.out.println("STATE " + describe(bridge, "Smoky") + "| " + a.command("/warehouse") + " | " + a.command("/listskills") + " | " + a.command("/quest list"));
         }
+        check("friend after a restart", a.command("/friend").contains("Watcher"));
+        check("guild after a restart", a.command("/guild info").contains("Smokers"));
         a.close();
         Client third = enter("smoke", "secret", 2, "Third");
         check("third character enters the game", third.info != null);
