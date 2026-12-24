@@ -6,6 +6,7 @@ import com.izarooni.wkem.feature.inventory.InventoryFeature;
 import com.izarooni.wkem.feature.jobs.JobsFeature;
 import com.izarooni.wkem.feature.portals.PortalsFeature;
 import com.izarooni.wkem.feature.quests.QuestsFeature;
+import com.izarooni.wkem.feature.shops.ShopsFeature;
 import com.izarooni.wkem.feature.skills.SkillsFeature;
 import com.izarooni.wkem.feature.warehouse.WarehouseFeature;
 import com.izarooni.wkem.life.Player;
@@ -30,6 +31,7 @@ public class Features {
         features.add(new PortalsFeature());
         features.add(new CombatFeature());
         features.add(new QuestsFeature());
+        features.add(new ShopsFeature());
     }
 
     private Features() {
