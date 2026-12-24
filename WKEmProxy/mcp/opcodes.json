@@ -251,7 +251,7 @@
   "249": {"name": "Attendance"},
   "250": {"name": "Unk0x00FA"},
   "251": {"name": "Unk0x00FB"},
-  "252": {"name": "UseWarper"},
+  "252": {"name": "UseWarper", "handled": "WarperRequest"},
   "253": {"name": "Unk0x00FD"},
   "254": {"name": "Unk0x00FE"},
   "255": {"name": "CashBuyItem", "handled": "CashBuyRequest"},

@@ -149,6 +149,7 @@ public class PortalsTest {
             data(channel);
             packets(con, channel);
             rules(con, channel);
+            warpers(con, channel);
             positions(con, channel);
             concurrency(con, channel);
             login(con, channel);
@@ -271,6 +272,74 @@ public class PortalsTest {
         channel.getMap(mapID).addEntity(p);
         take(p);
         return p;
+    }
+
+    static void warp(Player p, int npcID, int index, int mapID) throws Exception {
+        EndianWriter w = new EndianWriter();
+        w.writeShort(npcID);
+        w.writeShort(index);
+        w.writeShort(mapID);
+        PacketRequest r = PacketOperations.handlerOf(252).getDeclaredConstructor().newInstance();
+        r.setUser(p.getUser());
+        if (r.process(new EndianReader(w.array()))) r.run();
+    }
+
+    static void warpers(Connection con, Channel channel) throws Exception {
+        Player p = at(con, channel, 301);
+        p.setHp(50);
+        int used = 0;
+        for (int npcID : new int[]{442, 443, 444, 449, 546, 553, 617, 645}) {
+            List<com.izarooni.wkem.feature.shops.ShopItem> stock = com.izarooni.wkem.feature.shops.ShopFactory.getStock(npcID);
+            TemplateMap home = templates.values().stream().filter(t -> t.spawnPoints != null && t.spawnPoints.stream().anyMatch(s -> s.id == npcID)).findFirst().orElse(null);
+            System.out.println("warper " + npcID + " in " + home + ": " + stock);
+            if (home == null) continue;
+            channel.replaceMap(new Map(home.id)); // the other tests removed its npcs
+            for (int i = 0; i < stock.size(); i++) {
+                int price = stock.get(i).price, map = stock.get(i).id, level = stock.get(i).levelRequirement;
+                MapTransfers.transfer(p, home.id, null);
+                p.setLevel((byte) level);
+                p.setZed(price - 1);
+                take(p);
+                warp(p, npcID, i, map);
+                List<byte[]> l = take(p);
+                check("too expensive", "252", ops(l));
+                check("refused", 1, (int) l.get(0)[2]);
+                p.setZed(price + 7);
+                if (level > 1) {
+                    p.setLevel((byte) (level - 1));
+                    warp(p, npcID, i, map);
+                    check("level too low", home.id, p.getMapId());
+                    p.setLevel((byte) level);
+                }
+                warp(p, npcID, i, map + 1);
+                warp(p, npcID, i + 1, map);
+                warp(p, 20, i, map);
+                warp(p, 65535, i, map);
+                p.setHp(0);
+                warp(p, npcID, i, map);
+                p.setHp(50);
+                check("still there", home.id, p.getMapId());
+                check("not paid", price + 7, p.getZed());
+                take(p);
+                warp(p, npcID, i, map);
+                l = take(p);
+                l.removeIf(b -> u16(b, -2) != 252 && u16(b, -2) != 60);
+                check("steps", "252 60/0/2 60/0/3 60/0/4 60/0/5", ops(l));
+                check("result", "0 9 " + 7, l.get(0)[2] + " " + l.get(0).length + " " + buf(l.get(0)).getInt(5));
+                check("arrived", map, p.getMapId());
+                check("paid", 7, p.getZed());
+                used++;
+                if (map != home.id) {
+                    p.setZed(price);
+                    if (channel.getMap(map).getNpcs().values().stream().noneMatch(n -> n.getTemplate().id == npcID)) {
+                        warp(p, npcID, i, map);
+                        check("npc in another map", price, p.getZed());
+                    }
+                }
+            }
+        }
+        check("warps used", true, used > 10);
+        p.dispose();
     }
 
     static void rules(Connection con, Channel channel) throws Exception {
