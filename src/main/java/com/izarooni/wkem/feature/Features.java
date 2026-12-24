@@ -5,6 +5,7 @@ import com.izarooni.wkem.feature.inventory.InventoryFeature;
 import com.izarooni.wkem.feature.jobs.JobsFeature;
 import com.izarooni.wkem.feature.portals.PortalsFeature;
 import com.izarooni.wkem.feature.skills.SkillsFeature;
+import com.izarooni.wkem.feature.warehouse.WarehouseFeature;
 import com.izarooni.wkem.life.Player;
 
 import java.sql.Connection;
@@ -19,6 +20,7 @@ public class Features {
     static {
         // one line per feature
         features.add(new InventoryFeature());
+        features.add(new WarehouseFeature());
         features.add(new CashShopFeature());
         features.add(new SkillsFeature());
         // after everything that changes stats: HP is limited to the maximum when it's loaded

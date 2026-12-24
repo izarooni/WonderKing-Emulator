@@ -3,6 +3,7 @@ package com.izarooni.wkem.event;
 import com.izarooni.wkem.client.User;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 import com.izarooni.wkem.packet.magic.LoginPacketCreator;
+import com.izarooni.wkem.feature.warehouse.WarehouseFeature;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.util.Trunk;
 
@@ -43,6 +44,7 @@ public class PlayerDeleteRequest extends PacketRequest {
                 ps.setInt(1, player.getId());
                 ps.executeUpdate();
             }
+            WarehouseFeature.onPlayerDeleted(con, user.getId());
         } catch (SQLException e) {
             getLogger().error("Failed to delete character '{}', ID: {}", player.getUsername(), player.getId(), e);
             return;

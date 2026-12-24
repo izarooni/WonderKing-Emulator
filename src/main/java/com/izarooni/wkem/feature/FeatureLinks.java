@@ -9,6 +9,7 @@ import com.izarooni.wkem.feature.jobs.Progress;
 import com.izarooni.wkem.feature.portals.PortalKeys;
 import com.izarooni.wkem.feature.skills.SkillEffects;
 import com.izarooni.wkem.feature.skills.Skills;
+import com.izarooni.wkem.feature.warehouse.WarehouseFeature;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.life.meta.storage.Item;
 import com.izarooni.wkem.life.meta.storage.Storage;
@@ -61,6 +62,7 @@ class FeatureLinks {
     private static void connectCashItems() {
         registerCashUse(Item.Type.Bag_Plus_Item, player -> addBag(player, StorageType.Item));
         registerCashUse(Item.Type.Bag_Plus_Equip, player -> addBag(player, StorageType.Equip));
+        registerCashUse(Item.Type.Bag_Plus_WH, WarehouseFeature::addBag);
         registerCashUse(Item.Type.Stat_Reset, Progress::resetStats);
         registerCashUse(Item.Type.Skill_Reset, player -> {
             if (!Skills.hasSkills(player)) return false;

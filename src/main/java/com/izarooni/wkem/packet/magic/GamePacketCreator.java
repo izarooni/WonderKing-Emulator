@@ -3,6 +3,7 @@ package com.izarooni.wkem.packet.magic;
 import com.izarooni.wkem.feature.jobs.ExpTable;
 import com.izarooni.wkem.feature.jobs.StatFormula;
 import com.izarooni.wkem.feature.skills.SkillPacketCreator;
+import com.izarooni.wkem.feature.warehouse.WarehouseFeature;
 import com.izarooni.wkem.life.Npc;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.life.meta.storage.Storage;
@@ -53,7 +54,7 @@ public class GamePacketCreator {
         w.write(etc.getBags()); // 737
         equip.encodeBags(w); // 738
         etc.encodeBags(w);
-        w.write(0); // warehouse bags
+        WarehouseFeature.encodeGameEnter(w, player);
         SkillPacketCreator.encodeSkills(w, player);
         return w;
     }
