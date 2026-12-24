@@ -2,6 +2,8 @@
 Developed using Java 11.    
 This is just for experience and trying out different coding techniques. Not really sticking to any theme of naming conventions or structures.  
 Hoping to make this project super simple and "plug and play" where anybody can download and start a server.  
+
+**Game version:** WonderKing US, version 97 (from `LoadVer.dat`), with the `Load.exe` built on May 20, 2011.
  
 The socket ports used starts at `10001` which is the login server.  
 Each channel also has it's own port which is calculated based on the channel ID and server ID.  
