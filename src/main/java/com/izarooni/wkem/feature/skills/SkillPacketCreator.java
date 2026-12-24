@@ -1,6 +1,7 @@
 package com.izarooni.wkem.feature.skills;
 
 import com.izarooni.wkem.life.Player;
+import com.izarooni.wkem.life.meta.DynamicStats;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.packet.magic.PacketOperations;
 
@@ -184,8 +185,11 @@ public class SkillPacketCreator {
         w.writeShort(x); // 8
         w.writeShort(y); // 10
         w.writeInt(0); // 12
-        w.writeInt(0); // 16 - only read in pvp maps
-        w.writeInt(0); // 20 - only read in pvp maps
+        // the client copies these to its party list if the caster is in it, whatever the map is [004406B1]
+        w.writeShort(DynamicStats.limit(player.getHp())); // 16
+        w.writeShort(DynamicStats.limit(player.getMaxHp())); // 18
+        w.writeShort(DynamicStats.limit(player.getMp())); // 20
+        w.writeShort(DynamicStats.limit(player.getMaxMp())); // 22
         return w;
     }
 

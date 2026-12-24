@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.ObjLongConsumer;
 
 /**
  * State changes of npcs and players in combat. Everything here can be called from any thread.
@@ -31,6 +32,7 @@ public class Combat {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(Combat.class);
     private static final List<KillListener> killListeners = new CopyOnWriteArrayList<>();
+    private static volatile ObjLongConsumer<Player> expReward = PlayerGains::gainExp;
 
     private Combat() {
     }
@@ -40,6 +42,13 @@ public class Combat {
      */
     public static void addKillListener(KillListener listener) {
         killListeners.add(listener);
+    }
+
+    /**
+     * @param reward gives the experience of a killed npc, called without any locks
+     */
+    public static void setExpReward(ObjLongConsumer<Player> reward) {
+        expReward = reward;
     }
 
     /**
@@ -68,7 +77,7 @@ public class Combat {
 
     private static void reward(Player player, Map map, Npc npc, NpcCombatData data) {
         TemplateNpc template = NpcFactory.getNpc(npc.getTemplate().id);
-        if (template.exp > 0) PlayerGains.gainExp(player, template.exp);
+        if (template.exp > 0) expReward.accept(player, template.exp);
 
         ThreadLocalRandom rng = ThreadLocalRandom.current();
         List<NpcCombatData.Loot> loot = data.roll(rng);

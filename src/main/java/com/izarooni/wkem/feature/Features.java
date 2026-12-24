@@ -6,6 +6,7 @@ import com.izarooni.wkem.feature.console.ConsoleFeature;
 import com.izarooni.wkem.feature.inventory.InventoryFeature;
 import com.izarooni.wkem.feature.jobs.JobsFeature;
 import com.izarooni.wkem.feature.monsterbook.MonsterBookFeature;
+import com.izarooni.wkem.feature.party.PartyFeature;
 import com.izarooni.wkem.feature.portals.PortalsFeature;
 import com.izarooni.wkem.feature.quests.QuestsFeature;
 import com.izarooni.wkem.feature.shops.ShopsFeature;
@@ -42,6 +43,7 @@ public class Features {
         features.add(new QuestsFeature());
         features.add(new ShopsFeature());
         features.add(new MonsterBookFeature());
+        features.add(new PartyFeature());
         features.add(new ConsoleFeature());
     }
 

@@ -1,6 +1,8 @@
 package com.izarooni.wkem.feature.combat;
 
 import com.izarooni.wkem.client.User;
+import com.izarooni.wkem.feature.Features;
+import com.izarooni.wkem.feature.PlayerGains;
 import com.izarooni.wkem.feature.inventory.PlayerItems;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.life.meta.storage.Item;
@@ -28,6 +30,25 @@ public class MapDrops {
     // TODO placeholders; the client has no value for either
     private static final long LifetimeMillis = TimeUnit.SECONDS.toMillis(60);
     private static final int MaxPickupDistance = 1000;
+
+    /**
+     * Drops that a player may pick up for others
+     */
+    public interface LootRule {
+        /**
+         * @param ownerID who may pick it up first, or 0
+         */
+        boolean isShared(Player player, int ownerID);
+
+        /**
+         * @return who to give a shared drop to; the next one is only tried if the previous one has no space
+         */
+        List<Player> getReceivers(Player player);
+
+        void onReceived(Player receiver, Drop drop);
+    }
+
+    private static volatile LootRule lootRule;
 
     public static class Drop {
         public final int index, ownerID, quantity, x, y;
@@ -60,6 +81,10 @@ public class MapDrops {
 
     public MapDrops(Map map) {
         this.map = map;
+    }
+
+    public static void setLootRule(LootRule rule) {
+        lootRule = rule;
     }
 
     /**
@@ -96,13 +121,21 @@ public class MapDrops {
     public boolean pickup(Player player, int index) {
         Drop drop = drops.get(index);
         if (drop == null) return false;
-        if (drop.ownerID != player.getId() && drop.getOwnerSecondsLeft() > 0) return false;
+        LootRule rule = lootRule;
+        boolean shared = rule != null && rule.isShared(player, drop.ownerID);
+        if (!shared && drop.ownerID != player.getId() && drop.getOwnerSecondsLeft() > 0) return false;
         if (Math.abs(player.getLocation().getX() - drop.x) > MaxPickupDistance) return false;
         // two players, or one player twice, can get here at once
         if (!drop.taken.compareAndSet(false, true)) return false;
         boolean given = false;
+        Player receiver = player;
         try {
-            given = PlayerItems.give(player, drop.item); // also knows the money item
+            if (shared) {
+                receiver = giveShared(rule, player, drop);
+                given = receiver != null;
+            } else {
+                given = PlayerItems.give(player, drop.item); // also knows the money item
+            }
         } finally {
             if (!given) drop.taken.set(false);
         }
@@ -111,8 +144,23 @@ public class MapDrops {
                 drops.remove(drop.index, drop);
                 map.sendPacket(CombatPackets.getItemPickup(player, drop));
             }
+            if (shared) rule.onReceived(receiver, drop);
         }
         return given;
+    }
+
+    /**
+     * @return who got it, or null
+     */
+    private static Player giveShared(LootRule rule, Player player, Drop drop) {
+        for (Player receiver : rule.getReceivers(player)) {
+            // someone who isn't in the game anymore may already have been saved
+            synchronized (PlayerGains.class) {
+                if (receiver != player && Features.getOnlinePlayer(receiver.getId()) != receiver) continue;
+                if (PlayerItems.give(receiver, drop.item)) return receiver;
+            }
+        }
+        return null;
     }
 
     void expire() {

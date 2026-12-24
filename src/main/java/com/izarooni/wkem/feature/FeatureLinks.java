@@ -4,6 +4,7 @@ import com.izarooni.wkem.feature.cashshop.CashPacketCreator;
 import com.izarooni.wkem.feature.cashshop.CashShop;
 import com.izarooni.wkem.feature.combat.Combat;
 import com.izarooni.wkem.feature.combat.DamageLimit;
+import com.izarooni.wkem.feature.combat.MapDrops;
 import com.izarooni.wkem.feature.inventory.EquipRules;
 import com.izarooni.wkem.feature.inventory.ItemDrops;
 import com.izarooni.wkem.feature.inventory.ItemUse;
@@ -12,6 +13,8 @@ import com.izarooni.wkem.feature.jobs.Jobs;
 import com.izarooni.wkem.feature.jobs.JobsFeature;
 import com.izarooni.wkem.feature.jobs.Progress;
 import com.izarooni.wkem.feature.monsterbook.MonsterBook;
+import com.izarooni.wkem.feature.party.Parties;
+import com.izarooni.wkem.feature.party.PartyLoot;
 import com.izarooni.wkem.feature.portals.MapTransfers;
 import com.izarooni.wkem.feature.portals.PortalKeys;
 import com.izarooni.wkem.feature.quests.QuestHooks;
@@ -44,6 +47,7 @@ class FeatureLinks {
         connectCombat();
         connectItems();
         connectCashItems();
+        connectParties();
 
         MapTransfers.setQuestAccepted((player, questID) ->
                 QuestProgress.isActive(player, questID) || QuestProgress.isCompleted(player, questID));
@@ -91,6 +95,12 @@ class FeatureLinks {
                 map.getDrops().spawn(player.getId(), Combat.DropOwnerSeconds, card, 1, npc.getLocation().getX(), npc.getLocation().getY());
             }
         });
+    }
+
+    private static void connectParties() {
+        SkillEffects.setPartyPredicate(Parties::isSameParty);
+        Combat.setExpReward(Parties::reward);
+        MapDrops.setLootRule(new PartyLoot());
     }
 
     private static void connectItems() {
