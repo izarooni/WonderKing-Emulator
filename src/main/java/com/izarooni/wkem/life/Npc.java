@@ -1,5 +1,6 @@
 package com.izarooni.wkem.life;
 
+import com.izarooni.wkem.feature.combat.NpcMotion;
 import com.izarooni.wkem.io.NpcFactory;
 import com.izarooni.wkem.io.meta.TemplateNpc;
 import com.izarooni.wkem.io.meta.TemplateSpawnPoint;
@@ -18,6 +19,7 @@ public class Npc extends Entity {
     private short direction;
     private volatile boolean dead;
     private long respawnTime;
+    private volatile NpcMotion motion;
 
     public Npc(TemplateSpawnPoint template) {
         this.template = template;
@@ -69,6 +71,7 @@ public class Npc extends Entity {
     }
 
     public void die() {
+        motion.die(System.currentTimeMillis());
         // entityType is the respawn delay in seconds [00457620]; the death animation takes 2.5 seconds
         respawnTime = System.currentTimeMillis() + Math.max(3, template.entityType) * 1000L;
         dead = true;
@@ -83,6 +86,27 @@ public class Npc extends Entity {
         setMp(getMaxMp());
         setLocation(new Vector2D(template.area.x + ThreadLocalRandom.current().nextInt(Math.max(1, template.area.width)), template.area.y));
         dead = false;
+    }
+
+    /**
+     * @return a copy of where the npc is now
+     */
+    @Override
+    public Vector2D getLocation() {
+        return new Vector2D(motion.getX(System.currentTimeMillis()), super.getLocation().y);
+    }
+
+    /**
+     * Puts the npc there, standing still
+     */
+    @Override
+    public void setLocation(Vector2D location) {
+        super.setLocation(location);
+        motion = new NpcMotion(location.x, getMinX(), getMaxX(), System.currentTimeMillis());
+    }
+
+    public NpcMotion getMotion() {
+        return motion;
     }
 
     public TemplateSpawnPoint getTemplate() {

@@ -39,6 +39,8 @@ public class NpcCombatData {
     int type;
     int protection; // 2: can't be hit [00443FF0]
     int weakness; // most damage that a negative elemental resistance adds [00444090]
+    int knockback; // distance
+    float knockbackSeconds;
     int minMoney, maxMoney, moneyChance;
     int[] items, chances, quantities;
 
@@ -63,6 +65,8 @@ public class NpcCombatData {
             NpcCombatData npc = new NpcCombatData();
             npc.id = reader.readInt(offset + 4);
             npc.type = reader.readInt(offset + 8);
+            npc.knockback = reader.readInt(offset + 776) > 0 ? 0 : reader.readInt(offset + 40); // 776 - never pushed
+            npc.knockbackSeconds = Float.intBitsToFloat(reader.readInt(offset + 48));
             for (int j = 0; j < 4; j++) npc.weakness = Math.max(npc.weakness, -reader.readInt(offset + 100 + j * 4));
             // The client doesn't use the money and chance fields. Their meaning is a guess from the values:
             // min is never above max and no chance is above 100.
@@ -87,6 +91,18 @@ public class NpcCombatData {
     // [00443FF0]
     boolean isAttackable() {
         return type != TypeUntouchable && protection != 2 && id != 194;
+    }
+
+    boolean isMovedByHits() {
+        if (knockback < 1) return false;
+        switch (id) {
+            // these have a distance, but the client doesn't use it for them [0048C6A0] [0048C8C0] [0048CFC0]
+            case 29: case 38: case 53: case 54: case 55: case 194: case 205: case 210: case 222: case 275: case 276:
+            case 277: case 278: case 327: case 328: case 348: case 478:
+                return false;
+            default:
+                return true;
+        }
     }
 
     List<Loot> roll(Random rng) {

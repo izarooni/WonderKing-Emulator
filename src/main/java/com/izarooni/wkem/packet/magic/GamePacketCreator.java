@@ -164,8 +164,11 @@ public class GamePacketCreator {
         return w;
     }
 
+    /**
+     * @param speed distance per frame
+     */
     // [0043FF60]
-    public static EndianWriter getNpcMove(Npc npc, Vector2D destination) {
+    public static EndianWriter getNpcMove(Npc npc, Vector2D destination, float speed) {
         // 20 bytes
         EndianWriter w = new EndianWriter(22);
         w.writeShort(PacketOperations.NpcMove.Id);
@@ -175,7 +178,7 @@ public class GamePacketCreator {
         w.writeShort(npc.getLocation().getX()); // 4
         w.writeShort(npc.getLocation().getY()); // 6 - not used by the client
         w.writeShort(destination.getX()); // 8
-        w.writeFloat(npc.getVelocity().x); // 10
+        w.writeFloat(speed); // 10
         w.writeShort(destination.getY()); // 14
         w.writeShort(npc.getMinX()); // 16
         w.writeShort(npc.getMaxX()); // 18

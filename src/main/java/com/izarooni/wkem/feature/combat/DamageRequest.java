@@ -25,7 +25,7 @@ public class DamageRequest extends PacketRequest {
     private static final int MaxDistance = 1500;
 
     private byte type, skillLevel;
-    private int targetID, damage, attackerID, skillID;
+    private int targetID, knockback, damage, attackerID, skillID;
 
     @Override
     public boolean process(EndianReader reader) {
@@ -33,7 +33,7 @@ public class DamageRequest extends PacketRequest {
         if (reader.available() < 29) return false;
         type = reader.readByte(); // 0
         targetID = reader.readShort() & 0xFFFF; // 1
-        reader.readShort(); // 3 - knockback animation
+        knockback = reader.readShort() & 0xFFFF; // 3 - see NpcMotion.getDirection
         damage = reader.readShort() & 0xFFFF; // 5
         reader.readByte(); // 7 - source of the damage; 3 is a fall [00457620]
         attackerID = reader.readShort() & 0xFFFF; // 8
@@ -70,7 +70,7 @@ public class DamageRequest extends PacketRequest {
             return;
         }
         if (damage > max) getLogger().warn("{} reported {} damage, limited to {}", player, damage, max);
-        if (!Combat.damageNpc(player, map, npc, Math.min(damage, max)) && npc.isDead()) {
+        if (!Combat.damageNpc(player, map, npc, Math.min(damage, max), NpcMotion.getDirection(knockback)) && npc.isDead()) {
             // the client still has it alive
             getUser().sendPacket(GamePacketCreator.getNpcDisappear(npc.getObjectID()));
         }

@@ -57,11 +57,11 @@ public abstract class Entity implements Disposable {
         this.maxMp = maxMp;
     }
 
-    public final Vector2D getLocation() {
+    public Vector2D getLocation() {
         return location;
     }
 
-    public final void setLocation(Vector2D location) {
+    public void setLocation(Vector2D location) {
         this.location = location;
     }
 

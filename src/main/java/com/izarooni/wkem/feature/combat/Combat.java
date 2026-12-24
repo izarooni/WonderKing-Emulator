@@ -59,6 +59,13 @@ public class Combat {
      * @return false if the npc is already dead or can't be damaged
      */
     public static boolean damageNpc(Player player, Map map, Npc npc, int damage) {
+        return damageNpc(player, map, npc, damage, 0);
+    }
+
+    /**
+     * @param direction where the hit pushes the npc, see {@link NpcMotion#getDirection}
+     */
+    static boolean damageNpc(Player player, Map map, Npc npc, int damage, int direction) {
         NpcCombatData data = NpcCombatData.get(npc.getTemplate().id);
         if (damage < 1 || data == null || !data.isAttackable() || npc.getMaxHp() < 1) return false;
 
@@ -67,6 +74,7 @@ public class Combat {
         synchronized (map) {
             if (npc.isDead()) return false;
             npc.setHp(Math.max(0, npc.getHp() - damage));
+            npc.getMotion().push(data, direction, System.currentTimeMillis());
             killed = npc.getHp() == 0;
             if (killed) npc.die();
             map.sendPacket(CombatPackets.getNpcHpMp(npc));

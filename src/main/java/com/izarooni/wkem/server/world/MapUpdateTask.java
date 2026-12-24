@@ -52,17 +52,16 @@ public class MapUpdateTask implements Runnable {
 
             Random rng = new Random();
             float x = ((rng.nextFloat() * (max - min + 1) + min));
-            var destination = new Vector2D(x, npc.getLocation().y);
-            if (npc.getVelocity().x == 0) {
-                // stationary npc
-                destination = npc.getLocation();
+            Vector2D location = npc.getLocation();
+            var destination = new Vector2D(x, location.y);
+            float speed = SkillEffects.getWalkSpeed(npc);
+            if (speed == 0) {
+                // stationary or stunned npc
+                destination = location;
             }
-            npc.setDirection((short) Integer.compare(destination.getX(), npc.getLocation().getX()));
-            map.sendPacket(GamePacketCreator.getNpcMove(npc, destination));
-            // the client walks there at this many pixels per frame, and a new destination is given every second
-            float step = SkillEffects.getWalkSpeed(npc) * 60;
-            float dx = Math.max(-step, Math.min(step, destination.x - npc.getLocation().x));
-            npc.setLocation(new Vector2D(npc.getLocation().x + dx, destination.y));
+            npc.setDirection((short) Integer.compare(destination.getX(), location.getX()));
+            if (npc.getDirection() != 0) npc.getMotion().walk(destination.getX(), speed, System.currentTimeMillis());
+            map.sendPacket(GamePacketCreator.getNpcMove(npc, destination, speed));
         }
     }
 }

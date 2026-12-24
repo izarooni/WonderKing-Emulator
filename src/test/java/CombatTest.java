@@ -128,6 +128,7 @@ public class CombatTest {
 
         scarecrow();
         rejectedHits();
+        knockback();
         loot();
         concurrentKill();
         concurrentPickup();
@@ -279,6 +280,64 @@ public class CombatTest {
             if (t != null && t.spawnPoints != null && t.spawnPoints.stream().anyMatch(s -> s.id == template)) return new Map(id);
         }
         throw new AssertionError("npc " + template + " is in no map");
+    }
+
+    private static EndianWriter push(int target, int damage, int knockback) {
+        byte[] body = hit(1, target, damage, 1, 14, 0).array();
+        body[3] = (byte) knockback;
+        body[4] = (byte) (knockback >> 8);
+        EndianWriter w = new EndianWriter();
+        w.write(body);
+        return w;
+    }
+
+    /**
+     * the center of the drops of one kill, or null if there are none
+     */
+    private static Integer kill(FakeUser a, Npc npc, int push) throws Exception {
+        npc.setHp(1);
+        a.clear();
+        send(a, 46, push(npc.getObjectID(), 1, push));
+        check(npc.isDead(), "killed");
+        int count = 0, sum = 0;
+        for (EndianReader r : a.of(44)) {
+            r.skip(10);
+            sum += r.readShort();
+            count++;
+        }
+        return count == 0 ? null : sum / count;
+    }
+
+    private static void near(int expected, int actual, int tolerance, String what) {
+        check(Math.abs(expected - actual) <= tolerance, what + ": expected " + expected + " but got " + actual);
+    }
+
+    private static void knockback() throws Exception {
+        Map map = mapWith(22);
+        Npc npc = find(map, 22);
+        int middle = (npc.getMinX() + npc.getMaxX()) / 2;
+        float y = npc.getLocation().y;
+        check(npc.getMaxX() - npc.getMinX() > 200, "room to walk");
+        FakeUser a = enter(map, 1, middle, npc.getLocation().getY());
+
+        int drops = 0;
+        for (int i = 0; i < 40; i++) {
+            npc.respawn();
+            npc.setLocation(new com.izarooni.wkem.util.Vector2D(middle, y));
+            Integer x = kill(a, npc, 1);
+            if (x != null) near(middle - 14, x, 1, "pushed to the left");
+
+            // it began to walk half a second ago
+            npc.respawn();
+            npc.setLocation(new com.izarooni.wkem.util.Vector2D(middle, y));
+            npc.getMotion().walk(npc.getMaxX(), 1, System.currentTimeMillis() - 500);
+            x = kill(a, npc, 0);
+            if (x == null) continue;
+            near(middle + 32, x, 5, "killed while walking");
+            drops++;
+        }
+        check(drops > 5, "drops " + drops);
+        npc.respawn();
     }
 
     private static long totalExp(Player player) {
