@@ -3,6 +3,7 @@ package com.izarooni.wkem.event;
 import com.izarooni.wkem.client.User;
 import com.izarooni.wkem.client.meta.QuestMission;
 import com.izarooni.wkem.feature.jobs.JobsFeature;
+import com.izarooni.wkem.feature.quests.QuestProgress;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.packet.magic.PacketOperations;
@@ -51,11 +52,11 @@ public class PlayerNpcTalkRequest extends PacketRequest {
         User user = getUser();
         Player player = user.getPlayer();
 
-        if (!player.getMap().getNpcs().containsKey(objectID)) {
+        if (!QuestProgress.isNpcPresent(player, npcID, objectID)) {
             getLogger().warn("NPC {} not found in map {}", npcID, player.getMap());
             return;
         }
-        user.sendPacket(getNpcQuests((short) npcID, player.getQuests()));
+        user.sendPacket(getNpcQuests((short) npcID, QuestProgress.getNpcQuests(player, npcID)));
         JobsFeature.onNpcTalk(player, player.getMap().getNpcs().get(objectID));
     }
 }

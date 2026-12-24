@@ -2,13 +2,19 @@ package com.izarooni.wkem.feature;
 
 import com.izarooni.wkem.feature.cashshop.CashPacketCreator;
 import com.izarooni.wkem.feature.cashshop.CashShop;
+import com.izarooni.wkem.feature.combat.Combat;
 import com.izarooni.wkem.feature.combat.DamageLimit;
 import com.izarooni.wkem.feature.inventory.EquipRules;
 import com.izarooni.wkem.feature.inventory.ItemDrops;
 import com.izarooni.wkem.feature.inventory.ItemUse;
 import com.izarooni.wkem.feature.inventory.PlayerItems;
+import com.izarooni.wkem.feature.jobs.Jobs;
+import com.izarooni.wkem.feature.jobs.JobsFeature;
 import com.izarooni.wkem.feature.jobs.Progress;
+import com.izarooni.wkem.feature.portals.MapTransfers;
 import com.izarooni.wkem.feature.portals.PortalKeys;
+import com.izarooni.wkem.feature.quests.QuestHooks;
+import com.izarooni.wkem.feature.quests.QuestProgress;
 import com.izarooni.wkem.feature.skills.SkillDamage;
 import com.izarooni.wkem.feature.skills.SkillEffects;
 import com.izarooni.wkem.feature.skills.Skills;
@@ -37,6 +43,9 @@ class FeatureLinks {
         connectCombat();
         connectItems();
         connectCashItems();
+
+        MapTransfers.setQuestAccepted((player, questID) ->
+                QuestProgress.isActive(player, questID) || QuestProgress.isCompleted(player, questID));
     }
 
     private static int[] getJobs(Player player) {
@@ -46,11 +55,31 @@ class FeatureLinks {
     private static void connectJobs() {
         EquipRules.jobs = FeatureLinks::getJobs;
         Skills.setJobProvider(FeatureLinks::getJobs);
+        QuestProgress.setHooks(new QuestHooks() {
+            @Override
+            public boolean hasJob(Player player, int job) {
+                for (int j : getJobs(player)) {
+                    if (j == job) return true;
+                }
+                return false;
+            }
+
+            @Override
+            public void gainSkillPoints(Player player, int points) {
+                Skills.addSkillPoints(player, points);
+            }
+
+            @Override
+            public void advanceJob(Player player, int tier) {
+                if (Jobs.getNextStage(player) == tier) JobsFeature.offerJobChange(player, true);
+            }
+        });
     }
 
     private static void connectCombat() {
         DamageLimit.setSkillLevels(Skills::getSkillLevel);
         DamageLimit.setSkillLimit(SkillDamage::getMaxDamage);
+        Combat.addKillListener((player, npc) -> QuestProgress.onNpcKilled(player, npc.getTemplate().id));
     }
 
     private static void connectItems() {
