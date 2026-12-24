@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * The part of basemagicdata.dat that is needed to limit damage
  */
-public class SkillDamageData {
+class SkillDamageData {
 
     static final int MaxLevel = 50;
     private static final int HeaderSize = 9;
@@ -43,11 +43,11 @@ public class SkillDamageData {
         return criticalSkills;
     }
 
-    public static int size() {
+    static int size() {
         return skills.size();
     }
 
-    public static void load() throws IOException {
+    static void load() throws IOException {
         byte[] data;
         try (FileInputStream fin = DataReader.openFile(new File("value", "basemagicdata.dat"))) {
             data = fin.readAllBytes();

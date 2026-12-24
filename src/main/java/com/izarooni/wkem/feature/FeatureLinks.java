@@ -2,11 +2,14 @@ package com.izarooni.wkem.feature;
 
 import com.izarooni.wkem.feature.cashshop.CashPacketCreator;
 import com.izarooni.wkem.feature.cashshop.CashShop;
+import com.izarooni.wkem.feature.combat.DamageLimit;
 import com.izarooni.wkem.feature.inventory.EquipRules;
+import com.izarooni.wkem.feature.inventory.ItemDrops;
 import com.izarooni.wkem.feature.inventory.ItemUse;
 import com.izarooni.wkem.feature.inventory.PlayerItems;
 import com.izarooni.wkem.feature.jobs.Progress;
 import com.izarooni.wkem.feature.portals.PortalKeys;
+import com.izarooni.wkem.feature.skills.SkillDamage;
 import com.izarooni.wkem.feature.skills.SkillEffects;
 import com.izarooni.wkem.feature.skills.Skills;
 import com.izarooni.wkem.feature.warehouse.WarehouseFeature;
@@ -14,6 +17,7 @@ import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.life.meta.storage.Item;
 import com.izarooni.wkem.life.meta.storage.Storage;
 import com.izarooni.wkem.life.meta.storage.StorageType;
+import com.izarooni.wkem.server.world.Map;
 
 import java.util.function.Predicate;
 
@@ -30,6 +34,7 @@ class FeatureLinks {
      */
     static void connect() {
         connectJobs();
+        connectCombat();
         connectItems();
         connectCashItems();
     }
@@ -43,7 +48,16 @@ class FeatureLinks {
         Skills.setJobProvider(FeatureLinks::getJobs);
     }
 
+    private static void connectCombat() {
+        DamageLimit.setSkillLevels(Skills::getSkillLevel);
+        DamageLimit.setSkillLimit(SkillDamage::getMaxDamage);
+    }
+
     private static void connectItems() {
+        ItemDrops.handler = (player, item) -> {
+            Map map = player.getMap();
+            return map != null && map.getDrops().spawn(0, 0, item, player.getLocation().getX(), player.getLocation().getY()) != null;
+        };
         for (short key : PortalKeys.getKeys()) {
             ItemUse.registerItem(key, (player, item) -> {
                 PortalKeys.onItemUsed(player, item.getId());

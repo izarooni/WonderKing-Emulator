@@ -1,16 +1,45 @@
 package com.izarooni.wkem.feature.combat;
 
+import com.izarooni.wkem.feature.PlayerGains;
+import com.izarooni.wkem.io.NpcFactory;
+import com.izarooni.wkem.io.meta.TemplateNpc;
 import com.izarooni.wkem.life.Npc;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.magic.GamePacketCreator;
 import com.izarooni.wkem.server.world.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
- * State changes of npcs in combat. Everything here can be called from any thread.
+ * State changes of npcs and players in combat. Everything here can be called from any thread.
  */
 public class Combat {
 
+    public interface KillListener {
+        void onKill(Player player, Npc npc);
+    }
+
+    /**
+     * how long only the killer may pick up a drop. The client is told the time but not where it comes from, so this
+     * value is made up
+     */
+    public static final int DropOwnerSeconds = 10;
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(Combat.class);
+    private static final List<KillListener> killListeners = new CopyOnWriteArrayList<>();
+
     private Combat() {
+    }
+
+    /**
+     * Called once per death, after experience and drops are given, on the thread of the killer
+     */
+    public static void addKillListener(KillListener listener) {
+        killListeners.add(listener);
     }
 
     /**
@@ -18,37 +47,72 @@ public class Combat {
      *
      * @return false if the npc is already dead or can't be damaged
      */
-    // TODO experience and drops for the player
     public static boolean damageNpc(Player player, Map map, Npc npc, int damage) {
         NpcCombatData data = NpcCombatData.get(npc.getTemplate().id);
         if (damage < 1 || data == null || !data.isAttackable() || npc.getMaxHp() < 1) return false;
 
-        // sending inside the lock keeps the packets in the same order as the changes
-        synchronized (npc) {
+        boolean killed;
+        // sending inside the lock keeps the packets in the same order as the changes; nobody can enter the map meanwhile
+        synchronized (map) {
             if (npc.isDead()) return false;
             npc.setHp(Math.max(0, npc.getHp() - damage));
-            boolean killed = npc.getHp() == 0;
+            killed = npc.getHp() == 0;
             if (killed) npc.die();
             map.sendPacket(CombatPackets.getNpcHpMp(npc));
             // the client never kills an npc by itself
             if (killed) map.sendPacket(GamePacketCreator.getNpcDisappear(npc.getObjectID()));
         }
+        if (killed) reward(player, map, npc, data);
         return true;
     }
 
+    private static void reward(Player player, Map map, Npc npc, NpcCombatData data) {
+        TemplateNpc template = NpcFactory.getNpc(npc.getTemplate().id);
+        if (template.exp > 0) PlayerGains.gainExp(player, template.exp);
+
+        ThreadLocalRandom rng = ThreadLocalRandom.current();
+        List<NpcCombatData.Loot> loot = data.roll(rng);
+        int left = npc.getMinX(), right = Math.max(left, npc.getMaxX());
+        int x = npc.getLocation().getX() - (loot.size() - 1) * 15;
+        for (NpcCombatData.Loot l : loot) {
+            map.getDrops().spawn(player.getId(), DropOwnerSeconds, l.itemID, l.quantity,
+                    Math.max(left, Math.min(right, x)), npc.getLocation().getY());
+            x += 30;
+        }
+        for (KillListener listener : killListeners) {
+            try {
+                listener.onKill(player, npc);
+            } catch (RuntimeException e) {
+                LOGGER.error("kill listener failed for {}", npc, e);
+            }
+        }
+    }
+
     /**
-     * Respawn dead npcs. Called every second for maps with players
+     * Called every second for maps with players
      */
     public static void update(Map map) {
-        if (map.getNpcs() == null) return;
         long now = System.currentTimeMillis();
-        for (Npc npc : map.getNpcs().values()) {
-            synchronized (npc) {
+        synchronized (map) {
+            for (Npc npc : map.getNpcs().values()) {
                 if (npc.isDead() && now >= npc.getRespawnTime()) {
                     npc.respawn();
                     map.sendPacket(GamePacketCreator.getNpcAppear(npc));
                 }
             }
+        }
+        map.getDrops().expire();
+    }
+
+    /**
+     * Take HP from a player. The client has already lowered its own HP when the damage was reported by it.
+     */
+    public static void damagePlayer(Player player, int damage) {
+        Map map = player.getMap();
+        synchronized (player) {
+            if (damage < 1 || map == null || player.getHp() < 1) return;
+            player.setHp(Math.max(0, player.getHp() - damage));
+            if (player.getHp() == 0) map.sendPacket(CombatPackets.getPlayerDeath(player));
         }
     }
 }

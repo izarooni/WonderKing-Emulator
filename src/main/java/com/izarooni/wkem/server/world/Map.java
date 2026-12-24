@@ -1,6 +1,7 @@
 package com.izarooni.wkem.server.world;
 
 import com.izarooni.wkem.client.User;
+import com.izarooni.wkem.feature.combat.MapDrops;
 import com.izarooni.wkem.feature.portals.MapPackets;
 import com.izarooni.wkem.feature.portals.MapTransfers;
 import com.izarooni.wkem.io.MapFactory;
@@ -37,6 +38,7 @@ public class Map implements PacketAnnouncer, Disposable {
     // maybe convert to an EnumMap for entity types in the future
     private final ConcurrentHashMap<Integer, Player> players;
     private final ConcurrentHashMap<Integer, Npc> npcs;
+    private final MapDrops drops = new MapDrops(this);
     private int lastNpcID;
 
     public Map(int id) {
@@ -92,6 +94,10 @@ public class Map implements PacketAnnouncer, Disposable {
         return npcs;
     }
 
+    public MapDrops getDrops() {
+        return drops;
+    }
+
     public Optional<Player> findPlayer(Predicate<Player> p) {
         return players.values().stream().filter(p).findFirst();
     }
@@ -133,6 +139,8 @@ public class Map implements PacketAnnouncer, Disposable {
                 players.put(player.getId(), player);
             }
         }
+        // the client drops these if they come between the packets above
+        drops.show(player.getUser());
         MapTransfers.entered(player);
     }
 

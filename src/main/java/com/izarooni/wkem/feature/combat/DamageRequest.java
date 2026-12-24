@@ -48,8 +48,12 @@ public class DamageRequest extends PacketRequest {
         Player player = getUser().getPlayer();
         if (player == null || player.getMap() == null || player.getHp() < 1) return;
 
-        // TODO damage to players; needs death and revival as well
-        if (type == ToNpc) hitNpc(player, player.getMap());
+        if (type == ToNpc) {
+            hitNpc(player, player.getMap());
+        } else if (type == ToPlayer && targetID == player.getId()) {
+            // only hurts the sender, so there's nothing to gain from a value that's too high
+            Combat.damagePlayer(player, damage);
+        }
     }
 
     private void hitNpc(Player player, Map map) {

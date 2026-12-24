@@ -1,7 +1,5 @@
 package com.izarooni.wkem.io;
 
-import com.izarooni.wkem.feature.combat.NpcCombatData;
-import com.izarooni.wkem.feature.combat.SkillDamageData;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,9 +23,6 @@ public class DataReader {
         LOGGER.info("{} map templates cached", MapFactory.templateMaps.size());
         NpcFactory.loadNpcStatData();
         LOGGER.info("{} npc templates cached", NpcFactory.templateNpcs.size());
-        NpcCombatData.load();
-        SkillDamageData.load();
-        LOGGER.info("combat data for {} npcs and {} skills cached", NpcCombatData.size(), SkillDamageData.size());
     }
 
     public static FileInputStream openFile(File file) throws FileNotFoundException {

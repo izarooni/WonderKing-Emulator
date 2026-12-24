@@ -1,12 +1,16 @@
 package com.izarooni.wkem.feature.combat;
 
 import com.izarooni.wkem.io.DataReader;
+import com.izarooni.wkem.io.ItemFactory;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Random;
 
 /**
  * The part of basenpcstatdata.dat that is only needed for combat
@@ -17,6 +21,17 @@ public class NpcCombatData {
     private static final int TypeUntouchable = 11;
     private static final int HeaderSize = 9;
     private static final int RecordSize = 792;
+    private static final int MaxLoot = 20;
+
+    static class Loot {
+        final short itemID;
+        final int quantity;
+
+        Loot(short itemID, int quantity) {
+            this.itemID = itemID;
+            this.quantity = quantity;
+        }
+    }
 
     private static HashMap<Integer, NpcCombatData> npcs = new HashMap<>();
 
@@ -24,16 +39,18 @@ public class NpcCombatData {
     int type;
     int protection; // 2: can't be hit [00443FF0]
     int weakness; // most damage that a negative elemental resistance adds [00444090]
+    int minMoney, maxMoney, moneyChance;
+    int[] items, chances, quantities;
 
-    static NpcCombatData get(int id) {
+    public static NpcCombatData get(int id) {
         return npcs.get(id);
     }
 
-    public static int size() {
+    static int size() {
         return npcs.size();
     }
 
-    public static void load() throws IOException {
+    static void load() throws IOException {
         byte[] data;
         try (FileInputStream fin = DataReader.openFile(new File("value", "basenpcstatdata.dat"))) {
             data = fin.readAllBytes();
@@ -47,6 +64,20 @@ public class NpcCombatData {
             npc.id = reader.readInt(offset + 4);
             npc.type = reader.readInt(offset + 8);
             for (int j = 0; j < 4; j++) npc.weakness = Math.max(npc.weakness, -reader.readInt(offset + 100 + j * 4));
+            // The client doesn't use the money and chance fields. Their meaning is a guess from the values:
+            // min is never above max and no chance is above 100.
+            npc.minMoney = reader.readInt(offset + 192);
+            npc.maxMoney = reader.readInt(offset + 196);
+            npc.moneyChance = reader.readInt(offset + 200);
+            int drops = Math.max(0, Math.min(MaxLoot, reader.readInt(offset + 204)));
+            npc.items = new int[drops];
+            npc.chances = new int[drops];
+            npc.quantities = new int[drops];
+            for (int j = 0; j < drops; j++) {
+                npc.items[j] = reader.readInt(offset + 208 + j * 4);
+                npc.chances[j] = reader.readInt(offset + 288 + j * 4);
+                npc.quantities[j] = reader.readInt(offset + 368 + j * 4);
+            }
             npc.protection = reader.readInt(offset + 724);
             loaded.put(npc.id, npc);
         }
@@ -56,5 +87,24 @@ public class NpcCombatData {
     // [00443FF0]
     boolean isAttackable() {
         return type != TypeUntouchable && protection != 2 && id != 194;
+    }
+
+    List<Loot> roll(Random rng) {
+        List<Loot> loot = new ArrayList<>();
+        if (maxMoney > 0 && rng.nextInt(100) < moneyChance) {
+            int amount = minMoney + rng.nextInt(Math.max(0, maxMoney - minMoney) + 1);
+            // the client reads 16 bits
+            while (amount > 0) {
+                int part = Math.min(amount, 0xFFFF);
+                loot.add(new Loot(MapDrops.MoneyItem, part));
+                amount -= part;
+            }
+        }
+        for (int i = 0; i < items.length; i++) {
+            if (rng.nextInt(100) >= chances[i]) continue;
+            if (ItemFactory.getBaseItem((short) items[i]) == null) continue;
+            loot.add(new Loot((short) items[i], Math.max(1, quantities[i])));
+        }
+        return loot;
     }
 }
