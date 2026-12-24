@@ -1,6 +1,7 @@
 package com.izarooni.wkem.event;
 
 import com.izarooni.wkem.client.User;
+import com.izarooni.wkem.feature.guild.GuildFeature;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 import com.izarooni.wkem.packet.magic.LoginPacketCreator;
 import com.izarooni.wkem.server.Server;
@@ -39,6 +40,7 @@ public class ChannelSelectRequest extends PacketRequest {
         User user = getUser();
 
         user.setChannel(channel);
+        GuildFeature.sendCharacterGuilds(user);
         user.sendPacket(LoginPacketCreator.getPlayerList(user));
     }
 }

@@ -1,5 +1,6 @@
 package com.izarooni.wkem.packet.magic;
 
+import com.izarooni.wkem.feature.guild.Guilds;
 import com.izarooni.wkem.feature.jobs.ExpTable;
 import com.izarooni.wkem.feature.jobs.StatFormula;
 import com.izarooni.wkem.feature.skills.SkillPacketCreator;
@@ -73,7 +74,7 @@ public class GamePacketCreator {
             w.write(player.getJob3()); // 24
             w.write(player.getJob4()); // 25
             w.writeShort(player.getMapId()); // 26
-            w.skip(17); // 28 - guild name
+            w.writeAsciiString(Guilds.getName(player), 17); // 28
             w.write(0); // 45 - unknown, displayed as a number
             w.writeInt(player.getAttraction()); // 46
             w.writeShort(player.getId()); // 50
