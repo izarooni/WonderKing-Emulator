@@ -37,4 +37,11 @@ public interface Feature {
      */
     default void onGameEnter(Player player) {
     }
+
+    /**
+     * Called once when the player quits or the connection ends, before the player is saved for the last time. The user
+     * is locked by the calling thread, so never wait for the lock of another user here.
+     */
+    default void onGameLeave(Player player) {
+    }
 }

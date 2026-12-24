@@ -12,14 +12,21 @@ import com.izarooni.wkem.feature.shops.ShopsFeature;
 import com.izarooni.wkem.feature.skills.SkillsFeature;
 import com.izarooni.wkem.feature.warehouse.WarehouseFeature;
 import com.izarooni.wkem.life.Player;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class Features {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(Features.class);
     private static final List<Feature> features = new ArrayList<>();
 
     static {
@@ -38,7 +45,31 @@ public class Features {
         features.add(new ConsoleFeature());
     }
 
+    // from onGameEnter to onGameLeave
+    private static final Map<Integer, Player> inGame = new ConcurrentHashMap<>();
+
     private Features() {
+    }
+
+    /**
+     * Players on any channel. A player who quit isn't included, although their channel still has them for a moment
+     */
+    public static Collection<Player> getOnlinePlayers() {
+        return Collections.unmodifiableCollection(inGame.values());
+    }
+
+    /**
+     * @return null if the player isn't in the game
+     */
+    public static Player getOnlinePlayer(int playerID) {
+        return inGame.get(playerID);
+    }
+
+    public static Player getOnlinePlayer(String username) {
+        for (Player player : inGame.values()) {
+            if (player.getUsername().equalsIgnoreCase(username)) return player;
+        }
+        return null;
     }
 
     public static List<Feature> getFeatures() {
@@ -59,6 +90,21 @@ public class Features {
     }
 
     public static void onGameEnter(Player player) {
+        inGame.put(player.getId(), player);
         for (Feature f : features) f.onGameEnter(player);
+    }
+
+    /**
+     * Does nothing if the player isn't in the game or has already left
+     */
+    public static void onGameLeave(Player player) {
+        if (!inGame.remove(player.getId(), player)) return;
+        for (Feature f : features) {
+            try {
+                f.onGameLeave(player);
+            } catch (RuntimeException e) { // the player must still be saved
+                LOGGER.error("{} failed for {} leaving the game", f.getClass().getSimpleName(), player.getUsername(), e);
+            }
+        }
     }
 }

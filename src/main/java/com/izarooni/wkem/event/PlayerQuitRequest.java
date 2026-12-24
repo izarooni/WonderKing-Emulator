@@ -1,6 +1,7 @@
 package com.izarooni.wkem.event;
 
 import com.izarooni.wkem.packet.accessor.EndianReader;
+import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.life.Player;
 
 /**
@@ -16,6 +17,7 @@ public class PlayerQuitRequest extends PacketRequest {
     public void run() {
         Player player = getUser().getPlayer();
         getLogger().info("'{}' has quit the game", player.getUsername());
+        Features.onGameLeave(player);
         player.dispose();
     }
 }

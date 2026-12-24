@@ -1,5 +1,6 @@
 package com.izarooni.wkem.client;
 
+import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.io.Config;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
@@ -49,6 +50,7 @@ public class User implements Disposable {
         boolean entered = player != null
                 && (player.getMap() != null || (channel != null && channel.getPlayers().get(player.getId()) == player));
         if (entered) {
+            Features.onGameLeave(player);
             // otherwise everything since the last UserSaveTask is lost, or duplicated if it was given to someone else
             try (Connection con = Trunk.getConnection()) {
                 player.save(con);
