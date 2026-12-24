@@ -25,7 +25,7 @@ public enum PacketOperations {
     Player_Reconnect(18),
     Character_Guild(19),
     Unk0x0014(20),
-    LoginModules(21),
+    Login_Modules(21),
     Unk0x0016(22),
     Unk0x0017(23),
     Unk0x0018(24),
@@ -532,11 +532,12 @@ public enum PacketOperations {
         Player_Quit.handler = PlayerQuitRequest.class;
         Player_Attack.handler = PlayerAttackRequest.class;
 
-        Item_Unequip.handler = PlayerUnequipRequest.class;
-        Item_Equip.handler = PlayerEquipRequest.class;
+        Item_Move.handler = ItemMoveRequest.class;
+        Item_Unequip.handler = ItemUnequipRequest.class;
+        Item_Equip.handler = ItemEquipRequest.class;
 
-        Quest_Receive.handler = PlayerQuestReceiveRequest.class;
-        Quest_Complete.handler = PlayerQuestCompleteRequest.class;
+        Quest_Receive.handler = QuestReceiveRequest.class;
+        Quest_Complete.handler = QuestCompleteRequest.class;
 
         Map_Transfer.handler = PlayerMapTransferRequest.class;
         Attraction.handler = PlayerAttractionRequest.class;

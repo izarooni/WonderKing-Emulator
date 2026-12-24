@@ -10,7 +10,7 @@ import com.izarooni.wkem.life.Player;
 /**
  * @author izarooni
  */
-public class PlayerQuestCompleteRequest extends PacketRequest {
+public class QuestCompleteRequest extends PacketRequest {
 
     private int npcID;
     private short questID;

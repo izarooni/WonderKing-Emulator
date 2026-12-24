@@ -12,6 +12,7 @@ public class DynamicStats {
     private int PDD;
     private int hitRate;
     private int evasion;
+    private int magicAttack;
 
     private int[] elementDamage;
     private int[] elementResistance;
@@ -114,6 +115,14 @@ public class DynamicStats {
 
     public void addEvasion(int evasion) {
         this.evasion += evasion;
+    }
+
+    public int getMagicAttack() {
+        return magicAttack;
+    }
+
+    public void addMagicAttack(int magicAttack) {
+        this.magicAttack += magicAttack;
     }
     //endregion
 }

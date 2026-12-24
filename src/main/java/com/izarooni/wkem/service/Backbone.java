@@ -1,7 +1,7 @@
 package com.izarooni.wkem.service;
 
 import com.izarooni.wkem.TerminateServerHook;
-import com.izarooni.wkem.UserSaveTask;
+import com.izarooni.wkem.server.UserSaveTask;
 import com.izarooni.wkem.io.Config;
 import com.izarooni.wkem.io.DataReader;
 import com.izarooni.wkem.packet.codec.AES;
@@ -61,7 +61,7 @@ public class Backbone {
             LOGGER.error("Failed to initialize database", e);
         }
 
-        for (int i = 0; i < 1; i++) {
+        for (int i = 0; i < Config.Server.ServerCount; i++) {
             Server server = new Server(i);
             for (int j = 0; j < channelCount; j++) {
                 int port = (serverPort + 1) + (j + (i * 15)); // 15 channels per world

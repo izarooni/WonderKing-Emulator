@@ -49,6 +49,14 @@ public class Map implements PacketAnnouncer, Disposable {
     }
 
     @Override
+    public String toString() {
+        return "Map{" +
+                "id=" + id +
+                ", template=" + template +
+                '}';
+    }
+
+    @Override
     public Stream<User> getUsers() {
         return players.values().stream().map(Player::getUser);
     }
@@ -111,7 +119,7 @@ public class Map implements PacketAnnouncer, Disposable {
                 }
             }
 
-            players.put(player.getObjectID(), player);
+            players.put(player.getId(), player);
         } else if (entity instanceof Npc) {
             npcs.put(entity.getObjectID(), (Npc) entity);
         }
@@ -120,7 +128,7 @@ public class Map implements PacketAnnouncer, Disposable {
     public void removeEntity(Entity entity) {
         if (entity instanceof Player) {
             Player player = (Player) entity;
-            players.remove(player.getObjectID());
+            players.remove(player.getId());
             player.setMap(null);
 
             sendPacket(GamePacketCreator.getPlayerDisappear(player));

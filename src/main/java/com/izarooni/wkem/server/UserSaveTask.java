@@ -1,7 +1,6 @@
-package com.izarooni.wkem;
+package com.izarooni.wkem.server;
 
 import com.izarooni.wkem.life.Player;
-import com.izarooni.wkem.server.Server;
 import com.izarooni.wkem.server.world.Channel;
 import com.izarooni.wkem.service.Backbone;
 import com.izarooni.wkem.util.Trunk;

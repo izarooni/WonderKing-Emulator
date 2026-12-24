@@ -1,9 +1,10 @@
 package com.izarooni.wkem.server.world;
 
 import com.izarooni.wkem.client.User;
+import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.codec.GameDecoder;
 import com.izarooni.wkem.packet.codec.LoginEncoder;
-import com.izarooni.wkem.life.Player;
+import com.izarooni.wkem.scheduler.TaskExecutor;
 import com.izarooni.wkem.service.ServerHandler;
 import com.izarooni.wkem.util.Disposable;
 import com.izarooni.wkem.util.PacketAnnouncer;
@@ -14,6 +15,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.util.Collection;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
@@ -46,6 +48,8 @@ public class Channel implements PacketAnnouncer, Disposable {
 
         players = new ConcurrentHashMap<>((int) ((capacity / 0.75) + 1));
         maps = new ConcurrentHashMap<>(130);
+
+        TaskExecutor.executeRepeating(new MapUpdateTask(this), 1000, 1000);
     }
 
     @Override
@@ -93,11 +97,15 @@ public class Channel implements PacketAnnouncer, Disposable {
         return players;
     }
 
+    public Collection<Map> getMaps() {
+        return maps.values();
+    }
+
     public Map getMap(int mapID) {
         return maps.computeIfAbsent(mapID, Map::new);
     }
 
-    public Map removeMap(int mapId) {
-        return maps.remove(mapId);
+    public Map replaceMap(Map newMap) {
+        return maps.put(newMap.getId(), newMap);
     }
 }

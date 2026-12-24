@@ -17,7 +17,7 @@ import java.util.Optional;
  *
  * @author izarooni
  */
-public class PlayerUnequipRequest extends PacketRequest {
+public class ItemUnequipRequest extends PacketRequest {
 
     private byte unk, unk2, dstNo;
     private byte srcNo;
@@ -50,28 +50,28 @@ public class PlayerUnequipRequest extends PacketRequest {
 
             EndianWriter w = new EndianWriter(32);
             w.writeShort(PacketOperations.Item_Unequip.Id);
-            w.write(1);
-
-            w.write(0);
+            w.write(1); // success
+            w.write(0); // not used?
 
             w.write(srcNo);
             w.write(0);
-//            w.writeShort(0);
-
             w.writeInt(0);
             w.writeInt(0);
             w.writeShort(0);
             w.write(0);
-
             w.write(0);
             w.write(0);
 
-            w.write(dstSlot); // 18
+            w.write(dstSlot);
             w.writeShort(item.getId());
             w.writeInt(item.getQuantity());
             w.writeInt(0);
             w.writeShort(0);
             w.write(0);
+
+            /*
+            18  _WORD
+             */
 
             user.sendPacket(w);
         }
@@ -90,25 +90,4 @@ public class PlayerUnequipRequest extends PacketRequest {
         w.write(0);
         return w;
     }
-
-    /*
-     *(_BYTE *)packet
-     *
-     *((_BYTE *)packet + 2),
-     *(_WORD *)((char *)packet + 3),
-     *(_DWORD *)((char *)packet + 5),
-     *(_DWORD *)((char *)packet + 9);
-     *(_WORD *)((char *)packet + 13);
-     *((_BYTE *)packet + 15);
-     *
-     *((_BYTE *)packet + 16);
-     *((_BYTE *)packet + 17),
-     *
-     *((_WORD *)packet + 9),
-     *((_WORD *)packet + 10),
-     *(_DWORD *)((char *)packet + 22),
-     *(_DWORD *)((char *)packet + 26);
-     *((_WORD *)packet + 15);
-     *((_BYTE *)packet + 32);
-     */
 }

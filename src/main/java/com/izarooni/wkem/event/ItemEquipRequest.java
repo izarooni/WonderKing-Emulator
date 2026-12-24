@@ -15,7 +15,7 @@ import java.util.Optional;
 /**
  * @author izarooni
  */
-public class PlayerEquipRequest extends PacketRequest {
+public class ItemEquipRequest extends PacketRequest {
 
     private short storageType, itemID;
     private byte srcNo, dstNo;

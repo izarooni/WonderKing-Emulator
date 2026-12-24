@@ -30,6 +30,7 @@ public abstract class PacketRequest {
     }
 
     public void exception(Throwable t) {
+        getLogger().info("an error occurred: '{}'", t.getClass().getSimpleName());
         getLogger().error("something went wrong", t);
     }
 

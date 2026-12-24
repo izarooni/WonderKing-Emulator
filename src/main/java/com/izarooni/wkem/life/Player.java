@@ -127,17 +127,24 @@ public class Player extends Entity {
         w.writeShort(0); // critical
         w.writeShort(0); // bonus stats
         w.writeShort(0); // skill points
-        w.skip(44);
+        w.writeShort(getDynamicStats().getMagicAttack());
+        w.skip(42);
     }
 
     public void recalculate() {
         setDynamicStats(dynamicStats = new DynamicStats());
+
+        // client hit chance is 100 * hitRate / (hitRate + npc evasion) [0044C3B0]
+        // no starter weapon has any hit rate so without a base value every attack misses
+        // TODO placeholder; the original formula is not in the client
+        dynamicStats.addHitRate(level + dex);
 
         for (Item item : getStorage().get(StorageType.Equipped).getItems()) {
             TemplateItem t = item.getTemplate();
             dynamicStats.addHitRate((int) t.hitRate);
             dynamicStats.addMinWeaponAttack((int) t.minAttack);
             dynamicStats.addMaxWeaponAttack((int) t.maxAttack);
+            dynamicStats.addMagicAttack((int) t.magicAttack);
             dynamicStats.addPDD((int) t.defense);
 
             dynamicStats.addResistance(Element.Fire, (int) t.fireResist);

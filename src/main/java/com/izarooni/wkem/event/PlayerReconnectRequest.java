@@ -14,6 +14,12 @@ public class PlayerReconnectRequest extends PacketRequest {
     private byte serverID, channelID;
 
     @Override
+    public void exception(Throwable t) {
+        super.exception(t);
+        getUser().sendPacket(LoginPacketCreator.getLoginResponse(LoginPacketCreator.LoginResponse_Error));
+    }
+
+    @Override
     public boolean process(EndianReader reader) {
         username = reader.readAsciiString(20).trim();
         serverID = reader.readByte(); // questionable
@@ -21,7 +27,7 @@ public class PlayerReconnectRequest extends PacketRequest {
         password = reader.readAsciiString(32).trim();
 
         User user = getUser();
-        if (Backbone.getServers().get(channelID) == null) {
+        if (Backbone.getServers().get(serverID) == null) {
             user.sendPacket(LoginPacketCreator.getLoginResponse(LoginPacketCreator.LoginResponse_Error));
             return false;
         }

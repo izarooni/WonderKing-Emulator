@@ -1,6 +1,5 @@
 package com.izarooni.wkem.util;
 
-import java.awt.*;
 import java.util.Objects;
 
 /**
@@ -8,13 +7,14 @@ import java.util.Objects;
  */
 public class Vector2D {
 
-    private int x, y;
-
-    public Vector2D() {
-        x = y = 0;
-    }
+    public float x, y;
 
     public Vector2D(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public Vector2D(float x, float y) {
         this.x = x;
         this.y = y;
     }
@@ -26,7 +26,7 @@ public class Vector2D {
 
     @Override
     public String toString() {
-        return String.format("Vector2D{x=%d, y=%d}", x, y);
+        return String.format("Vector2D{x=%s, y=%s}", x, y);
     }
 
     @Override
@@ -46,10 +46,6 @@ public class Vector2D {
         int dx = v2.getX() - getX();
         int dy = v2.getY() - getY();
         return (int) Math.sqrt(dx * dx + dy * dy);
-    }
-
-    public Point toPoint() {
-        return new Point(x, y);
     }
 
     public Vector2D set(int x, int y) {
@@ -77,7 +73,7 @@ public class Vector2D {
     }
 
     public int getX() {
-        return x;
+        return (int) x;
     }
 
     public Vector2D setX(int x) {
@@ -91,7 +87,7 @@ public class Vector2D {
     }
 
     public int getY() {
-        return y;
+        return (int) y;
     }
 
     public Vector2D setY(int y) {

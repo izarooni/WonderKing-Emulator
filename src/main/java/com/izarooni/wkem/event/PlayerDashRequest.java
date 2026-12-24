@@ -18,7 +18,7 @@ public class PlayerDashRequest extends PacketRequest {
     private byte b, c;
 
     public static EndianWriter getPlayerDash(short playerID, short a, byte b, byte c, Vector2D location) {
-        EndianWriter w = new EndianWriter(8);
+        EndianWriter w = new EndianWriter(12);
         w.writeShort(PacketOperations.Player_Dash.Id);
         w.writeShort(playerID);
         w.writeShort(a);

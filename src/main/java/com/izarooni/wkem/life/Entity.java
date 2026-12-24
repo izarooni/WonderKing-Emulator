@@ -13,6 +13,7 @@ public abstract class Entity implements Disposable {
     private int hp, mp;
     private int maxHp, maxMp;
     private Vector2D location;
+    private Vector2D velocity;
 
     public abstract void encode(EndianWriter w);
 
@@ -62,5 +63,13 @@ public abstract class Entity implements Disposable {
 
     public final void setLocation(Vector2D location) {
         this.location = location;
+    }
+
+    public Vector2D getVelocity() {
+        return velocity;
+    }
+
+    public void setVelocity(Vector2D velocity) {
+        this.velocity = velocity;
     }
 }

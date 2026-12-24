@@ -5,6 +5,7 @@ import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.packet.magic.PacketOperations;
+import com.izarooni.wkem.server.world.Map;
 import com.izarooni.wkem.util.Vector2D;
 
 /**
@@ -36,6 +37,7 @@ public class PlayerAttackRequest extends PacketRequest {
     public void run() {
         User user = getUser();
         Player player = user.getPlayer();
+        Map map = player.getMap();
 
         EndianWriter w = new EndianWriter();
         w.writeShort(PacketOperations.Player_Attack.Id);
@@ -47,6 +49,6 @@ public class PlayerAttackRequest extends PacketRequest {
         w.write(n_1);
         w.writeShort(location.getX());
         w.writeShort(location.getY());
-        player.getMap().sendPacket(w);
+        map.sendPacket(w);
     }
 }

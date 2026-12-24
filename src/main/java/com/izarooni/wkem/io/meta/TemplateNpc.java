@@ -13,6 +13,7 @@ public class TemplateNpc {
     public int hp, mp;
     public int exp;
     public float speed;
+    public float jump;
     public int minAtk, maxAtk;
     public int[] drops;
 

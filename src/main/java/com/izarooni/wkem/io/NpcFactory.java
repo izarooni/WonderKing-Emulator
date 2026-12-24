@@ -47,7 +47,8 @@ public class NpcFactory {
                 npc.mp = reader.readInt();
                 npc.exp = reader.readInt();
                 npc.speed = reader.readFloat();
-                reader.skip(88);
+                npc.jump = reader.readFloat();
+                reader.skip(84);
                 npc.minAtk = reader.readInt();
                 npc.maxAtk = reader.readInt();
                 reader.skip(80);

@@ -21,10 +21,10 @@ public class Config {
                 wini = new Wini(Backbone.class.getClassLoader().getResource(fileName));
                 wini.setFile(file);
                 wini.store(wini.getFile());
+                LOGGER.info("Created configuration file, server will be hosted on localhost:10001 by default");
             } else {
                 (wini = new Wini(file)).load();
             }
-            LOGGER.info("Created configuration file, server will be hosted on localhost:10001 by default");
             return true;
         } catch (IOException e) {
             LOGGER.error("Failed to config settings file '{}'", fileName, e);
@@ -49,12 +49,14 @@ public class Config {
         static {
             Address = wini.get("server", "ip", String.class);
             Port = wini.get("server", "port", int.class);
+            ServerCount = wini.get("server", "worlds", int.class);
             ChannelCount = wini.get("server", "channels", int.class);
             AutoRegister = wini.get("server", "auto_register", boolean.class);
         }
 
         public static String Address;
         public static int Port;
+        public static int ServerCount;
         public static int ChannelCount;
         public static boolean AutoRegister;
     }

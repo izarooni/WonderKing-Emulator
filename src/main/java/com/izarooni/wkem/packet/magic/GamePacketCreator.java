@@ -5,6 +5,7 @@ import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.life.meta.storage.StorageType;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.server.world.Map;
+import com.izarooni.wkem.util.Vector2D;
 
 /**
  * @author izarooni
@@ -87,22 +88,21 @@ public class GamePacketCreator {
         w.writeShort(PacketOperations.Player_ViewInfo.Id);
         w.write(player == null ? 1 : 0);
         if (player != null) {
-            // 353 bytes?
-            w.writeAsciiString(player.getUsername(), 20);
-            w.writeShort(player.getLevel());
-            w.write(player.getJob());
-            w.write(0);
-            w.write(0);
-            w.write(0); // 25
-            w.writeShort(player.getMapId()); // 27
-            w.skip(17); // guild name - 44
-            w.write(0); // guild title - 45
+            // 353 bytes; the client always copies the full struct [00547C40]
+            w.writeAsciiString(player.getUsername(), 20); // 0
+            w.writeShort(player.getLevel()); // 20
+            w.write(player.getJob()); // 22
+            w.write(0); // 23 - job 2
+            w.write(0); // 24 - job 3
+            w.write(0); // 25 - job 4
+            w.writeShort(player.getMapId()); // 26
+            w.skip(17); // 28 - guild name
+            w.write(0); // 45 - unknown, displayed as a number
             w.writeInt(player.getAttraction()); // 46
-//            w.nCopies((byte) 0, 303);
-//            for (int i = 0; i < 16; i++) {
-//                w.writeShort(1);
-//                w.write(0);
-//            }
+            w.writeShort(player.getId()); // 50
+            w.write(0); // 52 - unknown
+            player.getStorage().get(StorageType.Equipped).encodeItemStats(w, 20); // 53 - item ids, 93 - item stats
+            player.getStorage().get(StorageType.EquippedCash).encodeItemIDs(w, 20); // 313
         }
         return w;
     }
@@ -220,6 +220,8 @@ public class GamePacketCreator {
 
     // [00435660]
     public static EndianWriter getQuestStatus(PacketOperations op, short npcID, short questID, byte status) {
+        if (op != PacketOperations.Quest_Complete && op != PacketOperations.Quest_Receive)
+            throw new IllegalArgumentException();
         EndianWriter w = new EndianWriter(10);
         w.writeShort(op.Id);
         w.writeShort(npcID);
@@ -228,4 +230,61 @@ public class GamePacketCreator {
         return w;
     }
 
+    // [0043FF60]
+    public static EndianWriter getNpcMove(Npc npc, Vector2D destination) {
+        // 20 bytes
+        EndianWriter w = new EndianWriter(22);
+        w.writeShort(PacketOperations.NPC_Move.Id);
+        w.writeShort(npc.getObjectID()); // 0
+        w.write(npc.getDirection()); // 2 - left: -1, right: 1, idle: 0 (destination is ignored)
+        w.write(0); // 3 - vertical direction
+        w.writeShort(npc.getLocation().getX()); // 4
+        w.writeShort(npc.getLocation().getY()); // 6 - not used by the client
+        w.writeShort(destination.getX()); // 8
+        w.writeFloat(npc.getVelocity().x); // 10
+        w.writeShort(destination.getY()); // 14
+        w.writeShort(npc.getMinX()); // 16
+        w.writeShort(npc.getMaxX()); // 18
+        return w;
+    }
+
+    /**
+     * Scrolling notice message
+     *
+     * @param message text to display
+     */
+    // [004C8B60]
+    public static EndianWriter getNotice(String message) {
+        EndianWriter w = new EndianWriter(5 + message.length());
+        w.writeShort(PacketOperations.Notice.Id);
+        w.write(message.isEmpty() ? 0 : 1); // enable
+        w.writeShort(message.isEmpty() ? 0 : (message.length() / 5)); // duration? (dword_7F21B8C = 3600 * n)
+        w.writeShort(message.length());
+        w.writeAsciiString(message);
+        return w;
+    }
+
+    /**
+     * Scrolling notice message
+     *
+     * @param message text to display
+     */
+    // [00441850]
+    public static EndianWriter getAdminNotice(String message) {
+        EndianWriter w = new EndianWriter(5 + message.length());
+        w.writeShort(PacketOperations.Admin_Chat.Id);
+        w.write(1);
+        w.writeShort(message.length());
+        w.writeAsciiString(message);
+        return w;
+    }
+
+    public static EndianWriter getPlayerHpMp(Player player) {
+        EndianWriter w = new EndianWriter();
+        w.writeShort(PacketOperations.Player_UpdateHPMP.Id);
+        w.writeShort(player.getHp());
+        w.writeShort(player.getMp());
+        w.writeShort(0); // Fuel
+        return w;
+    }
 }
