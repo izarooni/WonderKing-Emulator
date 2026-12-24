@@ -13,6 +13,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -266,6 +267,7 @@ public class SmokeTest {
         Client c = new Client(port, true);
         Packet p = c.request("login of " + account, 11, body().text(account, 20).text(password, 32), 12, 5 + 5 * 2);
         equal("login accepted", 0, p.u8(0));
+        equal("gender new characters start with", 1, p.u8(1));
         equal("channels", 2, p.u16(3));
         return c;
     }
@@ -287,6 +289,12 @@ public class SmokeTest {
         equal("position of the new character", position, p.i32(1));
         equal("name of the new character", name, p.text(5, 20));
         equal("job of the new character", job, p.u8(25));
+        // the items the client shows while creating the character [00627520, 006275C0]
+        int look = (job - 1) * 6 + (gender - 1) * 3;
+        List<Integer> equipped = new ArrayList<>();
+        for (int i = 0; i < 20; i++) equipped.add(p.u16(53 + i * 2));
+        check("hair, eyes, shirt and pants of the new character " + equipped,
+                equipped.containsAll(Arrays.asList(1 + look, 25 + look, gender == 1 ? 49 : 52, gender == 1 ? 58 : 55)));
     }
 
     /** @param offset of the number of players, 160 bytes each */
@@ -309,6 +317,7 @@ public class SmokeTest {
         }
         c.id = c.info.u16(4);
         equal("name in the player info", name, c.info.text(6, 20));
+        check("key settings", c.await(410) != null);
         return c;
     }
 
@@ -319,7 +328,10 @@ public class SmokeTest {
         equal("no characters yet", "[null, null, null]", Arrays.toString(characters(login)));
         create(login, 0, "Smoky", 1, 1);
         create(login, 2, "Third", 2, 2);
-        Packet p = login.request("taken name", 14, body().text("Smoky", 20), 14, 1);
+        Packet p = login.request("name check", 14, body().text("Nobody", 20), 14, 1);
+        p = login.request("character without a gender", 15, body().b(1).b(0).s(0).text("Nobody", 20).b(1).b(0).b(0).b(0).b(0).b(0), 15, 1);
+        equal("refused", 2, p.u8(0));
+        p = login.request("taken name", 14, body().text("Smoky", 20), 14, 1);
         equal("name is taken", 1, p.u8(0));
         equal("characters keep their position", "[Smoky, null, Third]", Arrays.toString(characters(login)));
         p = login.request("character select", 17, body().b(0).text("Smoky", 20), 17, 56);

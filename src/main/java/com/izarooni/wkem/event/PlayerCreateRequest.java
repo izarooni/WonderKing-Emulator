@@ -73,8 +73,19 @@ public class PlayerCreateRequest extends PacketRequest {
             user.sendPacket(getCreatePlayerFailed());
             getLogger().warn("creating character in position where one already exists: {}", loginPosition);
             return false;
+        } else if (job < 1 || job > 4 || gender < 1 || gender > 2 || !isPart(hair) || !isPart(eyes) || !isPart(shirt) || !isPart(pants)) {
+            user.sendPacket(getCreatePlayerFailed());
+            getLogger().warn("invalid character; job {}, gender {}, hair {}, eyes {}, shirt {}, pants {}", job, gender, hair, eyes, shirt, pants);
+            return false;
         }
         return true;
+    }
+
+    /**
+     * @return if it's one of the three choices for each part
+     */
+    private static boolean isPart(int choice) {
+        return choice >= 0 && choice < 3;
     }
 
     @Override
@@ -85,7 +96,7 @@ public class PlayerCreateRequest extends PacketRequest {
         hair = (short) ((job - 1) * 6 + (gender - 1) * 3 + hair + 1);
         eyes = (short) ((job - 1) * 6 + (gender - 1) * 3 + eyes + 25);
         shirt = (short) ((gender - 1) * 3 + shirt + 49);
-        pants = (short) ((gender - 1) * 3 + pants + 58);
+        pants = (short) (pants + (gender == 1 ? 58 : 55)); // [00627520]
 
         if (hair < 0) {
             user.sendPacket(getCreatePlayerFailed());

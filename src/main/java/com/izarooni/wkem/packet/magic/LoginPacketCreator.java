@@ -55,8 +55,9 @@ public enum LoginPacketCreator {
     // [004D4550]
     public static EndianWriter getChannelList() {
         EndianWriter w = getLoginResponse(LoginResponse_Ok);
-        w.write(0);
-        w.write(1); // admin
+        // 1 - gender of the account, which new characters start with. There's no hair or face for a swordsman without one
+        w.write(1);
+        w.write(1); // 2 - admin
 
         int channelCount = Backbone.getServers().stream().mapToInt(s -> s.getChannels().size()).sum();
         w.writeShort(channelCount);
