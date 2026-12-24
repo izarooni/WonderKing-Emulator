@@ -81,6 +81,16 @@ over 4096 bytes are cut off in the log.
 all addresses, `render.cpp` the Direct3D hooks, `input.cpp` the input hooks, `ui.cpp` the windows, `bridge.cpp` the socket.
 `third_party` has unmodified copies of ImGui 1.84 WIP and Detours 4.0.1.
 
+## Domain names
+
+`info.ini` may have a domain, such as `IP=play.example.com`. The client passes every address to `inet_addr`, which only reads
+numeric ones, so `src/domain_hook.cpp` hooks that function and looks up anything else in DNS (IPv4 only). The result is in the
+console's log. Numeric addresses work as before.
+
+- A domain that starts with `0` does not work: the client takes it for a missing address and uses `8.26.67.83`.
+- `info.ini` is only for the login server. The address of the channels is `ip` in the server's `server.ini`, sent in a field of
+  16 bytes, so use a numeric address there, or a domain of at most 15 characters.
+
 ## What was recovered from the old DLLs
 
 Presence, updated every 5 seconds, Discord application `671910991755214869`, large image `icon`, text `by izarooni!`:

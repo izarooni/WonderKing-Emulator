@@ -27,6 +27,9 @@
     <ClCompile Include="src\dllmain.cpp">
       <Filter>src</Filter>
     </ClCompile>
+    <ClCompile Include="src\domain_hook.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
     <ClCompile Include="src\game_state.cpp">
       <Filter>src</Filter>
     </ClCompile>
@@ -96,6 +99,9 @@
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\discord_presence.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\domain_hook.h">
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\game_state.h">

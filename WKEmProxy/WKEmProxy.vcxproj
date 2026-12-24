@@ -83,6 +83,7 @@ copy /y "$(ProjectDir)wkemproxy_packets.txt" "$(OutDir)" &gt;nul</Command>
     <ClCompile Include="src\dinput8_exports.cpp" />
     <ClCompile Include="src\discord_presence.cpp" />
     <ClCompile Include="src\dllmain.cpp" />
+    <ClCompile Include="src\domain_hook.cpp" />
     <ClCompile Include="src\game_state.cpp" />
     <ClCompile Include="src\console\bridge.cpp" />
     <ClCompile Include="src\console\console.cpp" />
@@ -126,6 +127,7 @@ copy /y "$(ProjectDir)wkemproxy_packets.txt" "$(OutDir)" &gt;nul</Command>
     <ClInclude Include="src\config.h" />
     <ClInclude Include="src\direct3d_hook.h" />
     <ClInclude Include="src\discord_presence.h" />
+    <ClInclude Include="src\domain_hook.h" />
     <ClInclude Include="src\game_state.h" />
     <ClInclude Include="src\console\bridge.h" />
     <ClInclude Include="src\console\console.h" />

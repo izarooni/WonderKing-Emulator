@@ -1,6 +1,8 @@
 // Usage: proxy_tests <path to dinput8.dll>. Uses its own pipe name and never talks to a running Discord.
 #define INITGUID
 #define DIRECTINPUT_VERSION 0x0800
+#define _WINSOCK_DEPRECATED_NO_WARNINGS
+#include <winsock2.h>
 #include <Windows.h>
 #include <dinput.h>
 #include <cstdio>
@@ -114,10 +116,24 @@ static void testDirectInput(const char* path) {
     CHECK(input->Release() == 0);
 }
 
+// The DLL must be loaded. This program is the "game" whose calls it changes.
+static void testDomains() {
+    const unsigned long local = htonl(INADDR_LOOPBACK);
+    CHECK(inet_addr("localhost") == local);
+    CHECK(inet_addr("127.0.0.1") == local);
+    CHECK(inet_addr("8.26.67.83") == htonl(0x081A4353));
+    CHECK(inet_addr("255.255.255.255") == INADDR_NONE);
+    CHECK(inet_addr("missing.invalid") == INADDR_NONE); // .invalid never exists
+}
+
 int main(int argc, char** argv) {
     testLogic();
     testDiscord();
-    if (argc > 1) testDirectInput(argv[1]);
+    if (argc > 1) {
+        CHECK(inet_addr("localhost") == INADDR_NONE); // Windows alone does not look up names
+        testDirectInput(argv[1]);
+        testDomains();
+    }
     printf("%d failure(s)\n", failures);
     return failures != 0;
 }

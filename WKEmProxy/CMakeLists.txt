@@ -19,7 +19,7 @@ target_include_directories(wkemproxy_core PUBLIC src)
 
 # c_dfDIMouse and c_dfDIKeyboard come from the SDK's static data
 add_executable(proxy_tests tests/proxy_tests.cpp)
-target_link_libraries(proxy_tests PRIVATE wkemproxy_core user32 "$ENV{WindowsSdkDir}Lib/$ENV{WindowsSDKLibVersion}um/x86/dinput8.lib")
+target_link_libraries(proxy_tests PRIVATE wkemproxy_core user32 ws2_32 "$ENV{WindowsSdkDir}Lib/$ENV{WindowsSDKLibVersion}um/x86/dinput8.lib")
 
 # --- console and bridge ---
 option(CONSOLE_CONNECTION "Compile the console connection, see src/build_options.h" ON)
@@ -52,8 +52,8 @@ target_compile_definitions(wkemproxy_console PUBLIC WKEM_CONSOLE_CONNECTION=$<BO
 target_link_libraries(wkemproxy_console PUBLIC wkemproxy_core wkemproxy_third_party user32 gdi32 imm32 ws2_32)
 
 # --- the DLL ---
-add_library(dinput8 SHARED src/dllmain.cpp src/dinput8_exports.cpp src/direct3d_hook.cpp src/dinput8.def)
-target_link_libraries(dinput8 PRIVATE wkemproxy_core wkemproxy_console)
+add_library(dinput8 SHARED src/dllmain.cpp src/dinput8_exports.cpp src/direct3d_hook.cpp src/domain_hook.cpp src/dinput8.def)
+target_link_libraries(dinput8 PRIVATE wkemproxy_core wkemproxy_console ws2_32)
 
 # Runs the DLL in a process of its own that never touches the game. Fixed at an address away from 0x400000, where the
 # tests can put a copy of the unpacked client.
