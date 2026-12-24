@@ -1,7 +1,6 @@
 package com.izarooni.wkem.feature.party;
 
 import com.izarooni.wkem.event.PacketRequest;
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 
@@ -25,7 +24,7 @@ public class PartyInviteRequest extends PacketRequest {
 
     @Override
     public void run() {
-        Parties.invite(getUser().getPlayer(), Features.getOnlinePlayer(targetID), username, false, lootMode, payment);
+        Parties.invite(getUser().getPlayer(), getUser().getChannel().getPlayer(targetID), username, false, lootMode, payment);
     }
 
     static boolean isOption(int value) {

@@ -98,6 +98,21 @@ public class Channel implements PacketAnnouncer, Disposable {
         return players;
     }
 
+    /**
+     * @return null if there is no such player in the game on this channel
+     */
+    public Player getPlayer(int playerID) {
+        Player player = players.get(playerID);
+        return player != null && player.isInGame() ? player : null;
+    }
+
+    public Player getPlayer(String username) {
+        for (Player player : players.values()) {
+            if (player.isInGame() && player.getUsername().equalsIgnoreCase(username)) return player;
+        }
+        return null;
+    }
+
     public Collection<Map> getMaps() {
         return maps.values();
     }

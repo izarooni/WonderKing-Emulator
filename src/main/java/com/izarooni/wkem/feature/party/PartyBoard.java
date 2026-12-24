@@ -1,6 +1,5 @@
 package com.izarooni.wkem.feature.party;
 
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.magic.PacketOperations;
 
@@ -48,7 +47,7 @@ class PartyBoard {
         synchronized (Parties.lock) {
             Party party = Parties.get(player);
             int result = Posted;
-            if (Features.getOnlinePlayer(player.getId()) != player) return;
+            if (!player.isInGame()) return;
             if (posts.containsKey(player.getId())) result = AlreadyPosted;
             else if (party != null && party.getLeader() != player) result = NotLeader;
             else if (party != null && party.isFull()) result = PartyFull;

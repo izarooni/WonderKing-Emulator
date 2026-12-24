@@ -294,7 +294,7 @@ public class FriendsTest {
                 Arrays.fill(rows, (byte) 0);
             }
             send(25, new W().name("u" + id).text32("pw").b(0).b(0).name(name));
-            check(player() != null && Features.getOnlinePlayer(id) == player(), name + " entered");
+            check(player() != null && Backbone.getPlayer(id) == player(), name + " entered");
         }
 
         void drop() {
@@ -919,13 +919,13 @@ public class FriendsTest {
     /** every list equals the database and shows who is online */
     private static void consistent(int count) throws Exception {
         for (int i = 1; i <= count; i++) {
-            if (Features.getOnlinePlayer(i) == null) continue;
+            if (Backbone.getPlayer(i) == null) continue;
             Map<String, String> expected = new TreeMap<>();
             try (Connection con = Trunk.getConnection(); Statement st = con.createStatement();
                  ResultSet rs = st.executeQuery("select case when player_a = " + i + " then player_b else player_a end from feature_friend where " + i + " in (player_a, player_b)")) {
                 while (rs.next()) {
                     int id = rs.getInt(1);
-                    Player p = Features.getOnlinePlayer(id);
+                    Player p = Backbone.getPlayer(id);
                     expected.put("p" + id, p == null ? "offline" : p.getUser().getChannel().getId() + " " + p.getMapId());
                 }
             }

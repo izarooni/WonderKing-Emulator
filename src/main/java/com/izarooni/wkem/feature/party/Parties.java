@@ -1,6 +1,5 @@
 package com.izarooni.wkem.feature.party;
 
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.feature.PlayerGains;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
@@ -88,10 +87,6 @@ public class Parties {
         return parties.get(player.getId());
     }
 
-    private static boolean isOnline(Player player) {
-        return Features.getOnlinePlayer(player.getId()) == player;
-    }
-
     static void send(Player player, EndianWriter w) {
         if (w != null && player.getUser() != null) player.getUser().sendPacket(w);
     }
@@ -107,7 +102,7 @@ public class Parties {
         for (Payment p : payments) {
             // whoever is still in the game is going to be saved, which takes the same lock
             synchronized (PlayerGains.class) {
-                if (!p.leaving && !isOnline(p.player)) continue;
+                if (!p.leaving && !p.player.isInGame()) continue;
                 if (p.exp > 0) PlayerGains.gainExp(p.player, p.exp);
                 if (p.zed > 0) PlayerGains.gainZed(p.player, p.zed);
             }
@@ -121,7 +116,7 @@ public class Parties {
      */
     private static int check(Player inviter, Player target, boolean request) {
         if (inviter == target) return PartyPackets.Refusing;
-        if (target == null || !isOnline(inviter) || !isOnline(target)) return PartyPackets.NotInMap;
+        if (target == null || !inviter.isInGame() || !target.isInGame()) return PartyPackets.NotInMap;
         Map map = inviter.getMap();
         if (map == null || target.getMap() == null) return PartyPackets.NotInMap;
         // the board also shows players in other maps, but "You can't party with a character in another channel"

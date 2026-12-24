@@ -207,6 +207,7 @@ public class PartyTest {
         user.setPlayer(player);
         player.recalculate();
         player.setHp(player.getMaxHp());
+        channel.getPlayers().put(player.getId(), player);
         map.addEntity(player);
         Features.onGameEnter(player);
         user.clear();
@@ -217,6 +218,7 @@ public class PartyTest {
         for (FakeUser u : users) {
             Features.onGameLeave(u.getPlayer());
             u.getPlayer().dispose();
+            u.getChannel().getPlayers().remove(u.getPlayer().getId(), u.getPlayer());
         }
     }
 
@@ -646,9 +648,9 @@ public class PartyTest {
         FakeUser[] p = party(map, 10, 10, 10);
         voteExpel(p[1], p[2], true);
         send(p[1], 152, (byte) 0, (byte) 2);
-        check(Features.getOnlinePlayer(p[1].getPlayer().getId()) == p[1].getPlayer(), "voting doesn't leave the game");
+        check(channel.getPlayer(p[1].getPlayer().getId()) == p[1].getPlayer(), "voting doesn't leave the game");
         send(p[1], 152);
-        check(Features.getOnlinePlayer(p[1].getPlayer().getId()) == null, "quit");
+        check(channel.getPlayer(p[1].getPlayer().getId()) == null, "quit");
         check(p[1].getPlayer().getMap() == null, "left the map");
         check(Parties.get(p[1].getPlayer()) == null, "left the party");
         consistent(p[0]);
@@ -695,6 +697,8 @@ public class PartyTest {
         equal(1, p[1].of(129).size(), "only once");
 
         // the client doesn't allow this in a party
+        otherChannel.getPlayers().put(p[2].getPlayer().getId(), p[2].getPlayer());
+        channel.getPlayers().remove(p[2].getPlayer().getId());
         p[2].setChannel(otherChannel);
         other.addEntity(p[2].getPlayer());
         for (int i = 0; i < 100 && Parties.get(p[2].getPlayer()) != null; i++) Thread.sleep(20);

@@ -1,7 +1,7 @@
 package com.izarooni.wkem.feature.friends;
 
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.life.Player;
+import com.izarooni.wkem.service.Backbone;
 import com.izarooni.wkem.util.Trunk;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -292,10 +292,10 @@ public class Friends {
      * There can be two characters whose names only differ in case
      */
     static Player findOnline(String name) {
-        for (Player player : Features.getOnlinePlayers()) {
+        for (Player player : Backbone.getPlayers()) {
             if (player.getUsername().equals(name)) return player;
         }
-        return Features.getOnlinePlayer(name);
+        return Backbone.getPlayer(name);
     }
 
     // region database

@@ -3,7 +3,6 @@ package com.izarooni.wkem.feature.friends;
 import com.izarooni.wkem.client.User;
 import com.izarooni.wkem.feature.Commands;
 import com.izarooni.wkem.feature.Feature;
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.feature.portals.MapTransfers;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.magic.PacketOperations;
@@ -69,7 +68,7 @@ public class FriendsFeature implements Feature {
      */
     static boolean isInGame(User user) {
         Player player = user.getPlayer();
-        return player != null && Features.getOnlinePlayer(player.getId()) == player;
+        return player != null && player.isInGame();
     }
 
     /**

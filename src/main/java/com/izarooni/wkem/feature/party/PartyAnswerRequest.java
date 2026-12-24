@@ -1,7 +1,6 @@
 package com.izarooni.wkem.feature.party;
 
 import com.izarooni.wkem.event.PacketRequest;
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 
@@ -23,7 +22,7 @@ public class PartyAnswerRequest extends PacketRequest {
 
     @Override
     public void run() {
-        Player inviter = Features.getOnlinePlayer(inviterID);
+        Player inviter = getUser().getChannel().getPlayer(inviterID);
         if (inviter != null) Parties.answer(getUser().getPlayer(), inviter, false, result == PartyPackets.Joined);
     }
 }

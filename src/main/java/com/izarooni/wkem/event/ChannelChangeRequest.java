@@ -41,8 +41,8 @@ public class ChannelChangeRequest extends PacketRequest {
         Channel channel = channels.get(channelID);
         Map newMap = channel.getMap(player.getMapId());
         // client socket doesn't change...
+        channel.getPlayers().put(player.getId(), player); // first, or friends and guilds could see them offline
         ch.getPlayers().remove(player.getId(), player);
-        channel.getPlayers().put(player.getId(), player);
         user.setChannel(channel);
         newMap.enter(player, PacketOperations.Channel_Change); // respawn character in new channel map instance
     }

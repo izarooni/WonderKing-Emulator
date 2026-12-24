@@ -1,7 +1,6 @@
 package com.izarooni.wkem.feature.guild;
 
 import com.izarooni.wkem.client.User;
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.feature.PlayerGains;
 import com.izarooni.wkem.feature.inventory.PlayerItems;
 import com.izarooni.wkem.io.ItemFactory;
@@ -12,6 +11,7 @@ import com.izarooni.wkem.life.meta.storage.StorageType;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.packet.magic.PacketOperations;
 import com.izarooni.wkem.server.world.Map;
+import com.izarooni.wkem.service.Backbone;
 import com.izarooni.wkem.util.Trunk;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -178,18 +178,14 @@ public class Guilds {
     }
 
     static boolean isOnline(GuildMember m) {
-        return Features.getOnlinePlayer(m.playerID) != null;
+        return Backbone.getPlayer(m.playerID) != null;
     }
 
     /**
      * @return null if the player has left the game or isn't in a guild
      */
     private static GuildMember getActive(Player player) {
-        return isInGame(player) ? members.get(player.getId()) : null;
-    }
-
-    private static boolean isInGame(Player player) {
-        return Features.getOnlinePlayer(player.getId()) == player;
+        return player.isInGame() ? members.get(player.getId()) : null;
     }
 
     private static void send(Player player, EndianWriter w) {
@@ -197,7 +193,7 @@ public class Guilds {
     }
 
     private static void send(GuildMember m, EndianWriter w) {
-        Player player = Features.getOnlinePlayer(m.playerID);
+        Player player = Backbone.getPlayer(m.playerID);
         if (player != null) send(player, w);
     }
 
@@ -247,7 +243,7 @@ public class Guilds {
         m.guild.members.remove(m);
         members.remove(m.playerID, m);
         offers.remove(m.playerID);
-        Player player = Features.getOnlinePlayer(m.playerID);
+        Player player = Backbone.getPlayer(m.playerID);
         if (player == null) return;
         // a client without the list ignores that it left. The name has to go first or it's restored [00457620]
         send(player, GuildPackets.getOwnGuild(null));
@@ -344,7 +340,7 @@ public class Guilds {
      */
     static void refresh() {
         if (members.isEmpty()) return;
-        for (Player player : Features.getOnlinePlayers()) {
+        for (Player player : Backbone.getPlayers()) {
             synchronized (lock) {
                 GuildMember m = getActive(player);
                 if (m != null) refresh(m, player);
@@ -414,7 +410,7 @@ public class Guilds {
         synchronized (lock) {
             if (members.containsKey(player.getId())) return GuildPackets.Create_AlreadyMember;
             if ((player.getLevel() & 0xFF) < RequiredLevel) return GuildPackets.Create_LowLevel;
-            return isInGame(player) && isValidName(name) && !guilds.containsKey(name.toLowerCase()) ? GuildPackets.Ok : GuildPackets.Error;
+            return player.isInGame() && isValidName(name) && !guilds.containsKey(name.toLowerCase()) ? GuildPackets.Ok : GuildPackets.Error;
         }
     }
 
@@ -452,7 +448,7 @@ public class Guilds {
         synchronized (lock) {
             GuildMember m = getActive(player);
             if (m == null) return;
-            Player target = Features.getOnlinePlayer(username);
+            Player target = Backbone.getPlayer(username);
             int result;
             if (m.grade < GuildMember.Member || target == player) result = GuildPackets.Error;
             else if (target == null) result = GuildPackets.Invite_NotConnected;
@@ -469,13 +465,13 @@ public class Guilds {
 
     static void answerInvitation(Player player, boolean accepted, String inviter) {
         synchronized (lock) {
-            if (!isInGame(player) || members.containsKey(player.getId())) return;
+            if (!player.isInGame() || members.containsKey(player.getId())) return;
             GuildMember m = takeOffer(player, inviter);
             if (m == null || m.grade < GuildMember.Member) {
                 if (accepted) sendInvitationResult(player, GuildPackets.Error, inviter);
                 return;
             }
-            Player sender = Features.getOnlinePlayer(m.playerID);
+            Player sender = Backbone.getPlayer(m.playerID);
             int result = GuildPackets.Invite_Refused;
             if (accepted) {
                 result = m.guild.members.size() >= m.guild.getCapacity() ? GuildPackets.Invite_Full
@@ -496,7 +492,7 @@ public class Guilds {
     static boolean join(Player player, String guildName) {
         synchronized (lock) {
             Guild guild = guilds.get(guildName.toLowerCase());
-            return guild != null && isInGame(player) && !members.containsKey(player.getId())
+            return guild != null && player.isInGame() && !members.containsKey(player.getId())
                     && guild.members.size() < guild.getCapacity() && join(player, guild);
         }
     }
@@ -611,7 +607,7 @@ public class Guilds {
             GuildMember m = getActive(player);
             if (m == null) return;
             GuildMember target = m.guild.findMember(username);
-            Player targetPlayer = target == null ? null : Features.getOnlinePlayer(target.playerID);
+            Player targetPlayer = target == null ? null : Backbone.getPlayer(target.playerID);
             int result;
             if (m.grade != GuildMember.Master || target == null || target == m) result = GuildPackets.Error;
             else if (targetPlayer == null || !isSameChannel(player, targetPlayer)) result = GuildPackets.Transfer_OtherChannel;
@@ -634,7 +630,7 @@ public class Guilds {
                 if (accepted) sendTransferResult(player, GuildPackets.Error, masterName);
                 return;
             }
-            Player masterPlayer = Features.getOnlinePlayer(master.playerID);
+            Player masterPlayer = Backbone.getPlayer(master.playerID);
             int result = GuildPackets.Transfer_Refused;
             if (accepted) {
                 result = masterPlayer != null && isSameChannel(player, masterPlayer) && canLead(m) && write(con -> {
@@ -683,7 +679,7 @@ public class Guilds {
             send(player, GuildPackets.getResult(PacketOperations.Unk0x00DD, ok ? 1 : 0));
             if (ok && publishMarks) {
                 for (GuildMember member : m.guild.members) {
-                    Player p = Features.getOnlinePlayer(member.playerID);
+                    Player p = Backbone.getPlayer(member.playerID);
                     if (p == null || p == player) continue;
                     send(p, GuildPackets.getPlayerGuilds(List.of(member)));
                     sendToMap(p, GuildPackets.getPlayerGuild(member), false);
@@ -730,7 +726,7 @@ public class Guilds {
         synchronized (lock) {
             GuildMember m = getActive(player);
             GuildMember target = m == null ? null : m.guild.findMember(username);
-            Player p = target == null ? null : Features.getOnlinePlayer(target.playerID);
+            Player p = target == null ? null : Backbone.getPlayer(target.playerID);
             User user = p == null ? null : p.getUser();
             if (user == null || user.getChannel() == null) return; // the client has nothing for this
             send(player, GuildPackets.getMemberInfo(user.getChannel().getId(), target.job, p.getMapId()));

@@ -15,7 +15,9 @@ import com.izarooni.wkem.life.meta.storage.StorageType;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.packet.magic.GamePacketCreator;
+import com.izarooni.wkem.server.Server;
 import com.izarooni.wkem.server.world.Channel;
+import com.izarooni.wkem.service.Backbone;
 import com.izarooni.wkem.service.ServerHandler;
 import com.izarooni.wkem.util.ScriptRunner;
 import com.izarooni.wkem.util.Trunk;
@@ -501,6 +503,9 @@ public class GuildTest {
         Features.init();
         channel = new Channel(0, 0, "127.0.0.1", 0, 10); // any free port
         otherChannel = new Channel(0, 1, "127.0.0.1", 0, 10);
+        Server server = new Server(0);
+        server.getChannels().addAll(List.of(channel, otherChannel));
+        Backbone.getServers().add(server);
 
         testNames();
         testLifecycle();

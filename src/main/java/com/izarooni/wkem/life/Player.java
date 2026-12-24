@@ -45,6 +45,7 @@ public class Player extends Entity {
     private EnumMap<StorageType, Storage> storage;
     private EnumMap<QuestMission.Status, HashSet<QuestMission>> quests;
     private transient Map map;
+    private transient volatile boolean inGame;
     private transient DynamicStats dynamicStats;
 
     public Player() {
@@ -69,6 +70,21 @@ public class Player extends Entity {
     @Override
     public String toString() {
         return String.format("Player{id=%d, username='%s'}", id, username);
+    }
+
+    /**
+     * From entering the game until the player quits or disconnects. Their channel still has them after that, until they
+     * are saved
+     */
+    public boolean isInGame() {
+        return inGame;
+    }
+
+    /**
+     * Only for {@link Features}
+     */
+    public void setInGame(boolean inGame) {
+        this.inGame = inGame;
     }
 
     @Override

@@ -68,8 +68,9 @@ public class TradeTest {
      */
     private static class Client extends DummySession {
         final int id;
-        boolean asked, open, partnerConfirmed;
-        int askedBy, partner, zed, partnerZed, money = -1;
+        volatile boolean asked, open, partnerConfirmed;
+        volatile int askedBy;
+        int partner, zed, partnerZed, money = -1;
         int cancelled, completed, refused, full, lastResult = -1;
         final short[] own = new short[8], theirs = new short[8];
         final short[] ownQuantity = new short[8], theirQuantity = new short[8];
@@ -91,8 +92,8 @@ public class TradeTest {
                     lastResult = b.get(0);
                     if (b.get(0) == 0) {
                         size(b, 5);
-                        asked = true;
                         askedBy = b.getShort(1);
+                        asked = true; // last, other threads read it
                         if (b.getShort(3) != id) throw new AssertionError("asked for " + b.getShort(3));
                     } else if (b.get(0) == 1) {
                         size(b, 6);
@@ -348,6 +349,9 @@ public class TradeTest {
 
         channel = new Channel(0, 0, "127.0.0.1", 0, 10); // any free port
         otherChannel = new Channel(0, 1, "127.0.0.1", 0, 10);
+        Server server = new Server(0);
+        server.getChannels().addAll(List.of(channel, otherChannel));
+        Backbone.getServers().add(server);
         map = channel.getMap(StartMap);
 
         Player dummy = new Player();
@@ -820,9 +824,6 @@ public class TradeTest {
             send(p, 152);
             p.getUser().dispose();
         });
-        Server server = new Server(0);
-        server.getChannels().addAll(List.of(channel, otherChannel));
-        Backbone.getServers().add(server);
         ways.put("channel change", p -> send(p, 164, 2, 1));
 
         for (java.util.Map.Entry<String, Leave> way : ways.entrySet()) {
@@ -862,7 +863,7 @@ public class TradeTest {
                 check(Trades.describe(a).equals("no trade") || way.getKey().equals("close"), what + ": " + Trades.describe(a));
                 check(count(a, sword) == 1 && count(b, sword) == 0 && a.getZed() == 1000 && b.getZed() == 1000, what + ": items");
 
-                if (a.getUser().getSession() == null || Features.getOnlinePlayer(1) == null) {
+                if (a.getUser().getSession() == null || Backbone.getPlayer(1) == null) {
                     a.getUser().dispose();
                     check(channel.getPlayers().get(1) == null, what + ": still in the channel");
                     Player saved = load(1);

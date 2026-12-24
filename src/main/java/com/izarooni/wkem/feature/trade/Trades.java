@@ -1,7 +1,6 @@
 package com.izarooni.wkem.feature.trade;
 
 import com.izarooni.wkem.event.PlayerChatRequest;
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.feature.PlayerGains;
 import com.izarooni.wkem.feature.inventory.InventoryPackets;
 import com.izarooni.wkem.feature.inventory.PlayerItems;
@@ -143,7 +142,7 @@ public class Trades {
      * In the game and not in the item mall, which is a map without a list of players
      */
     private static boolean isPresent(Player player, Map map) {
-        return map.getPlayers().get(player.getId()) == player && Features.getOnlinePlayer(player.getId()) == player;
+        return map.getPlayers().get(player.getId()) == player && player.isInGame();
     }
 
     private static boolean isBusy(Player player) {

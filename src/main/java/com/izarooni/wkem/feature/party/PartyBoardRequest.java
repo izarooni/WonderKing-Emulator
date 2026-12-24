@@ -1,7 +1,6 @@
 package com.izarooni.wkem.feature.party;
 
 import com.izarooni.wkem.event.PacketRequest;
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 
@@ -100,7 +99,7 @@ public class PartyBoardRequest extends PacketRequest {
 
         @Override
         public void run() {
-            Player target = Features.getOnlinePlayer(username);
+            Player target = getUser().getChannel().getPlayer(username);
             if (target != null && !PartyBoard.hasPost(target)) target = null; // since the list was requested
             Parties.invite(getUser().getPlayer(), target, username, true, Party.LootBasic, Party.PayExp);
         }
@@ -121,7 +120,7 @@ public class PartyBoardRequest extends PacketRequest {
 
         @Override
         public void run() {
-            Player player = Features.getOnlinePlayer(username);
+            Player player = getUser().getChannel().getPlayer(username);
             if (player != null) Parties.answer(getUser().getPlayer(), player, true, accepted);
         }
     }

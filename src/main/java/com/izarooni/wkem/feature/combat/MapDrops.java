@@ -1,7 +1,6 @@
 package com.izarooni.wkem.feature.combat;
 
 import com.izarooni.wkem.client.User;
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.feature.PlayerGains;
 import com.izarooni.wkem.feature.inventory.PlayerItems;
 import com.izarooni.wkem.life.Player;
@@ -156,7 +155,7 @@ public class MapDrops {
         for (Player receiver : rule.getReceivers(player)) {
             // someone who isn't in the game anymore may already have been saved
             synchronized (PlayerGains.class) {
-                if (receiver != player && Features.getOnlinePlayer(receiver.getId()) != receiver) continue;
+                if (receiver != player && !receiver.isInGame()) continue;
                 if (PlayerItems.give(receiver, drop.item)) return receiver;
             }
         }

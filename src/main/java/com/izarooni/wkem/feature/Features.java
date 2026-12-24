@@ -22,11 +22,7 @@ import org.slf4j.LoggerFactory;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
 public class Features {
 
@@ -53,31 +49,7 @@ public class Features {
         features.add(new ConsoleFeature());
     }
 
-    // from onGameEnter to onGameLeave
-    private static final Map<Integer, Player> inGame = new ConcurrentHashMap<>();
-
     private Features() {
-    }
-
-    /**
-     * Players on any channel. A player who quit isn't included, although their channel still has them for a moment
-     */
-    public static Collection<Player> getOnlinePlayers() {
-        return Collections.unmodifiableCollection(inGame.values());
-    }
-
-    /**
-     * @return null if the player isn't in the game
-     */
-    public static Player getOnlinePlayer(int playerID) {
-        return inGame.get(playerID);
-    }
-
-    public static Player getOnlinePlayer(String username) {
-        for (Player player : inGame.values()) {
-            if (player.getUsername().equalsIgnoreCase(username)) return player;
-        }
-        return null;
     }
 
     public static List<Feature> getFeatures() {
@@ -98,7 +70,7 @@ public class Features {
     }
 
     public static void onGameEnter(Player player) {
-        inGame.put(player.getId(), player);
+        player.setInGame(true);
         for (Feature f : features) f.onGameEnter(player);
     }
 
@@ -106,7 +78,10 @@ public class Features {
      * Does nothing if the player isn't in the game or has already left
      */
     public static void onGameLeave(Player player) {
-        if (!inGame.remove(player.getId(), player)) return;
+        synchronized (player) { // quitting and disconnecting can happen at once
+            if (!player.isInGame()) return;
+            player.setInGame(false);
+        }
         for (Feature f : features) {
             try {
                 f.onGameLeave(player);

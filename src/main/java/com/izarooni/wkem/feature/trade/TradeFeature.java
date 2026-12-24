@@ -2,7 +2,6 @@ package com.izarooni.wkem.feature.trade;
 
 import com.izarooni.wkem.feature.Commands;
 import com.izarooni.wkem.feature.Feature;
-import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.magic.PacketOperations;
 
@@ -31,8 +30,8 @@ public class TradeFeature implements Feature {
             case "info":
                 return Trades.describe(player);
             case "with":
-                Player target = Features.getOnlinePlayer(args[1]);
-                if (target == null) return args[1] + " isn't online";
+                Player target = player.getUser().getChannel().getPlayer(args[1]);
+                if (target == null) return args[1] + " isn't on this channel";
                 Trades.request(player, target.getId());
                 return "asked " + target.getUsername();
             case "cancel":

@@ -7,6 +7,7 @@ import com.izarooni.wkem.feature.console.GeneralCommands;
 import com.izarooni.wkem.server.UserSaveTask;
 import com.izarooni.wkem.io.Config;
 import com.izarooni.wkem.io.DataReader;
+import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.codec.AES;
 import com.izarooni.wkem.packet.codec.LoginDecoder;
 import com.izarooni.wkem.packet.codec.LoginEncoder;
@@ -24,6 +25,7 @@ import java.net.InetSocketAddress;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author izarooni
@@ -71,7 +73,6 @@ public class Backbone {
             System.exit(0);
             return;
         }
-
         for (int i = 0; i < Config.Server.ServerCount; i++) {
             Server server = new Server(i);
             for (int j = 0; j < channelCount; j++) {
@@ -99,6 +100,44 @@ public class Backbone {
 
     public static ArrayList<Server> getServers() {
         return servers;
+    }
+
+    /**
+     * Players in the game on any channel of any server
+     */
+    public static List<Player> getPlayers() {
+        List<Player> players = new ArrayList<>();
+        for (Server server : servers) {
+            for (Channel channel : server.getChannels()) {
+                for (Player player : channel.getPlayers().values()) {
+                    if (player.isInGame()) players.add(player);
+                }
+            }
+        }
+        return players;
+    }
+
+    /**
+     * @return null if there is no such player in the game
+     */
+    public static Player getPlayer(int playerID) {
+        for (Server server : servers) {
+            for (Channel channel : server.getChannels()) {
+                Player player = channel.getPlayer(playerID);
+                if (player != null) return player;
+            }
+        }
+        return null;
+    }
+
+    public static Player getPlayer(String username) {
+        for (Server server : servers) {
+            for (Channel channel : server.getChannels()) {
+                Player player = channel.getPlayer(username);
+                if (player != null) return player;
+            }
+        }
+        return null;
     }
 
     public static NioSocketAcceptor getSocket() {
