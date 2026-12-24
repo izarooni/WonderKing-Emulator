@@ -3,10 +3,12 @@ package com.izarooni.wkem.io;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.util.Set;
 
 /**
  * @author izarooni
@@ -15,6 +17,9 @@ import java.io.IOException;
 public class DataReader {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DataReader.class);
+    /** the client reads these without decrypting them */
+    private static final Set<String> PlainFiles = Set.of(
+            "SubSct1.dat", "SubSct2.dat", "MissionGiftData.dat", "CollectionClientData.ccb");
 
     public static void createCache() throws IOException {
         ItemFactory.loadBaseItemData();
@@ -25,8 +30,22 @@ public class DataReader {
         LOGGER.info("{} npc templates cached", NpcFactory.templateNpcs.size());
     }
 
-    public static FileInputStream openFile(File file) throws FileNotFoundException {
-        return new FileInputStream(file);
+    /**
+     * @param name path inside of the value folder
+     */
+    public static File getFile(String name) {
+        return new File(Config.Data.Folder, name);
+    }
+
+    /**
+     * Opens a file of the value folder, decrypted if {@link Config.Data#Encrypted} is set
+     */
+    public static InputStream openFile(File file) throws IOException {
+        byte[] data = Files.readAllBytes(file.toPath());
+        if (Config.Data.Encrypted && !PlainFiles.contains(file.getName())) {
+            magic_xor(data, data.length);
+        }
+        return new ByteArrayInputStream(data);
     }
 
     public static void magic_xor(byte[] dat, int fileSize) {

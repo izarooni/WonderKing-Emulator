@@ -4,9 +4,8 @@ import com.izarooni.wkem.io.DataReader;
 import com.izarooni.wkem.io.ItemFactory;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -54,7 +53,7 @@ public class NpcCombatData {
 
     static void load() throws IOException {
         byte[] data;
-        try (FileInputStream fin = DataReader.openFile(new File("value", "basenpcstatdata.dat"))) {
+        try (InputStream fin = DataReader.openFile(DataReader.getFile("basenpcstatdata.dat"))) {
             data = fin.readAllBytes();
         }
         EndianReader reader = new EndianReader(data);

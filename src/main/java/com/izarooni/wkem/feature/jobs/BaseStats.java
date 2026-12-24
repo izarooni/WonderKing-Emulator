@@ -3,9 +3,8 @@ package com.izarooni.wkem.feature.jobs;
 import com.izarooni.wkem.io.DataReader;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -22,7 +21,7 @@ public class BaseStats {
 
     static void load() throws IOException {
         Map<Integer, short[]> loaded = new HashMap<>();
-        try (FileInputStream in = DataReader.openFile(new File("value", "basecharacterstatdata.dat"))) {
+        try (InputStream in = DataReader.openFile(DataReader.getFile("basecharacterstatdata.dat"))) {
             EndianReader r = new EndianReader(in.readAllBytes());
             r.seek(5);
             int count = r.readInt();

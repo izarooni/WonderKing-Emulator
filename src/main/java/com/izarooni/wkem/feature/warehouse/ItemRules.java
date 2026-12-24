@@ -4,9 +4,8 @@ import com.izarooni.wkem.io.DataReader;
 import com.izarooni.wkem.life.meta.storage.StorageType;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -29,7 +28,7 @@ class ItemRules {
     }
 
     static void load() throws IOException {
-        try (FileInputStream fin = DataReader.openFile(new File("value", "baseitemdata.dat"))) {
+        try (InputStream fin = DataReader.openFile(DataReader.getFile("baseitemdata.dat"))) {
             EndianReader r = new EndianReader(fin.readAllBytes());
             r.seek(5);
             int count = r.readInt();

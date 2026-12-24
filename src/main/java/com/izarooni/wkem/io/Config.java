@@ -47,6 +47,11 @@ public class Config {
 
     }
 
+    private static String get(String section, String key, String defaultValue) {
+        String value = wini.get(section, key);
+        return value == null || value.trim().isEmpty() ? defaultValue : value.trim();
+    }
+
     public static class Server {
 
         static {
@@ -65,6 +70,23 @@ public class Config {
     }
 
     /**
+     * Optional like the console section
+     */
+    public static class Data {
+
+        static {
+            if (wini == null) load(null); // tests read game files without starting the server
+            Folder = new File(get("data", "path", "value"));
+            Encrypted = Boolean.parseBoolean(get("data", "encrypted", "true"));
+        }
+
+        /** the value folder */
+        public static File Folder;
+        /** whether the value folder has the original files of the game, or decrypted ones */
+        public static boolean Encrypted;
+    }
+
+    /**
      * Every key is optional; server.ini files created before this section existed don't have them
      */
     public static class Console {
@@ -78,8 +100,7 @@ public class Config {
         }
 
         private static String get(String key, String defaultValue) {
-            String value = wini.get("console", key);
-            return value == null ? defaultValue : value.trim();
+            return Config.get("console", key, defaultValue);
         }
 
         public static Set<String> GameMasters; // account names

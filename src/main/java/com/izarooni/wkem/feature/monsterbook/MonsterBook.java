@@ -9,9 +9,8 @@ import com.izarooni.wkem.life.meta.storage.Item;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 import com.izarooni.wkem.server.world.Map;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
@@ -46,7 +45,7 @@ public class MonsterBook {
 
     static void loadCollections() throws IOException {
         byte[] data;
-        try (FileInputStream in = DataReader.openFile(new File("value/MonsterBook", "CollectionClientData.ccb"))) {
+        try (InputStream in = DataReader.openFile(DataReader.getFile("MonsterBook/CollectionClientData.ccb"))) {
             data = in.readAllBytes();
         }
         EndianReader r = new EndianReader(data);

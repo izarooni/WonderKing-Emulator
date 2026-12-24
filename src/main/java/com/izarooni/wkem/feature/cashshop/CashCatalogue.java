@@ -7,9 +7,8 @@ import com.izarooni.wkem.packet.accessor.EndianReader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.time.DateTimeException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -42,7 +41,7 @@ public class CashCatalogue {
 
     static void load() throws IOException {
         byte[] data;
-        try (FileInputStream fin = DataReader.openFile(new File("value", "Client_BillingItemData.dat"))) {
+        try (InputStream fin = DataReader.openFile(DataReader.getFile("Client_BillingItemData.dat"))) {
             data = fin.readAllBytes();
         }
         EndianReader r = new EndianReader(data);

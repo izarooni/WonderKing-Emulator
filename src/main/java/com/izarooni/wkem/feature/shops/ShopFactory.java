@@ -9,9 +9,8 @@ import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 import com.izarooni.wkem.server.world.Map;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -37,7 +36,7 @@ public class ShopFactory {
         lowestPrices.clear();
 
         byte[] buffer;
-        try (FileInputStream fin = DataReader.openFile(new File("value", "baseshopdata.dat"))) {
+        try (InputStream fin = DataReader.openFile(DataReader.getFile("baseshopdata.dat"))) {
             buffer = fin.readAllBytes();
         }
         int checksum = 0;

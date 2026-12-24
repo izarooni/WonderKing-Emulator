@@ -3,9 +3,8 @@ package com.izarooni.wkem.feature.combat;
 import com.izarooni.wkem.io.DataReader;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -49,7 +48,7 @@ class SkillDamageData {
 
     static void load() throws IOException {
         byte[] data;
-        try (FileInputStream fin = DataReader.openFile(new File("value", "basemagicdata.dat"))) {
+        try (InputStream fin = DataReader.openFile(DataReader.getFile("basemagicdata.dat"))) {
             data = fin.readAllBytes();
         }
         EndianReader reader = new EndianReader(data);

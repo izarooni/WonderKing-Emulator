@@ -3,9 +3,8 @@ package com.izarooni.wkem.io;
 import com.izarooni.wkem.io.meta.TemplateItem;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -34,7 +33,7 @@ public class ItemFactory {
             baseItemData.clear();
             System.gc();
         }
-        FileInputStream fis = DataReader.openFile(new File("value", "baseitemdata.dat"));
+        InputStream fis = DataReader.openFile(DataReader.getFile("baseitemdata.dat"));
         byte[] buffer = fis.readAllBytes();
         EndianReader r = new EndianReader(buffer);
         r.skip(5);

@@ -8,8 +8,8 @@ import org.slf4j.LoggerFactory;
 
 import java.awt.*;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.stream.Collectors;
@@ -51,7 +51,7 @@ public class MapFactory {
     }
 
     public static void loadMapNames() throws IOException {
-        try (FileInputStream fin = DataReader.openFile(new File("value", "basemapdata.dat"))) {
+        try (InputStream fin = DataReader.openFile(DataReader.getFile("basemapdata.dat"))) {
             EndianReader reader = new EndianReader(fin.readAllBytes());
             reader.skip(5);
             int count = reader.readInt();
@@ -67,21 +67,21 @@ public class MapFactory {
     }
 
     public static void loadMapData(TemplateMap template) throws IOException {
-        File file = new File("value", String.format("MopRejenData_%d.dat", template.id));
+        File file = DataReader.getFile(String.format("MopRejenData_%d.dat", template.id));
         if (file.exists()) {
-            try (FileInputStream fin = DataReader.openFile(file)) {
+            try (InputStream fin = DataReader.openFile(file)) {
                 EndianReader reader = new EndianReader(fin.readAllBytes());
                 decodeRejenData(template, reader);
             }
         }
 
-        file = new File("value", String.format("mapdata_%d.dat", template.id));
+        file = DataReader.getFile(String.format("mapdata_%d.dat", template.id));
         if (!file.exists()) {
             LOGGER.warn("map '{}' exists in names but no data is found", template.toString());
             templateMaps.remove(template.id);
             return;
         }
-        try (FileInputStream fin = DataReader.openFile(file)) {
+        try (InputStream fin = DataReader.openFile(file)) {
             EndianReader reader = new EndianReader(fin.readAllBytes());
             //region header
             template.checksum = reader.readUnsignedInt();

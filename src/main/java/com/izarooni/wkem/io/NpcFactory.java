@@ -6,9 +6,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 
 /**
@@ -27,11 +27,11 @@ public class NpcFactory {
     }
 
     static void loadNpcStatData() throws IOException {
-        File file = new File("value", "basenpcstatdata.dat");
+        File file = DataReader.getFile("basenpcstatdata.dat");
         if (!file.exists()) {
             throw new FileNotFoundException("unable to load npc stat data");
         }
-        try (FileInputStream fin = DataReader.openFile(file)) {
+        try (InputStream fin = DataReader.openFile(file)) {
             EndianReader reader = new EndianReader(fin.readAllBytes());
             reader.skip(5);
             int npcCount = reader.readInt();

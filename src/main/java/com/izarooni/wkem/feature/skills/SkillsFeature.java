@@ -4,13 +4,13 @@ import com.izarooni.wkem.feature.Commands;
 import com.izarooni.wkem.feature.Feature;
 import com.izarooni.wkem.feature.jobs.Progress;
 import com.izarooni.wkem.feature.jobs.StatModifiers;
+import com.izarooni.wkem.io.DataReader;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.magic.PacketOperations;
 import com.izarooni.wkem.scheduler.TaskExecutor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.io.File;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -26,7 +26,7 @@ public class SkillsFeature implements Feature {
 
     @Override
     public void init() throws Exception {
-        LOGGER.info("{} skill templates cached", SkillFactory.load(new File("value", "basemagicdata.dat")));
+        LOGGER.info("{} skill templates cached", SkillFactory.load(DataReader.getFile("basemagicdata.dat")));
 
         PacketOperations.SkillPoint.handler = SkillLearnRequest.class;
         PacketOperations.PlayerSkillAttack.handler = SkillCastRequest.class;

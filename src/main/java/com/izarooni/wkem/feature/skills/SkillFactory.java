@@ -1,11 +1,13 @@
 package com.izarooni.wkem.feature.skills;
 
+import com.izarooni.wkem.io.DataReader;
+
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.Charset;
-import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -46,7 +48,10 @@ public class SkillFactory {
     }
 
     public static int load(File file) throws IOException {
-        byte[] data = Files.readAllBytes(file.toPath());
+        byte[] data;
+        try (InputStream in = DataReader.openFile(file)) {
+            data = in.readAllBytes();
+        }
         ByteBuffer b = ByteBuffer.wrap(data).order(ByteOrder.LITTLE_ENDIAN);
         if (data.length < HeaderSize || data[4] != Version) {
             throw new IOException("unsupported version of " + file);

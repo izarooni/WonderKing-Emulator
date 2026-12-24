@@ -26,7 +26,7 @@ public class ValueFileDecoderTest {
 
     private static void decryptFile(File file, boolean force) throws IOException {
         byte[] buf;
-        try (FileInputStream in = DataReader.openFile(file)) {
+        try (FileInputStream in = new FileInputStream(file)) {
             buf = in.readAllBytes();
             if (!force && !needsDecode(buf)) {
                 return;

@@ -18,7 +18,8 @@ import org.apache.mina.core.session.DummySession;
 import org.apache.mina.core.session.IoSession;
 import org.apache.mina.core.write.WriteRequest;
 
-import java.io.FileInputStream;
+import java.io.File;
+import java.io.InputStream;
 import java.io.FileReader;
 import java.io.Reader;
 import java.sql.Connection;
@@ -135,7 +136,7 @@ public class MonsterBookTest {
         HashSet<Integer> transformNpc = new HashSet<>();
 
         byte[] skills;
-        try (FileInputStream in = new FileInputStream("value/basemagicdata.dat")) {
+        try (InputStream in = DataReader.openFile(DataReader.getFile("basemagicdata.dat"))) {
             skills = in.readAllBytes();
         }
         for (CardCollection c : MonsterBook.getCollections()) {

@@ -1,6 +1,7 @@
 package com.izarooni.wkem.feature.quests;
 
 import com.izarooni.wkem.feature.quests.QuestDefinition.Stack;
+import com.izarooni.wkem.io.Config;
 import com.izarooni.wkem.io.DataReader;
 import org.ini4j.Profile;
 import org.ini4j.Wini;
@@ -9,8 +10,8 @@ import org.slf4j.LoggerFactory;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URL;
 import java.nio.charset.Charset;
 import java.util.*;
@@ -69,12 +70,12 @@ public class QuestFactory {
      * Quests stay unavailable if a file is missing
      */
     static void load() throws IOException {
-        File dialogues = new File("value", "SubSct1.dat");
-        File definitions = new File("value", "SubSct2.dat");
-        File gifts = new File("value", "MissionGiftData.dat");
+        File dialogues = findSubSct("SubSct1.dat");
+        File definitions = findSubSct("SubSct2.dat");
+        File gifts = DataReader.getFile("MissionGiftData.dat");
         for (File file : new File[]{dialogues, definitions, gifts}) {
             if (!file.exists()) {
-                LOGGER.error("Quests are disabled, '{}' is missing (SubSct files are in the root of the game folder)", file);
+                LOGGER.error("Quests are disabled, '{}' is missing (SubSct files can also be one folder above, like in the game)", file);
                 return;
             }
         }
@@ -99,6 +100,16 @@ public class QuestFactory {
         if (unknown.length() > 0) {
             LOGGER.warn("The mission of these quests has no clear condition in {}: {}", MissionFile, unknown);
         }
+    }
+
+    /**
+     * The game has these files next to its value folder and not inside
+     */
+    private static File findSubSct(String name) {
+        File file = DataReader.getFile(name);
+        if (file.exists()) return file;
+        File above = new File(Config.Data.Folder.getAbsoluteFile().getParentFile(), name);
+        return above.exists() ? above : file;
     }
 
     // SubSct2.dat [00435480]
@@ -223,7 +234,7 @@ public class QuestFactory {
     }
 
     private static byte[] read(File file) throws IOException {
-        try (FileInputStream in = DataReader.openFile(file)) {
+        try (InputStream in = DataReader.openFile(file)) {
             return in.readAllBytes();
         }
     }

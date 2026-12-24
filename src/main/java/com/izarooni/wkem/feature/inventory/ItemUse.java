@@ -7,9 +7,8 @@ import com.izarooni.wkem.life.meta.storage.Item;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 import com.izarooni.wkem.packet.magic.GamePacketCreator;
 
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -54,7 +53,7 @@ public class ItemUse {
     }
 
     static void load() throws IOException {
-        try (FileInputStream fis = DataReader.openFile(new File("value", "basemagicdata.dat"))) {
+        try (InputStream fis = DataReader.openFile(DataReader.getFile("basemagicdata.dat"))) {
             EndianReader r = new EndianReader(fis.readAllBytes());
             int count = r.readInt(5);
             recovery.clear();

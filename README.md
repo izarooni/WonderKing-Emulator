@@ -113,6 +113,22 @@ Which music a map plays is fixed. It isn't in any `.dat` file but in a table ins
 
 The page of each map shows which files it uses and can play them.
 
+## Game files
+The server needs the `value` folder of the game, and also `SubSct1.dat` and `SubSct2.dat`, which are next to `Load.exe`. Without these two there are no quests. They can be inside of the `value` folder or one folder above it, like in the game.
+
+The settings are in `server.ini`:
+```ini
+[data]
+path = value
+encrypted = true
+```
+| Setting | |
+|---|---|
+| `path` | The `value` folder. It can also be the one of the game, for example `D:/WonderKingUS/value`. Without this setting it's `value` in the folder you start the server from |
+| `encrypted` | The game encrypts most of these files. `true` is for the original files and also used if the setting is missing, `false` is for decrypted files |
+
+The [website](#website) works with both kinds. It recognizes which one the folder has and saves the files the same way.
+
 ## Developing
 Only one argument is mandatory when starting your server.
 ```$xslt
