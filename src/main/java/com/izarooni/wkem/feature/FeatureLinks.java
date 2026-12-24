@@ -11,6 +11,7 @@ import com.izarooni.wkem.feature.inventory.PlayerItems;
 import com.izarooni.wkem.feature.jobs.Jobs;
 import com.izarooni.wkem.feature.jobs.JobsFeature;
 import com.izarooni.wkem.feature.jobs.Progress;
+import com.izarooni.wkem.feature.monsterbook.MonsterBook;
 import com.izarooni.wkem.feature.portals.MapTransfers;
 import com.izarooni.wkem.feature.portals.PortalKeys;
 import com.izarooni.wkem.feature.quests.QuestHooks;
@@ -46,6 +47,9 @@ class FeatureLinks {
 
         MapTransfers.setQuestAccepted((player, questID) ->
                 QuestProgress.isActive(player, questID) || QuestProgress.isCompleted(player, questID));
+        MonsterBook.transformEffect = (player, c) -> {
+            if (!SkillEffects.apply(player, player, c.skillID, 1)) MonsterBook.showTransform(player, c);
+        };
     }
 
     private static int[] getJobs(Player player) {
@@ -80,6 +84,13 @@ class FeatureLinks {
         DamageLimit.setSkillLevels(Skills::getSkillLevel);
         DamageLimit.setSkillLimit(SkillDamage::getMaxDamage);
         Combat.addKillListener((player, npc) -> QuestProgress.onNpcKilled(player, npc.getTemplate().id));
+        Combat.addKillListener((player, npc) -> {
+            short card = MonsterBook.rollCardDrop(npc.getTemplate().id);
+            Map map = player.getMap();
+            if (card != 0 && map != null) {
+                map.getDrops().spawn(player.getId(), Combat.DropOwnerSeconds, card, 1, npc.getLocation().getX(), npc.getLocation().getY());
+            }
+        });
     }
 
     private static void connectItems() {
