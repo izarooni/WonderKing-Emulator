@@ -67,7 +67,9 @@ public class SkillsFeature implements Feature {
                 if (rs.next()) {
                     book.addSkillPoints(rs.getInt("skill_points") - book.getSkillPoints());
                     byte[] keyboard = rs.getBytes("keyboard");
-                    if (keyboard != null && keyboard.length == SkillBook.KeyboardSize) book.setKeyboard(keyboard);
+                    if (keyboard != null && keyboard.length == SkillBook.KeyboardSize && SkillBook.hasKeys(keyboard)) {
+                        book.setKeyboard(keyboard);
+                    }
                 } else {
                     // a character from before this table existed
                     book.addSkillPoints((player.getLevel() - 1) * Progress.SkillPointsPerLevel);
@@ -137,8 +139,16 @@ public class SkillsFeature implements Feature {
     @Override
     public void onGameEnter(Player player) {
         SkillBook book = Skills.getBook(player);
-        if (book.getKeyboard() != null) {
-            Skills.send(player, SkillPacketCreator.getKeyboard(book.getKeyboard(), book.getHotkeys()));
+        byte[] keyboard = book.getKeyboard();
+        SkillBook.Hotkey[] hotkeys = book.getHotkeys();
+        if (keyboard != null) {
+            Skills.send(player, SkillPacketCreator.getKeyboard(keyboard, hotkeys));
+            return;
+        }
+        Skills.send(player, SkillPacketCreator.getDefaultKeyboard());
+        // which also cleared the quick slots of the player info
+        for (int i = 0; i < hotkeys.length; i++) {
+            if (hotkeys[i] != null) Skills.send(player, SkillPacketCreator.getHotkeySet(i, hotkeys[i]));
         }
     }
 

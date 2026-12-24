@@ -27,6 +27,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 
@@ -556,8 +557,24 @@ public class SkillsTest {
         equal(r.getShort(1 + 12), 0, "current quick slot, not the saved one");
         equal(r.get(498), 55, "last byte");
         s.clear();
-        Features.onGameEnter(player(51, 1, 1));
-        check(s.last(410) == null, "default keys");
+        // settings without a single key would make the client act as if all of its shortcuts were held down
+        Number[] empty = new Number[498];
+        Arrays.fill(empty, b(0));
+        request(p, 410, empty);
+        equal(book.getKeyboard()[497], 55, "empty key settings are ignored");
+
+        Player q = player(51, 1, 1);
+        s = session(q);
+        Skills.getBook(q).setHotkey(6, new SkillBook.Hotkey(2, UpperFlash));
+        s.clear();
+        Features.onGameEnter(q);
+        r = s.last(410);
+        equal(r.capacity(), 1, "size");
+        equal(r.get(0), 0, "default keys");
+        r = s.last(68);
+        equal(r.get(1), 6, "quick slot sent again");
+        equal(r.getShort(2), UpperFlash, "quick slot skill");
+        check(s.opcodes().lastIndexOf(68) > s.opcodes().indexOf(410), "after the keys, which clear it");
     }
 
     private static void persistence() throws Exception {

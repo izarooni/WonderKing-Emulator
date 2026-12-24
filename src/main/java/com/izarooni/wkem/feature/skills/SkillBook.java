@@ -210,6 +210,17 @@ class SkillBook {
     synchronized void setKeyboard(byte[] keyboard) {
         this.keyboard = keyboard;
     }
+
+    /**
+     * @return false if no key is assigned to anything. Windows reports key 0 as held down, so the client would act as if
+     * all of its shortcuts were being pressed
+     */
+    static boolean hasKeys(byte[] keyboard) {
+        for (int i = KeyboardRequest.EntryCount * KeyboardRequest.EntrySize; i < keyboard.length; i++) {
+            if (keyboard[i] != 0) return true;
+        }
+        return false;
+    }
     //endregion
 
     //region buffs

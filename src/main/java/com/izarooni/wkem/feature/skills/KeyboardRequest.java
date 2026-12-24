@@ -26,7 +26,7 @@ public class KeyboardRequest extends PacketRequest {
     public void run() {
         Player player = getUser().getPlayer();
         SkillBook book = Skills.getBook(player);
-        book.setKeyboard(keyboard);
+        if (SkillBook.hasKeys(keyboard)) book.setKeyboard(keyboard);
         // the client changed its quick slots to these already
         for (int i = 0; i < EntryCount; i++) {
             int o = i * EntrySize, slot = keyboard[o + 4] & 0xFF;

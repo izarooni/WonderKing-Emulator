@@ -161,6 +161,17 @@ public class SkillPacketCreator {
         return w;
     }
 
+    /**
+     * Without any key settings the client has nothing to go back to when its key settings are cancelled, and loses all keys
+     */
+    // [004CFEC0]
+    static EndianWriter getDefaultKeyboard() {
+        EndianWriter w = new EndianWriter(3);
+        w.writeShort(PacketOperations.Keyboard.Id);
+        w.write(0); // 0
+        return w;
+    }
+
     // [004404A0]
     public static EndianWriter getSkillCast(Player player, int skillID, int level, int direction, int x, int y) {
         EndianWriter w = new EndianWriter(26);
