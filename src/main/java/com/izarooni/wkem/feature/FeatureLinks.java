@@ -6,6 +6,7 @@ import com.izarooni.wkem.feature.combat.Combat;
 import com.izarooni.wkem.feature.combat.DamageLimit;
 import com.izarooni.wkem.feature.combat.MapDrops;
 import com.izarooni.wkem.feature.friends.GameOptions;
+import com.izarooni.wkem.feature.friends.TalkRequest;
 import com.izarooni.wkem.feature.inventory.EquipRules;
 import com.izarooni.wkem.feature.inventory.ItemDrops;
 import com.izarooni.wkem.feature.inventory.ItemUse;
@@ -23,6 +24,7 @@ import com.izarooni.wkem.feature.quests.QuestProgress;
 import com.izarooni.wkem.feature.skills.SkillDamage;
 import com.izarooni.wkem.feature.skills.SkillEffects;
 import com.izarooni.wkem.feature.skills.Skills;
+import com.izarooni.wkem.feature.trade.Trades;
 import com.izarooni.wkem.feature.warehouse.WarehouseFeature;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.life.meta.storage.Item;
@@ -49,6 +51,7 @@ class FeatureLinks {
         connectItems();
         connectCashItems();
         connectParties();
+        connectTrades();
 
         MapTransfers.setQuestAccepted((player, questID) ->
                 QuestProgress.isActive(player, questID) || QuestProgress.isCompleted(player, questID));
@@ -96,6 +99,13 @@ class FeatureLinks {
                 map.getDrops().spawn(player.getId(), Combat.DropOwnerSeconds, card, 1, npc.getLocation().getX(), npc.getLocation().getY());
             }
         });
+    }
+
+    private static void connectTrades() {
+        MapTransfers.onEnter(Trades::cancel);
+        Combat.addDeathListener(Trades::cancel);
+        Trades.setRefusesTrades(player -> GameOptions.isRefused(player, GameOptions.RefuseTrade));
+        TalkRequest.setTrading(Trades::isTrading);
     }
 
     private static void connectParties() {

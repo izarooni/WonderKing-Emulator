@@ -13,6 +13,7 @@ import com.izarooni.wkem.feature.portals.PortalsFeature;
 import com.izarooni.wkem.feature.quests.QuestsFeature;
 import com.izarooni.wkem.feature.shops.ShopsFeature;
 import com.izarooni.wkem.feature.skills.SkillsFeature;
+import com.izarooni.wkem.feature.trade.TradeFeature;
 import com.izarooni.wkem.feature.warehouse.WarehouseFeature;
 import com.izarooni.wkem.life.Player;
 import org.slf4j.Logger;
@@ -48,6 +49,7 @@ public class Features {
         features.add(new PartyFeature());
         features.add(new FriendsFeature());
         features.add(new GuildFeature());
+        features.add(new TradeFeature());
         features.add(new ConsoleFeature());
     }
 

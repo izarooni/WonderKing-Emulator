@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.ObjLongConsumer;
+import java.util.function.Consumer;
 
 /**
  * State changes of npcs and players in combat. Everything here can be called from any thread.
@@ -33,6 +34,7 @@ public class Combat {
     private static final Logger LOGGER = LoggerFactory.getLogger(Combat.class);
     private static final List<KillListener> killListeners = new CopyOnWriteArrayList<>();
     private static volatile ObjLongConsumer<Player> expReward = PlayerGains::gainExp;
+    private static final List<Consumer<Player>> deathListeners = new CopyOnWriteArrayList<>();
 
     private Combat() {
     }
@@ -114,6 +116,13 @@ public class Combat {
     }
 
     /**
+     * Called after a player died, without a lock on them
+     */
+    public static void addDeathListener(Consumer<Player> listener) {
+        deathListeners.add(listener);
+    }
+
+    /**
      * Take HP from a player. The client has already lowered its own HP when the damage was reported by it.
      */
     public static void damagePlayer(Player player, int damage) {
@@ -121,7 +130,9 @@ public class Combat {
         synchronized (player) {
             if (damage < 1 || map == null || player.getHp() < 1) return;
             player.setHp(Math.max(0, player.getHp() - damage));
-            if (player.getHp() == 0) map.sendPacket(CombatPackets.getPlayerDeath(player));
+            if (player.getHp() > 0) return;
+            map.sendPacket(CombatPackets.getPlayerDeath(player));
         }
+        deathListeners.forEach(l -> l.accept(player));
     }
 }

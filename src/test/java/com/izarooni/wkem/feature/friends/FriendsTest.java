@@ -670,7 +670,10 @@ public class FriendsTest {
 
     private static void conversations() throws Exception {
         Client a = c[1], b = c[2];
-        for (int kind : new int[]{10, 20}) {
+        a.talk("p2", "hi", 10); // the window of a trade they don't have
+        a.nothing();
+        b.nothing();
+        for (int kind : new int[]{20}) {
             a.talk("p2", "hi", kind);
             for (Client x : new Client[]{a, b}) {
                 byte[] r = x.one(172);

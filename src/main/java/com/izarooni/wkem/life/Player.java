@@ -164,13 +164,21 @@ public class Player extends Entity {
     }
 
     public void save(Connection con) throws SQLException {
+        saveTogether(con, this);
+    }
+
+    /**
+     * Writes all of the players or none, for changes that move something from one to another
+     */
+    public static void saveTogether(Connection con, Player... players) throws SQLException {
         // items and money must not change, nor move to the storage of a feature, while they are written
         synchronized (PlayerGains.class) {
             // a partial save could lose or duplicate items
             boolean autoCommit = con.getAutoCommit();
             if (autoCommit) con.setAutoCommit(false);
             try {
-                saveAll(con);
+                for (Player player : players) player.saveAll(con);
+                con.commit();
             } catch (SQLException | RuntimeException e) {
                 if (autoCommit) con.rollback();
                 throw e;
@@ -222,7 +230,6 @@ public class Player extends Entity {
         }
         StorageTable.save(con, this);
         Features.save(con, this);
-        con.commit();
     }
 
     public User getUser() {

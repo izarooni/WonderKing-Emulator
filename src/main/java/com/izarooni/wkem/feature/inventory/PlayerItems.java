@@ -60,16 +60,27 @@ public class PlayerItems {
             }
 
             Storage storage = player.getStorage().get(Item.getHomeStorage(item.getTemplate()));
-            TreeMap<Byte, Integer> plan = plan(storage, item);
-            if (plan == null) return false;
-            for (java.util.Map.Entry<Byte, Integer> e : plan.entrySet()) {
-                Item stack = storage.getItem(e.getKey());
-                if (stack == null) storage.putItem(e.getKey(), item.copy(e.getValue()));
-                else stack.setQuantity(stack.getQuantity() + e.getValue());
-            }
-            sendGain(player, storage, new ArrayList<>(plan.keySet()));
+            List<Byte> slots = add(storage, item);
+            if (slots == null) return false;
+            sendGain(player, storage, slots);
             return true;
         }
+    }
+
+    /**
+     * Adds a copy of the item, including its stats, without telling the client
+     *
+     * @return the changed slots or null, changing nothing, if there is not enough space
+     */
+    public static List<Byte> add(Storage storage, Item item) {
+        TreeMap<Byte, Integer> plan = plan(storage, item);
+        if (plan == null) return null;
+        for (java.util.Map.Entry<Byte, Integer> e : plan.entrySet()) {
+            Item stack = storage.getItem(e.getKey());
+            if (stack == null) storage.putItem(e.getKey(), item.copy(e.getValue()));
+            else stack.setQuantity(stack.getQuantity() + e.getValue());
+        }
+        return new ArrayList<>(plan.keySet());
     }
 
     /**
@@ -162,7 +173,7 @@ public class PlayerItems {
         return item != null && item.getId() == itemID ? item : null;
     }
 
-    private static void remove(Storage storage, Item item, int quantity) {
+    public static void remove(Storage storage, Item item, int quantity) {
         if (item.getQuantity() == quantity) storage.removeItem(item);
         else item.setQuantity(item.getQuantity() - quantity);
     }
