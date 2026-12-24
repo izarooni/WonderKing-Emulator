@@ -1,13 +1,20 @@
 package com.izarooni.wkem.feature;
 
+import com.izarooni.wkem.feature.cashshop.CashPacketCreator;
+import com.izarooni.wkem.feature.cashshop.CashShop;
 import com.izarooni.wkem.feature.inventory.EquipRules;
 import com.izarooni.wkem.feature.inventory.ItemUse;
+import com.izarooni.wkem.feature.inventory.PlayerItems;
 import com.izarooni.wkem.feature.jobs.Progress;
 import com.izarooni.wkem.feature.portals.PortalKeys;
 import com.izarooni.wkem.feature.skills.SkillEffects;
 import com.izarooni.wkem.feature.skills.Skills;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.life.meta.storage.Item;
+import com.izarooni.wkem.life.meta.storage.Storage;
+import com.izarooni.wkem.life.meta.storage.StorageType;
+
+import java.util.function.Predicate;
 
 /**
  * Where features meet, so that they don't have to know each other
@@ -23,6 +30,7 @@ class FeatureLinks {
     static void connect() {
         connectJobs();
         connectItems();
+        connectCashItems();
     }
 
     private static int[] getJobs(Player player) {
@@ -48,5 +56,32 @@ class FeatureLinks {
             return SkillEffects.apply(player, player, (int) item.getTemplate().skillID, 1);
         };
         ItemUse.registerType(Item.Type.Stat_Reset, (player, item) -> Progress.resetStats(player));
+    }
+
+    private static void connectCashItems() {
+        registerCashUse(Item.Type.Bag_Plus_Item, player -> addBag(player, StorageType.Item));
+        registerCashUse(Item.Type.Bag_Plus_Equip, player -> addBag(player, StorageType.Equip));
+        registerCashUse(Item.Type.Stat_Reset, Progress::resetStats);
+        registerCashUse(Item.Type.Skill_Reset, player -> {
+            if (!Skills.hasSkills(player)) return false;
+            Skills.resetSkills(player);
+            return true;
+        });
+    }
+
+    private static boolean addBag(Player player, StorageType type) {
+        Storage storage = player.getStorage().get(type);
+        return storage.getBags() < Storage.MaxBags && PlayerItems.addBag(player, type);
+    }
+
+    /**
+     * @param effect returns false, changing nothing, if the item has no effect now
+     */
+    private static void registerCashUse(Item.Type type, Predicate<Player> effect) {
+        CashShop.registerUse(type.Id, (player, item, reader, transaction) -> {
+            if (!effect.test(player)) return CashPacketCreator.NotAvailable;
+            transaction.consume(item, 1);
+            return CashPacketCreator.Ok;
+        });
     }
 }

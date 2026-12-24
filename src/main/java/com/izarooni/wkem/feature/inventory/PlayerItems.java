@@ -1,6 +1,7 @@
 package com.izarooni.wkem.feature.inventory;
 
 import com.izarooni.wkem.feature.PlayerGains;
+import com.izarooni.wkem.feature.cashshop.CashShop;
 import com.izarooni.wkem.io.ItemFactory;
 import com.izarooni.wkem.io.meta.TemplateItem;
 import com.izarooni.wkem.life.Player;
@@ -39,7 +40,7 @@ public class PlayerItems {
         TemplateItem template = ItemFactory.getBaseItem(itemID);
         if (template == null || quantity < 1) return false;
         synchronized (PlayerGains.class) {
-            if (Item.getHomeStorage(template) == StorageType.Cash) return false;
+            if (Item.getHomeStorage(template) == StorageType.Cash) return CashShop.canHold(player, itemID, quantity);
             return plan(player.getStorage().get(Item.getHomeStorage(template)), new Item(itemID, quantity)) != null;
         }
     }
@@ -55,7 +56,7 @@ public class PlayerItems {
             if (item.getId() == ZedItemID) return PlayerGains.gainZed(player, item.getQuantity());
             // cash items are written to the database at once, everything else when the player is saved
             if (Item.getHomeStorage(item.getTemplate()) == StorageType.Cash) {
-                return false;
+                return CashShop.giveItem(player, item.getId(), item.getQuantity(), (byte) 0);
             }
 
             Storage storage = player.getStorage().get(Item.getHomeStorage(item.getTemplate()));
@@ -119,7 +120,7 @@ public class PlayerItems {
         synchronized (PlayerGains.class) {
             if (count(player, itemID) < quantity) return false;
             Storage storage = player.getStorage().get(Item.getHomeStorage(ItemFactory.getBaseItem(itemID)));
-            if (storage.getType() == StorageType.Cash) return false;
+            if (storage.getType() == StorageType.Cash) return CashShop.takeItem(player, itemID, quantity);
             List<Byte> changed = new ArrayList<>();
             for (int i = 0; i < storage.getCapacity() && quantity > 0; i++) {
                 Item item = storage.getItem(i);
