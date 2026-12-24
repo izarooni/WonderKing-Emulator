@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="src">
+      <UniqueIdentifier>{66763142-c352-59b4-8432-6d3afad00809}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\console">
+      <UniqueIdentifier>{e347a7c4-dd35-53ad-8797-5cf2d7eeba98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="third_party">
+      <UniqueIdentifier>{15c39361-04fd-5464-822d-9619ab13af30}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\config.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\direct3d_hook.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\dinput8_exports.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\discord_presence.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\dllmain.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\game_state.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\console\bridge.cpp">
+      <Filter>src\console</Filter>
+    </ClCompile>
+    <ClCompile Include="src\console\console.cpp">
+      <Filter>src\console</Filter>
+    </ClCompile>
+    <ClCompile Include="src\console\game.cpp">
+      <Filter>src\console</Filter>
+    </ClCompile>
+    <ClCompile Include="src\console\input.cpp">
+      <Filter>src\console</Filter>
+    </ClCompile>
+    <ClCompile Include="src\console\json.cpp">
+      <Filter>src\console</Filter>
+    </ClCompile>
+    <ClCompile Include="src\console\log.cpp">
+      <Filter>src\console</Filter>
+    </ClCompile>
+    <ClCompile Include="src\console\packet_log.cpp">
+      <Filter>src\console</Filter>
+    </ClCompile>
+    <ClCompile Include="src\console\render.cpp">
+      <Filter>src\console</Filter>
+    </ClCompile>
+    <ClCompile Include="src\console\ui.cpp">
+      <Filter>src\console</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\detours\detours.cpp">
+      <Filter>third_party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\detours\disasm.cpp">
+      <Filter>third_party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\detours\modules.cpp">
+      <Filter>third_party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui.cpp">
+      <Filter>third_party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_draw.cpp">
+      <Filter>third_party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_tables.cpp">
+      <Filter>third_party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_widgets.cpp">
+      <Filter>third_party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_dx9.cpp">
+      <Filter>third_party</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_win32.cpp">
+      <Filter>third_party</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\build_options.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\config.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\direct3d_hook.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\discord_presence.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\game_state.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\console\bridge.h">
+      <Filter>src\console</Filter>
+    </ClInclude>
+    <ClInclude Include="src\console\console.h">
+      <Filter>src\console</Filter>
+    </ClInclude>
+    <ClInclude Include="src\console\game.h">
+      <Filter>src\console</Filter>
+    </ClInclude>
+    <ClInclude Include="src\console\input.h">
+      <Filter>src\console</Filter>
+    </ClInclude>
+    <ClInclude Include="src\console\json.h">
+      <Filter>src\console</Filter>
+    </ClInclude>
+    <ClInclude Include="src\console\log.h">
+      <Filter>src\console</Filter>
+    </ClInclude>
+    <ClInclude Include="src\console\packet_log.h">
+      <Filter>src\console</Filter>
+    </ClInclude>
+    <ClInclude Include="src\console\render.h">
+      <Filter>src\console</Filter>
+    </ClInclude>
+    <ClInclude Include="src\console\settings.h">
+      <Filter>src\console</Filter>
+    </ClInclude>
+    <ClInclude Include="src\console\ui.h">
+      <Filter>src\console</Filter>
+    </ClInclude>
+    <None Include="src\dinput8.def">
+      <Filter>src</Filter>
+    </None>
+  </ItemGroup>
+</Project>
