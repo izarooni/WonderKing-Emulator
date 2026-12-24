@@ -1,6 +1,8 @@
 package com.izarooni.wkem.packet.magic;
 
 import com.izarooni.wkem.event.*;
+import com.izarooni.wkem.feature.combat.DamageRequest;
+import com.izarooni.wkem.feature.combat.DelayedDamageRequest;
 
 public enum PacketOperations {
 
@@ -531,6 +533,8 @@ public enum PacketOperations {
         Player_Chat.handler = PlayerChatRequest.class;
         Player_Quit.handler = PlayerQuitRequest.class;
         Player_Attack.handler = PlayerAttackRequest.class;
+        Damage.handler = DamageRequest.class;
+        Unk0x0192.handler = DelayedDamageRequest.class;
 
         Item_Move.handler = ItemMoveRequest.class;
         Item_Unequip.handler = ItemUnequipRequest.class;

@@ -1,8 +1,11 @@
 package com.izarooni.wkem.server.world;
 
+import com.izarooni.wkem.feature.combat.Combat;
 import com.izarooni.wkem.life.Npc;
 import com.izarooni.wkem.packet.magic.GamePacketCreator;
 import com.izarooni.wkem.util.Vector2D;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.awt.*;
 import java.util.List;
@@ -14,6 +17,7 @@ import java.util.stream.Collectors;
  */
 public class MapUpdateTask implements Runnable {
 
+    private static final Logger LOGGER = LoggerFactory.getLogger(MapUpdateTask.class);
     private final Channel channel;
 
     public MapUpdateTask(Channel channel) {
@@ -26,13 +30,20 @@ public class MapUpdateTask implements Runnable {
                 .filter(m -> !m.getPlayers().isEmpty())
                 .collect(Collectors.toList());
         for (Map map : activeAreas) {
-            doNpcMovement(map);
+            try {
+                doNpcMovement(map);
+                Combat.update(map);
+            } catch (RuntimeException e) {
+                // the executor never runs a task again after it throws
+                LOGGER.error("Failed to update {}", map, e);
+            }
         }
     }
 
     private void doNpcMovement(Map map) {
         if (map.getNpcs() == null) return; // map has no spawn points
         for (Npc npc : map.getNpcs().values()) {
+            if (npc.isDead()) continue;
             Rectangle area = npc.getTemplate().area;
             int
                     min = area.x,

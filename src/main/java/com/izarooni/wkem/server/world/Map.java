@@ -119,7 +119,7 @@ public class Map implements PacketAnnouncer, Disposable {
 
             if (npcs != null) {
                 for (Npc npc : npcs.values()) {
-                    user.sendPacket(GamePacketCreator.getNpcAppear(npc));
+                    if (!npc.isDead()) user.sendPacket(GamePacketCreator.getNpcAppear(npc));
                 }
             }
 

@@ -7,6 +7,7 @@ import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.util.Vector2D;
 
 import java.awt.*;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * @author izarooni
@@ -15,6 +16,8 @@ public class Npc extends Entity {
 
     private final TemplateSpawnPoint template;
     private short direction;
+    private volatile boolean dead;
+    private long respawnTime;
 
     public Npc(TemplateSpawnPoint template) {
         this.template = template;
@@ -56,6 +59,30 @@ public class Npc extends Entity {
 
     @Override
     public void dispose() {
+    }
+
+    /**
+     * Some npcs have no HP at all, so HP alone doesn't tell
+     */
+    public boolean isDead() {
+        return dead;
+    }
+
+    public void die() {
+        // entityType is the respawn delay in seconds [00457620]; the death animation takes 2.5 seconds
+        respawnTime = System.currentTimeMillis() + Math.max(3, template.entityType) * 1000L;
+        dead = true;
+    }
+
+    public long getRespawnTime() {
+        return respawnTime;
+    }
+
+    public void respawn() {
+        setHp(getMaxHp());
+        setMp(getMaxMp());
+        setLocation(new Vector2D(template.area.x + ThreadLocalRandom.current().nextInt(Math.max(1, template.area.width)), template.area.y));
+        dead = false;
     }
 
     public TemplateSpawnPoint getTemplate() {
