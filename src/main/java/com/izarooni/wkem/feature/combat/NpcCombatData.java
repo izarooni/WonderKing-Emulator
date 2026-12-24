@@ -23,9 +23,9 @@ public class NpcCombatData {
     private static final int RecordSize = 792;
     private static final int MaxLoot = 20;
 
-    static class Loot {
-        final short itemID;
-        final int quantity;
+    public static class Loot {
+        public final short itemID;
+        public final int quantity;
 
         Loot(short itemID, int quantity) {
             this.itemID = itemID;
@@ -90,6 +90,13 @@ public class NpcCombatData {
     }
 
     List<Loot> roll(Random rng) {
+        return roll(rng, 100);
+    }
+
+    /**
+     * @param rate percentage of the usual chance of each item
+     */
+    public List<Loot> roll(Random rng, int rate) {
         List<Loot> loot = new ArrayList<>();
         if (maxMoney > 0 && rng.nextInt(100) < moneyChance) {
             int amount = minMoney + rng.nextInt(Math.max(0, maxMoney - minMoney) + 1);
@@ -101,7 +108,7 @@ public class NpcCombatData {
             }
         }
         for (int i = 0; i < items.length; i++) {
-            if (rng.nextInt(100) >= chances[i]) continue;
+            if (rng.nextInt(100) >= chances[i] * rate / 100) continue;
             if (ItemFactory.getBaseItem((short) items[i]) == null) continue;
             loot.add(new Loot((short) items[i], Math.max(1, quantities[i])));
         }

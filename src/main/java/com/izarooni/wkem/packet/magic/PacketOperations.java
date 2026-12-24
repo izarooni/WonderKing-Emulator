@@ -349,7 +349,7 @@ public enum PacketOperations {
     Unk0x0156(342),
     StartMining(343),
     StopMining(344),
-    Unk0x0159(345),
+    MiningResult(345),
     Unk0x015A(346),
     Unk0x015B(347),
     Unk0x015C(348),

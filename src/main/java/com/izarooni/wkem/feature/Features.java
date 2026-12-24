@@ -7,6 +7,7 @@ import com.izarooni.wkem.feature.friends.FriendsFeature;
 import com.izarooni.wkem.feature.guild.GuildFeature;
 import com.izarooni.wkem.feature.inventory.InventoryFeature;
 import com.izarooni.wkem.feature.jobs.JobsFeature;
+import com.izarooni.wkem.feature.mining.MiningFeature;
 import com.izarooni.wkem.feature.monsterbook.MonsterBookFeature;
 import com.izarooni.wkem.feature.party.PartyFeature;
 import com.izarooni.wkem.feature.portals.PortalsFeature;
@@ -46,6 +47,7 @@ public class Features {
         features.add(new FriendsFeature());
         features.add(new GuildFeature());
         features.add(new TradeFeature());
+        features.add(new MiningFeature());
         features.add(new ConsoleFeature());
     }
 

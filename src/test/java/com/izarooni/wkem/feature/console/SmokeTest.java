@@ -252,6 +252,7 @@ public class SmokeTest {
             if (args[2].equals("play")) play();
             else if (args[2].equals("again")) again();
             else if (args[2].equals("hold")) hold();
+            else if (args[2].equals("mine")) mine();
             else old(args[3], args[4], args[5]);
         } catch (Exception e) {
             e.printStackTrace(System.out);
@@ -322,6 +323,34 @@ public class SmokeTest {
     }
 
     //endregion
+
+    /** takes as long as one round of the client's bar */
+    private static void mine() throws Exception {
+        Client login = login("miner", "secret");
+        create(login, 0, "Digger", 1, 1);
+        login.close();
+        login = login("other", "secret");
+        create(login, 0, "Watcher", 4, 2);
+        login.close();
+        Client a = enter("miner", "secret", 0, "Digger"), b = enter("other", "secret", 0, "Watcher");
+        try (Bridge bridge = new Bridge()) {
+            a.command("/item 436 2");
+            a.command("/map 890");
+            Packet p = a.request("mine", 343, body().s(a.id).i(0x2000), 343, 6);
+            equal("shows the pickaxe", a.id + " " + 0x2000, p.u16(0) + " " + p.i32(2));
+            long start = System.currentTimeMillis();
+            Thread.sleep(29000);
+            check("too early", slotOf(bridge, "Digger", 436) >= 0 && bridge.storage("Digger", "Item").contains(":436x2"));
+            p = a.await(345, 3000); // nothing is found in about one of 20 rounds
+            System.out.println("      " + (p == null ? "nothing" : p.u8(0) + " items") + " after " + (System.currentTimeMillis() - start) + " ms: " + bridge.storage("Digger", "Item"));
+            check("a pickaxe is used up", bridge.storage("Digger", "Item").contains(":436x1"));
+            check("the ore is in the inventory", p == null || bridge.storage("Digger", "Item").contains(":" + p.u16(1) + "x"));
+            p = a.request("stop", 344, body(), 344, 2);
+            equal("stopped", a.id, p.u16(0));
+        }
+        a.close();
+        b.close();
+    }
 
     private static void play() throws Exception {
         Client login = login("smoke", "secret");

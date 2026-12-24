@@ -116,6 +116,7 @@
 322 ReceiveFame
 343 StartMining
 344 StopMining
+345 MiningResult
 349 WonderGateAppear
 350 WonderGateDisappear
 351 WonderGateUse
