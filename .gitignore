@@ -30,3 +30,4 @@ hs_err_pid*
 # account data and the settings created on the first start
 /storage/
 /server.ini
+errors.txt

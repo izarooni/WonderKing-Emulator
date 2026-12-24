@@ -19,6 +19,12 @@ Both channel and server ID starts at 0
 | **Portals** | **Item Mall** |
 | ![Portals](images/gameplay/portal.gif) | ![Item Mall](images/gameplay/item-mall.gif) |
 
+## In-game console
+[WKEmProxy](WKEmProxy) adds a developer console to the client, made with [Dear ImGui](https://github.com/ocornut/imgui). Press `~` to open it, even in the login screen.  
+It shows the log and the packets, sends packets, and has information about the player and NPCs.
+
+![The console in the login screen](images/game-screenshot.png)
+
 ## Developing
 Only one argument is mandatory when starting your server.
 ```$xslt
