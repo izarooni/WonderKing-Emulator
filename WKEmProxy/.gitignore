@@ -1,0 +1,6 @@
+build/
+.vs/
+*.user
+# Visual Studio's intermediate files
+/WKEmProxy/
+__pycache__/
