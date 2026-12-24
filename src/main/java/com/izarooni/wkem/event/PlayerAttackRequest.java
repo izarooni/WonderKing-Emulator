@@ -41,7 +41,7 @@ public class PlayerAttackRequest extends PacketRequest {
 
         EndianWriter w = new EndianWriter();
         w.writeShort(PacketOperations.Player_Attack.Id);
-        w.writeShort(playerID);
+        w.writeShort(player.getId());
         w.writeShort(n_0); // not used?
         w.writeShort(b); // dword_9850C0[dwPlayer] + 41024
         w.writeShort(stance);
@@ -49,6 +49,7 @@ public class PlayerAttackRequest extends PacketRequest {
         w.write(n_1);
         w.writeShort(location.getX());
         w.writeShort(location.getY());
+        w.writeShort(g); // 14 - dword_9850C0[dwPlayer] + 41004
         map.sendPacket(w);
     }
 }

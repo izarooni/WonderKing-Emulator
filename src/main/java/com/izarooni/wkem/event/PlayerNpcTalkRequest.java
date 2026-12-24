@@ -2,6 +2,7 @@ package com.izarooni.wkem.event;
 
 import com.izarooni.wkem.client.User;
 import com.izarooni.wkem.client.meta.QuestMission;
+import com.izarooni.wkem.feature.jobs.JobsFeature;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.packet.magic.PacketOperations;
@@ -40,8 +41,8 @@ public class PlayerNpcTalkRequest extends PacketRequest {
 
     @Override
     public boolean process(EndianReader reader) {
-        npcID = reader.readShort();
-        objectID = reader.readShort();
+        npcID = reader.readShort() & 0xFFFF;
+        objectID = reader.readShort() & 0xFFFF;
         return true;
     }
 
@@ -55,5 +56,6 @@ public class PlayerNpcTalkRequest extends PacketRequest {
             return;
         }
         user.sendPacket(getNpcQuests((short) npcID, player.getQuests()));
+        JobsFeature.onNpcTalk(player, player.getMap().getNpcs().get(objectID));
     }
 }

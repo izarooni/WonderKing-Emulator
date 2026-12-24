@@ -554,6 +554,6 @@ public enum PacketOperations {
     }
 
     public static Class<? extends PacketRequest> handlerOf(int header) {
-        return VALUES[header].handler;
+        return header < 0 || header >= VALUES.length ? null : VALUES[header].handler;
     }
 }

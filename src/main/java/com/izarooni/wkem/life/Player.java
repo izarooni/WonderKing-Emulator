@@ -2,15 +2,17 @@ package com.izarooni.wkem.life;
 
 import com.izarooni.wkem.client.User;
 import com.izarooni.wkem.client.meta.QuestMission;
-import com.izarooni.wkem.io.meta.TemplateItem;
+import com.izarooni.wkem.feature.Features;
+import com.izarooni.wkem.feature.PlayerGains;
+import com.izarooni.wkem.feature.inventory.StorageTable;
+import com.izarooni.wkem.feature.jobs.StatFormula;
+import com.izarooni.wkem.feature.skills.SkillPacketCreator;
+import com.izarooni.wkem.feature.skills.Skills;
 import com.izarooni.wkem.life.meta.DynamicStats;
-import com.izarooni.wkem.life.meta.Element;
-import com.izarooni.wkem.life.meta.storage.Item;
 import com.izarooni.wkem.life.meta.storage.Storage;
 import com.izarooni.wkem.life.meta.storage.StorageType;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.server.world.Map;
-import com.izarooni.wkem.server.world.Physics;
 import com.izarooni.wkem.util.Vector2D;
 
 import java.sql.Connection;
@@ -36,8 +38,9 @@ public class Player extends Entity {
     private int zed;
     private int attraction;
     private byte loginPosition;
-    private byte level;
-    private byte job;
+    private short level;
+    private byte job, job2, job3, job4;
+    private int statPoints;
     private byte gender;
     private EnumMap<StorageType, Storage> storage;
     private EnumMap<QuestMission.Status, HashSet<QuestMission>> quests;
@@ -45,7 +48,7 @@ public class Player extends Entity {
     private transient DynamicStats dynamicStats;
 
     public Player() {
-        setLevel((byte) 1);
+        setLevel((short) 1);
         setHp(50);
         setMaxHp(50);
         setMp(50);
@@ -69,7 +72,7 @@ public class Player extends Entity {
     }
 
     @Override
-    public void dispose() {
+    public synchronized void dispose() { // not while entering a map
         if (map != null) {
             map.removeEntity(this);
         }
@@ -89,69 +92,52 @@ public class Player extends Entity {
         w.writeShort(getLocation().getY());
         getStorage().get(StorageType.Equipped).encodeItemIDs(w, 20);
         getStorage().get(StorageType.EquippedCash).encodeItemIDs(w, 20);
-        w.writeFloat(Physics.XVelocity);
-        w.writeFloat(Physics.YVelocity);
-        w.skip(42);
+        w.writeFloat(getDynamicStats().getWalkSpeed()); // 110
+        w.writeFloat(getDynamicStats().getJumpSpeed()); // 114
+        SkillPacketCreator.encodeBuffs(w, this); // 118
     }
 
     /**
-     * 12 bytes
+     * 12 bytes, equipment included
      */
     public void encodeBasicStats(EndianWriter w) {
-        w.writeShort(str);
-        w.writeShort(dex);
-        w.writeShort($int);
-        w.writeShort(vitality);
-        w.writeShort(luk);
-        w.writeShort(wisdom);
+        getDynamicStats().encodeStats(w);
     }
 
     /**
-     * 108 bytes
+     * 108 bytes, always sent after the 12 bytes of basic stats; offsets include those [004C3330]
      */
     public void encodeStats(EndianWriter w) {
-        w.writeShort(getHp());
-        w.writeShort(getMp());
-        w.writeShort(getMaxHp());
-        w.writeShort(getMaxMp());
-        w.writeShort(1000);
-        getDynamicStats().encodeAttack(w);
-        w.writeShort(10);
-        w.writeShort(7);
-        w.writeShort(7);
-        w.writeShort(7);
-        w.writeShort(7);
-        getDynamicStats().encodeElements(w);
-        w.writeFloat(Physics.XVelocity);
-        w.writeFloat(Physics.YVelocity);
-        w.writeShort(0); // critical
-        w.writeShort(0); // bonus stats
-        w.writeShort(0); // skill points
-        w.writeShort(getDynamicStats().getMagicAttack());
-        w.skip(42);
+        DynamicStats d = getDynamicStats();
+        w.writeShort(DynamicStats.limit(getHp())); // 12
+        w.writeShort(DynamicStats.limit(getMp())); // 14
+        w.writeShort(DynamicStats.limit(getMaxHp())); // 16
+        w.writeShort(DynamicStats.limit(getMaxMp())); // 18
+        w.writeShort(StatFormula.MaxFuel); // 20
+        d.encodeAttack(w); // 22
+        w.writeShort(10); // 36 - stored but never used by the client
+        d.encodeMinDamage(w); // 38
+        d.encodeElements(w); // 46
+        w.writeFloat(d.getWalkSpeed()); // 62
+        w.writeFloat(d.getJumpSpeed()); // 66
+        w.writeShort(DynamicStats.limit(d.getCritical())); // 70
+        w.writeShort(DynamicStats.limit(statPoints)); // 72
+        w.writeShort(DynamicStats.limit(getSkillPoints())); // 74
+        w.writeShort(DynamicStats.limit(d.getMagicAttack())); // 76
+        d.encodeBonuses(w); // 78
+        w.writeInt(0); // 116 - dword_A9362C, unknown
     }
 
-    public void recalculate() {
-        setDynamicStats(dynamicStats = new DynamicStats());
-
-        // client hit chance is 100 * hitRate / (hitRate + npc evasion) [0044C3B0]
-        // no starter weapon has any hit rate so without a base value every attack misses
-        // TODO placeholder; the original formula is not in the client
-        dynamicStats.addHitRate(level + dex);
-
-        for (Item item : getStorage().get(StorageType.Equipped).getItems()) {
-            TemplateItem t = item.getTemplate();
-            dynamicStats.addHitRate((int) t.hitRate);
-            dynamicStats.addMinWeaponAttack((int) t.minAttack);
-            dynamicStats.addMaxWeaponAttack((int) t.maxAttack);
-            dynamicStats.addMagicAttack((int) t.magicAttack);
-            dynamicStats.addPDD((int) t.defense);
-
-            dynamicStats.addResistance(Element.Fire, (int) t.fireResist);
-            dynamicStats.addResistance(Element.Water, (int) t.waterResist);
-            dynamicStats.addResistance(Element.Dark, (int) t.darkResist);
-            dynamicStats.addResistance(Element.Holy, (int) t.holyResist);
-        }
+    /**
+     * Must be called after anything that changes level, stats or equipment
+     */
+    public synchronized void recalculate() {
+        DynamicStats d = StatFormula.calculate(this);
+        setDynamicStats(d);
+        setMaxHp(DynamicStats.limit(Math.max(1, d.getMaxHp())));
+        setMaxMp(DynamicStats.limit(d.getMaxMp()));
+        if (getHp() > getMaxHp()) setHp(getMaxHp());
+        if (getMp() > getMaxMp()) setMp(getMaxMp());
     }
 
     public void load(Connection con, ResultSet r) throws SQLException {
@@ -169,27 +155,32 @@ public class Player extends Entity {
         mapId = r.getInt("map_id");
         zed = r.getInt("money");
         attraction = r.getInt("attraction");
-        level = r.getByte("level");
+        level = r.getShort("level");
         job = r.getByte("job");
         gender = r.getByte("gender");
 
-        try (PreparedStatement ps = con.prepareStatement("select * from storage where player_id = ?")) {
-            ps.setInt(1, getId());
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    Item item = new Item(rs.getShort("item_id"), rs.getInt("quantity"));
-                    Storage storage = this.storage.get(item.getStorageType());
-                    if (item.getStorageType() == StorageType.Equipped) {
-                        storage.equipItem(item);
-                    } else {
-                        storage.putItem(rs.getByte("inventory_slot"), item);
-                    }
-                }
+        StorageTable.load(con, this);
+        Features.load(con, this);
+    }
+
+    public void save(Connection con) throws SQLException {
+        // items and money must not change, nor move to the storage of a feature, while they are written
+        synchronized (PlayerGains.class) {
+            // a partial save could lose or duplicate items
+            boolean autoCommit = con.getAutoCommit();
+            if (autoCommit) con.setAutoCommit(false);
+            try {
+                saveAll(con);
+            } catch (SQLException | RuntimeException e) {
+                if (autoCommit) con.rollback();
+                throw e;
+            } finally {
+                if (autoCommit) con.setAutoCommit(true);
             }
         }
     }
 
-    public void save(Connection con) throws SQLException {
+    private void saveAll(Connection con) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement("update players\n" +
                 "set username   = ?,\n" +
                 "    exp        = ?,\n" +
@@ -206,7 +197,8 @@ public class Player extends Entity {
                 "    attraction = ?,\n" +
                 "    level      = ?,\n" +
                 "    job        = ?,\n" +
-                "    gender     = ?\n" +
+                "    gender     = ?,\n" +
+                "    login_position = ?\n" +
                 "where id = ?")) {
             ps.setString(1, getUsername());
             ps.setLong(2, getExp());
@@ -221,19 +213,15 @@ public class Player extends Entity {
             ps.setInt(11, getMapId());
             ps.setInt(12, getZed());
             ps.setInt(13, getAttraction());
-            ps.setByte(14, getLevel());
+            ps.setShort(14, getLevel());
             ps.setByte(15, getJob());
             ps.setByte(16, getGender());
-            ps.setInt(17, getId());
+            ps.setByte(17, getLoginPosition());
+            ps.setInt(18, getId());
             ps.executeUpdate();
         }
-        try (PreparedStatement ps = con.prepareStatement("delete from storage where player_id = ?")) {
-            ps.setInt(1, getId());
-            ps.executeUpdate();
-        }
-        for (Storage s : getStorage().values()) {
-            s.save(con, getId());
-        }
+        StorageTable.save(con, this);
+        Features.save(con, this);
         con.commit();
     }
 
@@ -365,11 +353,11 @@ public class Player extends Entity {
         this.loginPosition = loginPosition;
     }
 
-    public byte getLevel() {
+    public short getLevel() {
         return level;
     }
 
-    public void setLevel(byte level) {
+    public void setLevel(short level) {
         this.level = level;
     }
 
@@ -379,6 +367,42 @@ public class Player extends Entity {
 
     public void setJob(byte job) {
         this.job = job;
+    }
+
+    public byte getJob2() {
+        return job2;
+    }
+
+    public void setJob2(byte job2) {
+        this.job2 = job2;
+    }
+
+    public byte getJob3() {
+        return job3;
+    }
+
+    public void setJob3(byte job3) {
+        this.job3 = job3;
+    }
+
+    public byte getJob4() {
+        return job4;
+    }
+
+    public void setJob4(byte job4) {
+        this.job4 = job4;
+    }
+
+    public int getStatPoints() {
+        return statPoints;
+    }
+
+    public void setStatPoints(int statPoints) {
+        this.statPoints = statPoints;
+    }
+
+    public int getSkillPoints() {
+        return Skills.getSkillPoints(this);
     }
 
     public byte getGender() {

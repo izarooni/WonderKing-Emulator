@@ -1,6 +1,7 @@
 package com.izarooni.wkem.packet.magic;
 
 import com.izarooni.wkem.client.User;
+import com.izarooni.wkem.feature.jobs.ExpTable;
 import com.izarooni.wkem.life.meta.storage.StorageType;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.server.Server;
@@ -98,13 +99,13 @@ public enum LoginPacketCreator {
         w.writeAsciiString(player.getUsername(), 20);
         //region job advancements
         w.write(player.getJob());
-        w.write(0);
-        w.write(0);
-        w.write(0);
+        w.write(player.getJob2());
+        w.write(player.getJob3());
+        w.write(player.getJob4());
         //endregion
         w.write(player.getGender());
         w.writeShort(player.getLevel());
-        w.write(0); // exp as percentage
+        w.write((int) ExpTable.getPercent(player)); // exp as percentage
         player.encodeBasicStats(w);
         w.writeInt(player.getHp());
         w.writeInt(player.getMp());

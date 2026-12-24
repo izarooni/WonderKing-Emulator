@@ -1,6 +1,7 @@
 package com.izarooni.wkem.server.world;
 
 import com.izarooni.wkem.client.User;
+import com.izarooni.wkem.io.MapFactory;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.codec.GameDecoder;
 import com.izarooni.wkem.packet.codec.LoginEncoder;
@@ -101,7 +102,11 @@ public class Channel implements PacketAnnouncer, Disposable {
         return maps.values();
     }
 
+    /**
+     * @return null if there is no such map
+     */
     public Map getMap(int mapID) {
+        if (MapFactory.get(mapID) == null) return null;
         return maps.computeIfAbsent(mapID, Map::new);
     }
 

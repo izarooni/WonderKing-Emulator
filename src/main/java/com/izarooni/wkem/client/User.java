@@ -13,6 +13,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.sql.*;
+import java.util.Arrays;
 
 /**
  * @author izarooni
@@ -42,10 +43,25 @@ public class User implements Disposable {
     }
 
     @Override
-    public void dispose() {
+    public synchronized void dispose() {
+        if (session == null) return; // already disposed, see GameEnterRequest
+        // a player who chose to quit has already left the map; on the login server they never entered a channel
+        boolean entered = player != null
+                && (player.getMap() != null || (channel != null && channel.getPlayers().get(player.getId()) == player));
+        if (entered) {
+            // otherwise everything since the last UserSaveTask is lost, or duplicated if it was given to someone else
+            try (Connection con = Trunk.getConnection()) {
+                player.save(con);
+            } catch (SQLException | RuntimeException e) {
+                LOGGER.error("Failed to save player {}", player.getUsername(), e);
+            }
+            if (channel != null) channel.getPlayers().remove(player.getId(), player);
+            player.dispose();
+        }
         for (Player player : players) {
             if (player != null) {
-                getChannel().getPlayers().remove(player.getId());
+                // the login server has its own instances and may be left after the character entered the channel
+                if (channel != null) channel.getPlayers().remove(player.getId(), player);
                 player.dispose();
             }
         }
@@ -59,13 +75,16 @@ public class User implements Disposable {
         player = null;
     }
 
-    public void save(Connection con) throws SQLException {
+    // two saves at once would both insert the storage rows
+    public synchronized void save(Connection con) throws SQLException {
         player.save(con);
     }
 
     public LoginPacketCreator login(String username, String password) {
         this.username = username;
         this.password = password;
+
+        Arrays.fill(players, null);
 
         LoginPacketCreator result = LoginPacketCreator.LoginResponse_AccountNotExist;
         try (Connection con = Trunk.getConnection()) {
@@ -81,6 +100,7 @@ public class User implements Disposable {
                             p.setString(2, password);
                             if (p.executeUpdate() == 1) {
                                 try (ResultSet r = p.getGeneratedKeys()) {
+                                    r.next();
                                     id = r.getInt(1);
                                     LOGGER.info("auto-registered account '{}', ID: {}", username, id);
                                 }
@@ -97,13 +117,23 @@ public class User implements Disposable {
                     }
                 }
             }
-            try (PreparedStatement ps = con.prepareStatement("select * from players where account_id = ?")) {
+            try (PreparedStatement ps = con.prepareStatement("select * from players where account_id = ? order by login_position nulls last, id")) {
                 ps.setInt(1, getId());
                 try (ResultSet rs = ps.executeQuery()) {
-                    for (int i = 0; rs.next(); i++) {
+                    while (rs.next()) {
+                        int position = rs.getInt("login_position");
+                        if (rs.wasNull() || position < 0 || position >= players.length || players[position] != null) {
+                            // first free one
+                            for (position = 0; position < players.length && players[position] != null; ) position++;
+                            if (position == players.length) {
+                                LOGGER.warn("User '{}' has more than {} characters", username, players.length);
+                                break;
+                            }
+                        }
                         Player player = new Player();
                         player.load(con, rs);
-                        players[i] = player;
+                        player.setLoginPosition((byte) position);
+                        players[position] = player;
                     }
                 }
             }
@@ -115,7 +145,8 @@ public class User implements Disposable {
     }
 
     public WriteFuture sendPacket(EndianWriter packet) {
-        return session.write(packet);
+        IoSession session = this.session; // null after dispose, which any thread may call
+        return session == null ? null : session.write(packet);
     }
 
     public IoSession getSession() {

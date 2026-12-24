@@ -114,6 +114,11 @@ public class ItemFactory {
             t.unknown = r.readUnsigned(365);
             t.petID = r.readByte();
             t.unknown2 = r.readUnsigned(72);
+            int record = 9 + i * 932;
+            t.kind = (int) r.readUnsignedInt(record + 4);
+            t.maxStack = (int) r.readUnsignedInt(record + 64);
+            t.skillID = (int) r.readUnsignedInt(record + 228);
+            t.untradeable = r.readUnsignedInt(record + 272) == 1;
             baseItemData.put(t.id, t);
         }
     }

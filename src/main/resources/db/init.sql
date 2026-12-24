@@ -29,6 +29,8 @@ create table if not exists players
     primary key (id),
     constraint fk_players_users foreign key (account_id) references users (id) on delete cascade
 );
+-- place in the character list; null: saved before the column existed
+alter table players add column if not exists login_position tinyint;
 
 create table if not exists storage
 (
@@ -37,6 +39,25 @@ create table if not exists storage
     quantity       int     not null,
     inventory_slot tinyint  not null,
     constraint fk_storage_players foreign key (player_id) references players (id) on delete cascade
+);
+-- null: saved before the column existed. 'Parked': kept in the table because the item is unknown or did not fit
+alter table storage add column if not exists storage_type varchar(16);
+alter table storage add column if not exists item_level tinyint default 0 not null;
+alter table storage add column if not exists rarity tinyint default 0 not null;
+alter table storage add column if not exists add_option1 tinyint default 0 not null;
+alter table storage add column if not exists add_option2 tinyint default 0 not null;
+alter table storage add column if not exists add_option3 tinyint default 0 not null;
+alter table storage add column if not exists option1 smallint default 0 not null;
+alter table storage add column if not exists option2 smallint default 0 not null;
+alter table storage add column if not exists option3 smallint default 0 not null;
+
+create table if not exists storage_bags
+(
+    player_id    int         not null,
+    storage_type varchar(16) not null,
+    bags         tinyint     not null,
+    primary key (player_id, storage_type),
+    constraint fk_storage_bags_players foreign key (player_id) references players (id) on delete cascade
 );
 create index if not exists idx_storage_player_id on storage (player_id);
 create unique index if not exists idx_users_username on users (username);

@@ -35,7 +35,7 @@ public class ServerHandler extends IoHandlerAdapter {
     @Override
     public void sessionClosed(IoSession session) throws Exception {
         User user = (User) session.removeAttribute(User.SessionAttribute);
-        user.dispose();
+        if (user != null) user.dispose(); // null if another session of the character took over
         LOGGER.info("Session({}) closed", session.getId());
     }
 

@@ -1,6 +1,7 @@
 package com.izarooni.wkem.server.world;
 
 import com.izarooni.wkem.feature.combat.Combat;
+import com.izarooni.wkem.feature.skills.SkillEffects;
 import com.izarooni.wkem.life.Npc;
 import com.izarooni.wkem.packet.magic.GamePacketCreator;
 import com.izarooni.wkem.util.Vector2D;
@@ -58,7 +59,10 @@ public class MapUpdateTask implements Runnable {
             }
             npc.setDirection((short) Integer.compare(destination.getX(), npc.getLocation().getX()));
             map.sendPacket(GamePacketCreator.getNpcMove(npc, destination));
-            npc.setLocation(destination);
+            // the client walks there at this many pixels per frame, and a new destination is given every second
+            float step = SkillEffects.getWalkSpeed(npc) * 60;
+            float dx = Math.max(-step, Math.min(step, destination.x - npc.getLocation().x));
+            npc.setLocation(new Vector2D(npc.getLocation().x + dx, destination.y));
         }
     }
 }

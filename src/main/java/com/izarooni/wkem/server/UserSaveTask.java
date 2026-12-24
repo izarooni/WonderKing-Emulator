@@ -29,7 +29,8 @@ public class UserSaveTask implements Runnable {
                         try {
                             player.getUser().save(con);
                             con.releaseSavepoint(sp);
-                        } catch (SQLException e) {
+                        } catch (SQLException | RuntimeException e) {
+                            // the executor would never run this task again; happens if the user disconnects meanwhile
                             con.rollback(sp);
                             LOGGER.error("Failed to save player {}", player.getUsername(), e);
                         }

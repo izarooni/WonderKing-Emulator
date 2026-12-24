@@ -73,6 +73,14 @@ public class TemplateItem {
     public short[] unknown;
     public int petID;
     public short[] unknown2;
+    /** +4; 0 to 2 belong in the equipment tab, anything else in the item tab [00515010] */
+    public int kind;
+    /** +64; quantity limit of one slot [005332E0] */
+    public int maxStack;
+    /** +228; record of basemagicdata.dat applied when the item is used [00474ED0] */
+    public int skillID;
+    /** +272; the client refuses to trade these [00512F60] */
+    public boolean untradeable;
 
     @Override
     public String toString() {

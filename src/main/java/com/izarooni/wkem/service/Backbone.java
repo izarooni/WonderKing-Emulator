@@ -1,6 +1,7 @@
 package com.izarooni.wkem.service;
 
 import com.izarooni.wkem.TerminateServerHook;
+import com.izarooni.wkem.feature.Features;
 import com.izarooni.wkem.server.UserSaveTask;
 import com.izarooni.wkem.io.Config;
 import com.izarooni.wkem.io.DataReader;
@@ -59,6 +60,13 @@ public class Backbone {
             return;
         } catch (IOException e) {
             LOGGER.error("Failed to initialize database", e);
+        }
+        try {
+            Features.init();
+        } catch (Exception e) {
+            LOGGER.error("Failed to initialize features", e);
+            System.exit(0);
+            return;
         }
 
         for (int i = 0; i < Config.Server.ServerCount; i++) {

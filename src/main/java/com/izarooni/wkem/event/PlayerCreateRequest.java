@@ -104,19 +104,19 @@ public class PlayerCreateRequest extends PacketRequest {
         switch (job) {
             case 1: // warrior
                 eq.equipItem(new Item((short) 70)); // wooden club
-                stats = new short[]{13, 9, 3, 5, 17, 5};
+                stats = new short[]{13, 9, 3, 5, 17, 6};
                 break;
             case 2: // mage
                 eq.equipItem(new Item((short) 150)); // shabby staff
-                stats = new short[]{6, 6, 14, 3, 15, 11};
+                stats = new short[]{6, 6, 14, 3, 16, 11};
                 break;
             case 3: // thief
                 eq.equipItem(new Item((short) 218)); // rusty dagger
-                stats = new short[]{7, 11, 5, 9, 16, 6};
+                stats = new short[]{7, 11, 5, 9, 15, 6};
                 break;
             case 4: // scout
                 eq.equipItem(new Item((short) 299)); // shabby bow
-                stats = new short[]{6, 13, 8, 6, 8, 7};
+                stats = new short[]{6, 13, 8, 5, 8, 7};
                 break;
             default:
                 throw new RuntimeException("invalid job: " + job);
@@ -133,6 +133,9 @@ public class PlayerCreateRequest extends PacketRequest {
         eq.equipItem(new Item(eyes));
         eq.equipItem(new Item(shirt));
         eq.equipItem(new Item(pants));
+        player.recalculate();
+        player.setHp(player.getMaxHp());
+        player.setMp(player.getMaxMp());
 
         try (Connection con = Trunk.getConnection()) {
             try (PreparedStatement ps = con.prepareStatement("insert into players (account_id, username, hair, eyes, gender) values (?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
@@ -160,6 +163,9 @@ public class PlayerCreateRequest extends PacketRequest {
                             p.setInt(1, player.getId());
                             p.executeUpdate();
                         }
+                        con.commit();
+                        user.sendPacket(getCreatePlayerFailed());
+                        return;
                     }
                     getLogger().info("Created new character '{}', ID: {}", player.getUsername(), player.getId());
                 } else {

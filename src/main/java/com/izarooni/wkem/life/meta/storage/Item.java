@@ -120,6 +120,7 @@ public class Item {
     private StorageType storageType;
     private int quantity;
     private byte inventorySlot;
+    private final ItemStats stats = new ItemStats();
 
     public Item(short id) {
         this(id, 1);
@@ -133,7 +134,38 @@ public class Item {
         if (template == null) {
             throw new NullPointerException("invalid item: " + id);
         }
-        storageType = StorageType.Equipped;
+        storageType = getHomeStorage(template);
+    }
+
+    /**
+     * @return the storage an item of this kind goes to when a player obtains it
+     */
+    public static StorageType getHomeStorage(TemplateItem template) {
+        if (template.cash == 1) return StorageType.Cash; // [004D26A0]
+        return template.kind >= 0 && template.kind <= 2 ? StorageType.Equip : StorageType.Item; // [00515010]
+    }
+
+    /**
+     * @return a new item with the same id and stats
+     */
+    public Item copy(int quantity) {
+        Item item = new Item(id, quantity);
+        item.storageType = storageType;
+        item.inventorySlot = inventorySlot;
+        item.stats.set(stats);
+        return item;
+    }
+
+    public ItemStats getStats() {
+        return stats;
+    }
+
+    /**
+     * @return how many fit in one slot; quantities are uint16 in the client
+     */
+    public int getMaxStack() {
+        if (getHomeStorage(template) == StorageType.Equip) return 1;
+        return Math.max(1, Math.min(template.maxStack, 0xFFFF));
     }
 
     public short getId() {
@@ -144,8 +176,15 @@ public class Item {
         return template;
     }
 
+    /**
+     * @return where the item is stored, or where it belongs if it isn't stored yet
+     */
     public StorageType getStorageType() {
         return storageType;
+    }
+
+    void setStorageType(StorageType storageType) {
+        this.storageType = storageType;
     }
 
     public int getQuantity() {
