@@ -1,23 +1,18 @@
 package com.izarooni.wkem.event;
 
 import com.izarooni.wkem.client.User;
-import com.izarooni.wkem.life.Npc;
+import com.izarooni.wkem.feature.console.Console;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.packet.accessor.EndianReader;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
-import com.izarooni.wkem.packet.magic.GamePacketCreator;
 import com.izarooni.wkem.packet.magic.PacketOperations;
-import com.izarooni.wkem.server.world.Channel;
 import com.izarooni.wkem.server.world.Map;
-
-import java.util.Random;
 
 /**
  * @author izarooni
  */
 public class PlayerChatRequest extends PacketRequest {
 
-    private short playerID;
     private String text;
 
     public static EndianWriter getChatText(short playerID, String text) {
@@ -31,47 +26,25 @@ public class PlayerChatRequest extends PacketRequest {
 
     @Override
     public boolean process(EndianReader reader) {
-        byte length = reader.readByte();
-        playerID = reader.readShort();
+        int length = reader.readByte() & 0xFF;
+        reader.readShort(); // the sender's id, which can't be trusted
         text = reader.readAsciiString(length);
-        return true;
+        return getUser().getPlayer() != null;
     }
 
     @Override
     public void run() {
         User user = getUser();
-        Channel ch = user.getChannel();
         Player player = user.getPlayer();
         Map map = player.getMap();
 
-        String cmd = text.split(" : ")[1];
-        String[] args = cmd.split(" ");
-        if (cmd.startsWith("/m")) {
-            if (args.length == 2) {
-                int mapID = Integer.parseInt(args[1]);
-                map = ch.getMap(mapID);
-                if (map != null) {
-                    map.addEntity(player);
-                }
-            } else user.sendPacket(getChatText(playerID, "Syntax: /m <#>"));
-        } else if (cmd.equalsIgnoreCase("/whereami")) {
-            user.sendPacket(getChatText(playerID, String.format("You are in map: '%s'", map.getTemplate().name)));
-            for (Npc npc : map.getNpcs().values()) {
-                user.sendPacket(getChatText(playerID, npc.getTemplate().toString()));
-            }
-        } else if (cmd.equalsIgnoreCase("/reloadmap")) {
-            Map newMap = new Map(player.getMapId()), oldMap = ch.replaceMap(newMap);
-            oldMap.getPlayers().values().forEach(newMap::addEntity);
-            oldMap.dispose();
-        } else if (cmd.startsWith("/test")) {
-            EndianWriter w = new EndianWriter();
-            w.writeShort(320);
-            w.write(0);
-            w.write(1);
-            w.writeShort(playerID);
-            user.sendPacket(w);
-        } else {
-            map.sendPacket(getChatText(playerID, text));
+        if (Console.handleChat(user, text) || map == null) return;
+        // the client puts the name in front of the message, except for actions, which end with 1 [004CF8B0]
+        String name = player.getUsername();
+        if (!text.startsWith(name + " : ") && !(text.startsWith(name) && text.endsWith("\1"))) {
+            text = name + " : " + text;
+            if (text.length() > 0xFF) text = text.substring(0, 0xFF);
         }
+        map.sendPacket(getChatText((short) player.getId(), text));
     }
 }

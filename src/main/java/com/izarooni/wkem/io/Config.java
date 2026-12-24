@@ -7,6 +7,9 @@ import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * @author izarooni
@@ -59,5 +62,29 @@ public class Config {
         public static int ServerCount;
         public static int ChannelCount;
         public static boolean AutoRegister;
+    }
+
+    /**
+     * Every key is optional; server.ini files created before this section existed don't have them
+     */
+    public static class Console {
+
+        static {
+            GameMasters = Arrays.stream(get("game_masters", "").split(","))
+                    .map(s -> s.trim().toLowerCase()).filter(s -> !s.isEmpty()).collect(Collectors.toSet());
+            FirstAccountGameMaster = Boolean.parseBoolean(get("first_account_gm", "true"));
+            BridgeEnabled = Boolean.parseBoolean(get("bridge", "false"));
+            BridgePort = Integer.parseInt(get("bridge_port", "47801"));
+        }
+
+        private static String get(String key, String defaultValue) {
+            String value = wini.get("console", key);
+            return value == null ? defaultValue : value.trim();
+        }
+
+        public static Set<String> GameMasters; // account names
+        public static boolean FirstAccountGameMaster;
+        public static boolean BridgeEnabled;
+        public static int BridgePort;
     }
 }
