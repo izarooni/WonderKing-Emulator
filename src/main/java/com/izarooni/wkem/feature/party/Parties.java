@@ -47,12 +47,19 @@ public class Parties {
         final int zed;
         /** if the player is leaving the game on this thread, and is saved later */
         final boolean leaving;
+        /** if the experience is for killing an npc */
+        final boolean hunting;
 
         Payment(Player player, long exp, int zed, boolean leaving) {
+            this(player, exp, zed, leaving, false);
+        }
+
+        Payment(Player player, long exp, int zed, boolean leaving, boolean hunting) {
             this.player = player;
             this.exp = exp;
             this.zed = zed;
             this.leaving = leaving;
+            this.hunting = hunting;
         }
     }
 
@@ -103,7 +110,8 @@ public class Parties {
             // whoever is still in the game is going to be saved, which takes the same lock
             synchronized (PlayerGains.class) {
                 if (!p.leaving && !p.player.isInGame()) continue;
-                if (p.exp > 0) PlayerGains.gainExp(p.player, p.exp);
+                if (p.exp > 0 && p.hunting) PlayerGains.gainHuntingExp(p.player, p.exp);
+                else if (p.exp > 0) PlayerGains.gainExp(p.player, p.exp);
                 if (p.zed > 0) PlayerGains.gainZed(p.player, p.zed);
             }
         }
@@ -449,12 +457,12 @@ public class Parties {
                     if (p == killer) continue;
                     long share = PartyRules.getShare(exp, p.getLevel(), totalLevel);
                     rest -= share;
-                    payments.add(new Payment(p, share, 0, false));
+                    payments.add(new Payment(p, share, 0, false, true));
                 }
                 exp = rest; // including what's lost by rounding
             }
         }
-        PlayerGains.gainExp(killer, exp);
+        PlayerGains.gainHuntingExp(killer, exp);
         pay(payments);
     }
 

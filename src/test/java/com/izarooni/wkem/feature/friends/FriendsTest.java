@@ -95,6 +95,7 @@ public class FriendsTest {
         public synchronized WriteFuture write(Object message) {
             byte[] b = ((EndianWriter) message).array();
             int opcode = u16(b, 0);
+            if (opcode == 257 || opcode == 27) return null; // gift box and npc movement, sent by other threads
             b = Arrays.copyOfRange(b, 2, b.length);
             opcodes.add(opcode);
             received.add(b);

@@ -2,6 +2,7 @@ package com.izarooni.wkem.feature;
 
 import com.izarooni.wkem.feature.cashshop.CashPacketCreator;
 import com.izarooni.wkem.feature.cashshop.CashShop;
+import com.izarooni.wkem.feature.cashshop.ExpTickets;
 import com.izarooni.wkem.feature.combat.Combat;
 import com.izarooni.wkem.feature.combat.DamageLimit;
 import com.izarooni.wkem.feature.combat.MapDrops;
@@ -136,6 +137,8 @@ class FeatureLinks {
     }
 
     private static void connectCashItems() {
+        Progress.setLevelListener(CashShop::onLevelUp);
+        PlayerGains.setHuntingBonus(ExpTickets::getBonus);
         registerCashUse(Item.Type.Bag_Plus_Item, player -> addBag(player, StorageType.Item));
         registerCashUse(Item.Type.Bag_Plus_Equip, player -> addBag(player, StorageType.Equip));
         registerCashUse(Item.Type.Bag_Plus_WH, WarehouseFeature::addBag);

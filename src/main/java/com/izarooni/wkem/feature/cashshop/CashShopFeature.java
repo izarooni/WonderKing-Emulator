@@ -66,6 +66,8 @@ public class CashShopFeature implements Feature {
         CashShop.registerUse(Item.Type.Channel_Mic.Id, (p, i, r, t) -> useMegaphone(p, i, r, t, 1));
         CashShop.registerUse(Item.Type.Special_Mic.Id, (p, i, r, t) -> useMegaphone(p, i, r, t, 2));
 
+        CashShop.registerUse(Item.Type.Dont_Lose_EXP_If_Has.Id, GuardianStone::use);
+
         registerCommands();
         TaskExecutor.executeRepeating(CashShopFeature::removeExpired, 30000, 30000);
     }
@@ -75,6 +77,11 @@ public class CashShopFeature implements Feature {
         int now = CashItem.now();
         player.getStorage().put(StorageType.Cash, view(StorageType.Cash, CashTransaction.loadItems(con, player.getId(), false).values(), now));
         player.getStorage().put(StorageType.EquippedCash, view(StorageType.EquippedCash, CashTransaction.loadItems(con, player.getId(), true).values(), now));
+    }
+
+    @Override
+    public void onGameEnter(Player player) {
+        TaskExecutor.executeAsynchronously(() -> LevelGifts.update(player, true));
     }
 
     private static CashStorage view(StorageType type, Collection<CashItem> items, int now) {
@@ -185,6 +192,7 @@ public class CashShopFeature implements Feature {
             try (Connection con = Trunk.getConnection()) {
                 CashGift.insert(con, player.getId(), CashGift.FROM_GM, "GM", itemID, quantity, duration);
             }
+            CashShop.alertGift(player.getId());
             return "ok";
         });
         Commands.register("coupon", "coupon <XXXX-XXXX-XXXX-XXXX> <item id, or 0 for balance> <amount> [uses]", (player, args) -> {

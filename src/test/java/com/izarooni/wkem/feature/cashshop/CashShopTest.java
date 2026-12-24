@@ -357,6 +357,7 @@ public class CashShopTest {
 
         sql("insert into users values (default, 'one', 'password'), (default, 'two', 'password')");
         sql("insert into players (account_id, username, hair, eyes, gender, job, level) values (1, 'Alice', 1, 25, 1, 1, 10), (2, 'Bob', 1, 25, 2, 2, 10)");
+        sql("insert into level_gifts select id, x.c1 from players cross join (values (5), (10)) x"); // has its own test
         Channel channel = new Channel(0, 0, "127.0.0.1", 0, 10); // any free port
         Client a = login(channel, "one", "Alice"), b = login(channel, "two", "Bob");
         Player alice = a.user.getPlayer(), bob = b.user.getPlayer();
@@ -436,6 +437,7 @@ public class CashShopTest {
         channel.getMap(home).addEntity(alice);
 
         testGiftBox(b, bob);
+        testLevelGifts(channel);
 
         // equip
         int slot = a.slotOf(MENS_HAT);
@@ -540,6 +542,146 @@ public class CashShopTest {
         receive.writeInt((int) number("select max(id) from cash_gifts"));
         b.send(receive);
         equal(4L, number("select count(*) from cash_gifts"), "gifts left");
+    }
+
+    /** since the last request */
+    private static long alerts(Client c) {
+        synchronized (c) {
+            return c.received.stream().filter(b -> Client.opcode(b) == 257).peek(b -> equal(2, b.length, "alert size")).count();
+        }
+    }
+
+    /**
+     * item ids in the gift box, newest first
+     */
+    private static String gifts(Client c) throws Exception {
+        EndianWriter page = request(258);
+        page.writeShort(0);
+        byte[] p = c.sendFor(258, page);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < Client.u8(p, 3); i++) {
+            sb.append(Client.u16(p, 4 + i * 44 + 25)).append('x').append(Client.u16(p, 4 + i * 44 + 27)).append('/').append(Client.u8(p, 4 + i * 44 + 29)).append(' ');
+        }
+        return sb.toString().trim();
+    }
+
+    private static void waitForAlerts(Client c, int count) throws Exception {
+        for (int i = 0; i < 100 && alerts(c) < count; i++) Thread.sleep(20);
+        Thread.sleep(100); // there must not be more
+        equal((long) count, alerts(c), "alerts");
+    }
+
+    private static EndianWriter stone(int slot, int place, int map) {
+        EndianWriter w = slotItem(268, slot, 4124, place);
+        w.writeShort(map);
+        return w;
+    }
+
+    private static void testGuardianStone(Client c, Player carl) throws Exception {
+        int slot = c.slotOf(4124), map = carl.getMapId();
+        carl.recalculate();
+        equal(8, Client.u8(c.sendFor(268, stone(slot, 0, map)), 0), "alive");
+        carl.setHp(0);
+        carl.setMp(0);
+        carl.getLocation().set(222, 111);
+        equal(3, Client.u8(c.sendFor(268, stone(slot, 2, map)), 0), "unknown place");
+        equal(8, Client.u8(c.sendFor(268, stone(slot + 50, 0, map)), 0), "empty slot");
+        equal(0, carl.getHp(), "still dead");
+        check(c.inventory.containsKey(slot), "not used up");
+
+        List<byte[]> packets = c.send(stone(slot, 0, map));
+        equal(268, Client.opcode(packets.get(0)), "the item comes first");
+        equal(0, Client.u8(packets.get(0), 0), "used");
+        check(!c.inventory.containsKey(slot), "used up");
+        byte[] revive = find(packets, 52);
+        equal("0 2 " + map + " 222 111 " + carl.getMaxHp(), Client.u8(revive, 0) + " " + Client.u8(revive, 1) + " " + Client.u16(revive, 2) + " "
+                + Client.u16(revive, 6) + " " + Client.u16(revive, 8) + " " + Client.u16(revive, 10), "same place");
+        byte[] hpMp = find(packets, 58);
+        equal(carl.getMaxHp() + " " + carl.getMaxMp(), Client.u16(hpMp, 0) + " " + Client.u16(hpMp, 2), "full HP and MP");
+        equal(carl.getMaxHp() + " " + carl.getMaxMp(), carl.getHp() + " " + carl.getMp(), "server HP and MP");
+        checkSync(c);
+
+        command(c, "cashitem", "4124", "2");
+        carl.getUser().getChannel().getMap(304).addEntity(carl);
+        int town = carl.getMap().getTemplate().townID;
+        check(town != 0 && town != 304, "not a town");
+        carl.setHp(0);
+        c.send(stone(c.slotOf(4124), 1, 304));
+        equal(town, carl.getMapId(), "town");
+        equal(carl.getMaxHp(), carl.getHp(), "alive in town");
+        check(c.inventory.get(c.slotOf(4124)).startsWith("4124x1/"), "one left");
+        checkSync(c);
+    }
+
+    private static void testTickets(Client c, Player carl) throws Exception {
+        long exp = carl.getExp();
+        c.received.clear();
+        com.izarooni.wkem.feature.PlayerGains.gainHuntingExp(carl, 101);
+        equal(exp + 151, carl.getExp(), "150%");
+        byte[] p = find(c.received, 50);
+        equal("151 50", Client.i32(p, 2) + " " + Client.u16(p, 10), "shown");
+        com.izarooni.wkem.feature.PlayerGains.gainExp(carl, 100);
+        equal(exp + 251, carl.getExp(), "not for quests");
+        command(c, "cashitem", "3708", "1", "1");
+        com.izarooni.wkem.feature.PlayerGains.gainHuntingExp(carl, 100);
+        equal(exp + 421, carl.getExp(), "both tickets");
+        var storage = carl.getStorage().get(StorageType.Cash);
+        carl.getStorage().put(StorageType.Cash, new CashStorage(StorageType.Cash, List.of(new CashItem((short) 4256, 1, (byte) 1, CashItem.now() - 86401))));
+        equal(0, ExpTickets.getBonus(carl), "expired");
+        carl.getStorage().put(StorageType.Cash, storage);
+    }
+
+    private static void testLevelGifts(Channel channel) throws Exception {
+        sql("insert into users values (default, 'three', 'password'), (default, 'four', 'password')");
+        sql("insert into players (account_id, username, hair, eyes, gender, job, level) values (3, 'Carl', 1, 25, 1, 1, 4), (4, 'Dora', 1, 25, 2, 2, 31)");
+        Client c = login(channel, "three", "Carl");
+        Player carl = c.user.getPlayer();
+        waitForAlerts(c, 0);
+        equal("", gifts(c), "nothing at level 4");
+        command(c, "level", "5");
+        waitForAlerts(c, 1);
+        equal("4124x1/0", gifts(c), "level 5");
+        command(c, "level", "9");
+        waitForAlerts(c, 0);
+        command(c, "level", "10");
+        waitForAlerts(c, 1);
+        equal("4256x1/1 4124x1/0", gifts(c), "level 10");
+        command(c, "level", "1");
+        command(c, "level", "29");
+        waitForAlerts(c, 0);
+        equal("4256x1/1 4124x1/0", gifts(c), "only once per level");
+        com.izarooni.wkem.feature.PlayerGains.gainExp(carl, com.izarooni.wkem.feature.jobs.ExpTable.getRequired(29));
+        waitForAlerts(c, 1);
+        equal("4061x1/0 4256x1/1 4124x1/0", gifts(c), "level 30 by exp");
+
+        for (int i = 3; i > 0; i--) {
+            EndianWriter receive = request(259);
+            receive.writeShort(0);
+            receive.writeInt((int) number("select max(id) from cash_gifts where player_id = " + carl.getId()));
+            c.send(receive);
+        }
+        equal("", gifts(c), "all received");
+        equal(3, c.inventory.size(), "in the cash inventory");
+        testTickets(c, carl);
+        command(c, "cash", "1"); // creates the account's balance
+        testGuardianStone(c, carl);
+
+        // one that is already past two of the levels, with all of it at once
+        Client d = login(channel, "four", "Dora");
+        waitForAlerts(d, 1);
+        equal("4061x1/0 4256x1/1 4124x1/0", gifts(d), "gifts for earlier levels");
+        Player dora = d.user.getPlayer();
+        List<Thread> threads = new ArrayList<>();
+        for (int i = 0; i < 8; i++) threads.add(new Thread(() -> LevelGifts.update(dora, false)));
+        threads.forEach(Thread::start);
+        for (Thread t : threads) t.join();
+        waitForAlerts(d, 0);
+        LevelGifts.update(dora, true);
+        waitForAlerts(d, 1);
+        equal(3L, number("select count(*) from cash_gifts where player_id = " + dora.getId()), "no duplicates");
+        sql("delete from cash_gifts where player_id = " + dora.getId());
+        LevelGifts.update(dora, true);
+        waitForAlerts(d, 1);
     }
 
     private static void testUse(Client a, Client b, Player alice) throws Exception {

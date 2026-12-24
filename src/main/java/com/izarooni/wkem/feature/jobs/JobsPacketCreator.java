@@ -15,13 +15,13 @@ public class JobsPacketCreator {
      * @param gained shown as a message unless zero
      */
     // [00440AC0]
-    public static EndianWriter getExpLevel(Player player, int gained) {
+    public static EndianWriter getExpLevel(Player player, int gained, int bonus) {
         EndianWriter w = new EndianWriter(14);
         w.writeShort(PacketOperations.PlayerExpLevel.Id);
         w.writeShort(player.getLevel()); // 0
         w.writeInt(gained); // 2
         w.writeFloat(ExpTable.getPercent(player)); // 6
-        w.writeShort(0); // 10 - bonus percentage included in the gained amount, shown as a message unless zero
+        w.writeShort(bonus); // 10 - bonus percentage included in the gained amount, shown as a message unless zero
         return w;
     }
 

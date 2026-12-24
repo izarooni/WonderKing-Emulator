@@ -55,3 +55,12 @@ create table if not exists cash_coupon_uses
     constraint fk_cash_coupon_uses_coupons foreign key (code) references cash_coupons (code) on delete cascade,
     constraint fk_cash_coupon_uses_users foreign key (account_id) references users (id) on delete cascade
 );
+
+-- gifts for reaching a level that were given already
+create table if not exists level_gifts
+(
+    player_id int not null,
+    level     int not null,
+    primary key (player_id, level),
+    constraint fk_level_gifts_players foreign key (player_id) references players (id) on delete cascade
+);

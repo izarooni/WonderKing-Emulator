@@ -33,7 +33,7 @@ public class Combat {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(Combat.class);
     private static final List<KillListener> killListeners = new CopyOnWriteArrayList<>();
-    private static volatile ObjLongConsumer<Player> expReward = PlayerGains::gainExp;
+    private static volatile ObjLongConsumer<Player> expReward = PlayerGains::gainHuntingExp;
     private static final List<Consumer<Player>> deathListeners = new CopyOnWriteArrayList<>();
 
     private Combat() {

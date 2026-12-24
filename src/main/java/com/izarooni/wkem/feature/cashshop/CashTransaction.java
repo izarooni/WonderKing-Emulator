@@ -205,6 +205,13 @@ public class CashTransaction {
     }
 
     /**
+     * Before anything that was added with {@link #send} or {@link #after}
+     */
+    void sendFirst(EndianWriter packet) {
+        tasks.add(0, () -> user.sendPacket(packet));
+    }
+
+    /**
      * @param task run only once every change is written
      */
     public void after(Runnable task) {

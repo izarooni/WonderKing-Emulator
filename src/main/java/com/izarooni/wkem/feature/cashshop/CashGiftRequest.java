@@ -59,6 +59,7 @@ public class CashGiftRequest extends PacketRequest {
         if (!t.gain(-product.getPrice(option, LocalDateTime.now()), 0)) return NotEnoughCash;
         CashGift.insert(t.getConnection(), to.playerID, CashGift.FROM_PLAYER, player.getUsername(), itemID, quantity, duration);
         t.send(CashPacketCreator.getGiftSent(t.getBalance()));
+        t.after(() -> CashShop.alertGift(to.playerID));
         return Ok;
     }
 }

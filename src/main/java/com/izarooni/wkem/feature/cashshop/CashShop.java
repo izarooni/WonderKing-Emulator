@@ -7,7 +7,11 @@ import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.life.meta.storage.Item;
 import com.izarooni.wkem.life.meta.storage.Storage;
 import com.izarooni.wkem.life.meta.storage.StorageType;
+import com.izarooni.wkem.scheduler.TaskExecutor;
+import com.izarooni.wkem.server.Server;
+import com.izarooni.wkem.server.world.Channel;
 import com.izarooni.wkem.server.world.Map;
+import com.izarooni.wkem.service.Backbone;
 import com.izarooni.wkem.util.Trunk;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -129,6 +133,26 @@ public class CashShop {
     public static boolean canHold(Player player, short itemID, int quantity) {
         Storage storage = player.getStorage().get(StorageType.Cash);
         return storage.getCapacity() - storage.getItems().size() >= getSlotCount(itemID, quantity);
+    }
+
+    /**
+     * Puts the gifts for reaching a level in the player's gift box
+     */
+    public static void onLevelUp(Player player) {
+        // the caller holds the lock of the player, which comes after the database
+        TaskExecutor.executeAsynchronously(() -> LevelGifts.update(player, false));
+    }
+
+    /**
+     * Tells a player, if they are in the game, that something is in their gift box
+     */
+    static void alertGift(int playerID) {
+        for (Server server : Backbone.getServers()) {
+            for (Channel channel : server.getChannels()) {
+                Player player = channel.getPlayers().get(playerID);
+                if (player != null && player.getUser() != null) player.getUser().sendPacket(CashPacketCreator.getGiftAlert());
+            }
+        }
     }
 
     /**

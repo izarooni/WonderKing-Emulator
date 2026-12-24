@@ -148,6 +148,25 @@ public class MapTransfers {
     }
 
     /**
+     * Brings a dead player back with full HP and MP
+     *
+     * @param town in the town of the map instead of where they died
+     * @return false, changing nothing, if the player isn't dead
+     */
+    public static boolean resurrect(Player player, boolean town) {
+        synchronized (player) {
+            if (player.getMap() == null || player.getHp() > 0) return false;
+            player.setMp(player.getMaxMp());
+            if (town) return revive(player);
+            player.setHp(player.getMaxHp());
+            TemplateMap template = player.getMap().getTemplate();
+            // the client reports y = 0 while in the air [00461FA0]
+            Vector2D location = player.getLocation().getY() > 0 ? player.getLocation() : getSpawn(template);
+            return transfer(player, template.id, location, PacketOperations.PlayerRevive);
+        }
+    }
+
+    /**
      * The portal that leads back, or else the map's return point. Like the client, use the center of the area.
      */
     // [00444EC0]

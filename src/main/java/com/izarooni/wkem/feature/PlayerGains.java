@@ -7,13 +7,24 @@ import com.izarooni.wkem.feature.jobs.Progress;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.life.meta.storage.Item;
 
+import java.util.function.ToIntFunction;
+
 /**
  * The only way features give or take items, money and experience. Implementations also notify the client.
  * Signatures are fixed. Items and money are owned by the inventory feature, experience by the jobs feature.
  */
 public class PlayerGains {
 
+    private static volatile ToIntFunction<Player> huntingBonus = player -> 0;
+
     private PlayerGains() {
+    }
+
+    /**
+     * @param bonus percentage of additional experience for killing npcs
+     */
+    static void setHuntingBonus(ToIntFunction<Player> bonus) {
+        huntingBonus = bonus;
     }
 
     /**
@@ -50,5 +61,13 @@ public class PlayerGains {
     // not synchronized here, callers may already hold the lock of the player
     public static void gainExp(Player player, long exp) {
         Progress.gainExp(player, exp);
+    }
+
+    /**
+     * Experience for killing an npc, more with an exp ticket
+     */
+    public static void gainHuntingExp(Player player, long exp) {
+        int bonus = huntingBonus.applyAsInt(player);
+        Progress.gainExp(player, exp + exp * bonus / 100, bonus);
     }
 }

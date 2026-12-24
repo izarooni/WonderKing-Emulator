@@ -751,6 +751,13 @@ public class PartyTest {
         equal(100, p[0].points, "no points alone");
         p[1].getPlayer().setHp(1);
 
+        exp = new long[]{p[0].getPlayer().getExp(), p[1].getPlayer().getExp()};
+        p[1].getPlayer().getStorage().put(com.izarooni.wkem.life.meta.storage.StorageType.Cash, new com.izarooni.wkem.feature.cashshop.CashStorage(
+                com.izarooni.wkem.life.meta.storage.StorageType.Cash, java.util.List.of(new com.izarooni.wkem.feature.cashshop.CashItem((short) 4256, 1, (byte) 0, 0))));
+        Parties.reward(p[0].getPlayer(), 1000);
+        equal(exp[0] + 334, p[0].getPlayer().getExp(), "no ticket");
+        equal(exp[1] + 666 + 333, p[1].getPlayer().getExp(), "150% ticket of the other member");
+
         quit(p);
 
         FakeUser alone = enter(map, 50);

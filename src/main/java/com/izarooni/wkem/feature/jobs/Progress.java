@@ -6,6 +6,8 @@ import com.izarooni.wkem.life.meta.Stat;
 import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.packet.magic.GamePacketCreator;
 
+import java.util.function.Consumer;
+
 /**
  * Levels, stat points and job changes. Everything that changes these holds the lock of the player.
  */
@@ -16,7 +18,17 @@ public class Progress {
     // string 1159: "The character receives 2 skill points after leveling up"
     public static final int SkillPointsPerLevel = 2;
 
+    private static volatile Consumer<Player> levelListener = player -> {
+    };
+
     private Progress() {
+    }
+
+    /**
+     * @param listener called with the lock of the player
+     */
+    public static void setLevelListener(Consumer<Player> listener) {
+        levelListener = listener;
     }
 
     private static void send(Player player, EndianWriter w) {
@@ -37,6 +49,13 @@ public class Progress {
      * @param exp may be negative; never takes a level away
      */
     public static void gainExp(Player player, long exp) {
+        gainExp(player, exp, 0);
+    }
+
+    /**
+     * @param bonus percentage that is already included in the experience, only to show it
+     */
+    public static void gainExp(Player player, long exp, int bonus) {
         if (exp == 0) return;
         synchronized (player) {
             int level = player.getLevel();
@@ -53,12 +72,12 @@ public class Progress {
             player.setExp(total);
 
             int shown = (int) Math.max(0, Math.min(Integer.MAX_VALUE, exp));
-            if (level > player.getLevel()) addLevels(player, level - player.getLevel(), shown);
-            else send(player, JobsPacketCreator.getExpLevel(player, shown));
+            if (level > player.getLevel()) addLevels(player, level - player.getLevel(), shown, bonus);
+            else send(player, JobsPacketCreator.getExpLevel(player, shown, bonus));
         }
     }
 
-    private static void addLevels(Player player, int levels, int shownExp) {
+    private static void addLevels(Player player, int levels, int shownExp, int bonus) {
         player.setLevel((short) (player.getLevel() + levels));
         player.setStatPoints(player.getStatPoints() + levels * StatPointsPerLevel);
         Skills.changeSkillPoints(player, levels * SkillPointsPerLevel);
@@ -69,12 +88,20 @@ public class Progress {
             player.setMp(player.getMaxMp());
         }
 
-        send(player, JobsPacketCreator.getExpLevel(player, shownExp));
+        send(player, JobsPacketCreator.getExpLevel(player, shownExp, bonus));
         send(player, GamePacketCreator.getPlayerUpdateLocalStats(player));
         // the client only takes the HP of the stat packet if sub_7D4EE0 returns true, otherwise it just limits its own [004C3330]
         send(player, JobsPacketCreator.getHpMp(player));
         if (player.getMap() != null) player.getMap().sendPacket(JobsPacketCreator.getLevelUpEffect(player));
         else send(player, JobsPacketCreator.getLevelUpEffect(player));
+        levelListener.accept(player);
+    }
+
+    /**
+     * Tell the client its HP and MP
+     */
+    public static void sendHpMp(Player player) {
+        send(player, JobsPacketCreator.getHpMp(player));
     }
 
     /**
@@ -85,13 +112,13 @@ public class Progress {
         synchronized (player) {
             player.setExp(0);
             if (level > player.getLevel()) {
-                addLevels(player, level - player.getLevel(), 0);
+                addLevels(player, level - player.getLevel(), 0, 0);
                 return;
             }
             player.setLevel((short) level);
             Skills.resetSkills(player);
             Skills.addSkillPoints(player, (level - 1) * SkillPointsPerLevel - Skills.getSkillPoints(player));
-            send(player, JobsPacketCreator.getExpLevel(player, 0));
+            send(player, JobsPacketCreator.getExpLevel(player, 0, 0));
             resetStats(player);
         }
     }

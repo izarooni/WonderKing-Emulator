@@ -40,7 +40,7 @@ public class CashItemUseRequest extends PacketRequest {
                 return TryAgainLater;
             }
             int result = use.use(player, item, reader, t);
-            if (result == Ok) t.send(CashPacketCreator.getItemUse(t, t.getChangedSlots()));
+            if (result == Ok) t.sendFirst(CashPacketCreator.getItemUse(t, t.getChangedSlots())); // the use may move the player to a map
             return result;
         });
         if (status != Ok) {

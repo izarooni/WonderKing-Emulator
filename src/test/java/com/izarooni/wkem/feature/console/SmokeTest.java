@@ -348,6 +348,16 @@ public class SmokeTest {
             p = a.request("stop", 344, body(), 344, 2);
             equal("stopped", a.id, p.u16(0));
         }
+
+        a.command("/level 10");
+        check("the gift box lights up", a.await(257, 5000) != null);
+        Packet gifts = a.request("gift box", 258, body().s(0), 258, 4 + 2 * 44);
+        equal("gifts for levels 5 and 10", "4256 4124", gifts.u16(4 + 25) + " " + gifts.u16(4 + 44 + 25));
+        a.request("take the ticket", 259, body().s(0).i(gifts.i32(4)), 259, 12);
+        a.command("/zed 600");
+        a.command("/map 303");
+        Packet paid = a.request("warp npc", 252, body().s(442).s(0).s(316), 252, 7);
+        equal("paid", 0, paid.u8(0));
         a.close();
         b.close();
     }

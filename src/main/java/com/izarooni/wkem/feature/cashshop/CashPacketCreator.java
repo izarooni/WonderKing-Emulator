@@ -157,6 +157,16 @@ public class CashPacketCreator {
         return w;
     }
 
+    /**
+     * Lights up the gift box button until it is clicked
+     */
+    // [004FA430]
+    public static EndianWriter getGiftAlert() {
+        EndianWriter w = new EndianWriter(2);
+        w.writeShort(PacketOperations.AlertGiftBox.Id);
+        return w;
+    }
+
     // [004CC9E0]
     public static EndianWriter getGiftReceived(CashItem item) {
         EndianWriter w = new EndianWriter(14);
