@@ -20,7 +20,8 @@ No dependencies and no build step: Node 22+ on the server, plain ES modules in t
 
 Paths begin with a root: `value/baseitemdata.dat`, `picdata/npcpic_45.dat`, `sound/bgm1.mp3`, `client/SubSct3.dat`
 (`client/` is the top level of the game folder). `ws.read(path)` gives the decoded content **including staged changes**; never
-modify that buffer. The game's `value` files are XOR 0xC5 of the server's; `workspace.js` does that while deploying.
+modify that buffer. Most `value` files of the game are XOR 0xC5. The server's folder can have them like that or decoded: `workspace.js`
+recognizes it by `base*data.dat`, and takes care of it while reading, saving and deploying.
 
 Nothing is written until Save. Save writes `value/` to the server's folder and everything else to `work/overlay`. Only Deploy
 touches the game folder. Everything that is overwritten is copied to `work/backup` first.

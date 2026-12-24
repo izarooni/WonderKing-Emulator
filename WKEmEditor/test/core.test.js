@@ -4,14 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { hasChecksum, xorCopy, encodeText, decodeText } from '../server/binary.js';
 import { blank, decode, encode, pictureInfo } from '../server/images.js';
-import { loadConfig } from '../server/config.js';
-import { tempApp } from './helpers.js';
+import { real, tempApp } from './helpers.js';
 
-const real = p => fs.readFileSync(path.join(loadConfig().valueDir, p));
 const SHOP = 'value/baseshopdata.dat';
 
 test('edit, undo, save, backup and deploy', async () => {
-  const original = real('baseshopdata.dat');
+  const original = real(SHOP);
   const { ws, docs, dir } = await tempApp({ [SHOP]: original }, { [SHOP]: xorCopy(original) });
   const count = docs.rows(SHOP).total;
   docs.edit([{ path: SHOP, ops: [{ op: 'set', index: 0, values: { stock: [{ item: 1, bundle: 2, price: 3, level: 4 }] } }] }], 'Set');
@@ -42,8 +40,34 @@ test('edit, undo, save, backup and deploy', async () => {
   assert.equal(ws.status().dirty.length, 1, 'undo works after saving');
 });
 
+test('an encrypted value folder stays encrypted, and the game gets the same bytes', async () => {
+  const PLAIN = 'value/MissionGiftData.dat', WARP = 'value/warp_1.dat', HEAD = 'value/npcdataH.dat', QUESTS = 'value/SubSct2.dat';
+  const files = { [SHOP]: xorCopy(real(SHOP)), [WARP]: xorCopy(real(WARP)), [PLAIN]: real(PLAIN), [HEAD]: real(HEAD), [QUESTS]: real(QUESTS) };
+  const { ws, docs, dir } = await tempApp(files, { ...files, 'SubSct2.dat': files[QUESTS] });
+  const disk = p => fs.readFileSync(path.join(dir, p));
+  assert.ok(ws.encrypted);
+  for (const p of Object.keys(files)) assert.ok(ws.read(p).equals(real(p)), p);
+  assert.deepEqual(ws.deployPlan(), [], 'nothing changed yet');
+  docs.edit([{ path: SHOP, ops: [{ op: 'delete', indexes: [0] }] }], 'Delete');
+  const after = ws.read(SHOP), small = Buffer.from('abc');
+  ws.commit('x', ['value/New_1.dat', 'value/warp_9999.dat', 'value/monsterdata_99.dat'].map(path => ({ path, data: small })));
+  ws.save();
+  assert.ok(disk(SHOP).equals(xorCopy(after)));
+  assert.ok(disk('value/New_1.dat').equals(xorCopy(small)));
+  assert.ok(disk('value/warp_9999.dat').equals(xorCopy(small)));
+  assert.ok(disk('value/monsterdata_99.dat').equals(small), 'the game has these files plain');
+  assert.ok(ws.read(SHOP).equals(after));
+  assert.equal(ws.deploy().length, 4);
+  for (const f of ws.list()) if (f.path !== QUESTS) assert.ok(disk(f.path).equals(disk(f.path.replace('value/', 'game/value/'))), f.path);
+  assert.deepEqual(ws.deployPlan(), []);
+});
+
+test('a folder with encrypted and decrypted files is refused', async () => {
+  await assert.rejects(tempApp({ [SHOP]: xorCopy(real(SHOP)), 'value/basemapdata.dat': real('value/basemapdata.dat') }), /must be the same/);
+});
+
 test('files are added, copied, deleted, and stay inside of their folders', async () => {
-  const { ws } = await tempApp({ [SHOP]: real('baseshopdata.dat'), 'picdata/npcpic_1.dat': Buffer.alloc(524288) });
+  const { ws } = await tempApp({ [SHOP]: real(SHOP), 'picdata/npcpic_1.dat': Buffer.alloc(524288) });
   for (const p of ['value/../x.dat', 'value//x', '../x', 'value/a\\..\\b', 'C:/x', 'value/', 'value/a:b']) assert.throws(() => ws.read(p), undefined, p);
   ws.commit('x', [{ path: 'value/New_1.dat', data: Buffer.from('abc') }]);
   assert.ok(ws.list().some(f => f.path === 'value/New_1.dat'));
@@ -59,7 +83,7 @@ test('files are added, copied, deleted, and stay inside of their folders', async
 });
 
 test('invalid values are refused and change nothing', async () => {
-  const { ws, docs } = await tempApp({ [SHOP]: real('baseshopdata.dat') });
+  const { ws, docs } = await tempApp({ [SHOP]: real(SHOP) });
   const set = values => () => docs.edit([{ path: SHOP, ops: [{ op: 'set', index: 0, values }] }]);
   assert.throws(set({ npc: 2 ** 31 }), /outside/);
   assert.throws(set({ npc: 1.5 }), /whole/);

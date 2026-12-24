@@ -88,7 +88,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.join(appDir, 'serv
     process.exit(1);
   });
   app.server.listen(cfg.port, '127.0.0.1', () => {
-    console.log(`WKEm editor: ${url}\n  value folder  ${cfg.valueDir}\n  game folder   ${cfg.clientDir}\n  ${app.ws.files.size} files`);
+    console.log(`WKEm editor: ${url}\n  value folder  ${cfg.valueDir} (${app.ws.encrypted ? 'encrypted' : 'decrypted'})\n  game folder   ${cfg.clientDir}\n  ${app.ws.files.size} files`);
     if (process.argv.includes('--open')) exec(`start "" "${url}"`);
   });
 }

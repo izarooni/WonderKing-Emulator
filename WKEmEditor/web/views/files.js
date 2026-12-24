@@ -97,7 +97,7 @@ export default {
     function download() { for (const p of picked()) h('a', { href: `/api/raw?${qs({ path: p })}`, download: p.split('/').pop() }).click(); }
     const looksEncoded = b => { const u = new Uint8Array(b.slice(0, 1 << 16)); return u.reduce((n, x) => n + (x === 0xC5), 0) > u.length * 0.3; };
     async function send(p, file) {
-      const b = await file.arrayBuffer(), enc = p.startsWith('value/') && looksEncoded(b) && await confirm(`${file.name} looks encoded`, 'Files in the value folder of the game are encoded, the server\'s are not. Decode it?', 'Decode', false);
+      const b = await file.arrayBuffer(), enc = p.startsWith('value/') && looksEncoded(b) && await confirm(`${file.name} looks encoded`, 'The game encodes the files of its value folder. Decode it?', 'Decode', false);
       await post('raw', b, { path: p, decode: enc ? 1 : undefined });
     }
     async function replace(p) { const [f] = await chooseFiles(); if (f) { await send(p, f); toast(`Replaced ${p}`); } }

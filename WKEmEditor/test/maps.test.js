@@ -4,10 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { hasChecksum } from '../server/binary.js';
 import { loadConfig } from '../server/config.js';
-import { realApp, tempApp } from './helpers.js';
+import { real, realApp, tempApp } from './helpers.js';
 
 const cfg = loadConfig();
-const value = (...names) => Object.fromEntries(names.map(n => [`value/${n}`, fs.readFileSync(path.join(cfg.valueDir, n))]));
+const value = (...names) => Object.fromEntries(names.map(n => [`value/${n}`, real(`value/${n}`)]));
 const DATA = 'value/mapdata_5.dat', SPAWNS = 'value/MopRejenData_5.dat', NAMES = 'value/basemapdata.dat', MINI = 'client/MiniMapInfo.dat';
 const temp = (...more) => tempApp({ ...value('basemapdata.dat', 'mapdata_5.dat', 'MopRejenData_5.dat', 'basenpcstatdata.dat', ...more) }, { 'MiniMapInfo.dat': fs.readFileSync(path.join(cfg.clientDir, 'MiniMapInfo.dat')) });
 

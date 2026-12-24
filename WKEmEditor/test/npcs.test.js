@@ -1,13 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
 import { hasChecksum } from '../server/binary.js';
-import { loadConfig } from '../server/config.js';
-import { tempApp } from './helpers.js';
+import { real as readReal, tempApp } from './helpers.js';
 
 const NPCS = 'value/basenpcstatdata.dat', SOUNDS = 'value/npcsoundcountdata.dat', RECTS = 'value/npcrectdata.dat';
-const real = Object.fromEntries([NPCS, SOUNDS, RECTS].map(p => [p, fs.readFileSync(path.join(loadConfig().valueDir, p.slice(6)))]));
+const real = Object.fromEntries([NPCS, SOUNDS, RECTS].map(p => [p, readReal(p)]));
 const app = () => tempApp(real);
 const at = (docs, p, id) => docs.rows(p).rows.find(r => r.key === id).index;
 
@@ -52,7 +49,7 @@ test('sounds and hit areas move between counts and lists', async () => {
 });
 
 test('an NPC is found by the files which use it', async () => {
-  const { docs } = await tempApp({ ...real, 'value/baseshopdata.dat': fs.readFileSync(path.join(loadConfig().valueDir, 'baseshopdata.dat')) });
+  const { docs } = await tempApp({ ...real, 'value/baseshopdata.dat': readReal('value/baseshopdata.dat') });
   const refs = docs.refs('npc', 9);
   assert.ok(refs.some(r => r.format === 'shops' && r.key === 9 && r.label === 'Adell Schmit'));
 });

@@ -3,6 +3,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { createApp } from '../server/main.js';
 import { loadConfig } from '../server/config.js';
+import { Workspace } from '../server/workspace.js';
+
+const values = new Workspace({ valueDir: loadConfig().valueDir, clientDir: 'none', workDir: 'none' });
+/** A file of the real value folder, decrypted. real('value/x.dat') */
+export const real = p => values.read(p);
 
 /** App on the real game files with its own work folder. Tests must not call save() or deploy() on it. */
 export async function realApp() {

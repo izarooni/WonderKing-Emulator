@@ -21,7 +21,9 @@ The folders are `../value` and `D:/WonderKingUS`. For others, create `config.jso
 1. **Editing** changes nothing on disk. Undo and redo work across all sections (Ctrl+Z, Ctrl+Y).
 2. **Save** (Ctrl+S) writes data files to `value/`. Pictures and sounds aren't part of the server, they go to `work/overlay`.
    Restart the server to load the new files.
-3. **Deploy to game** encodes the saved files for the client and copies them into the game folder. It lists them first. Close the
+   The value folder can have the original, encrypted files of the game or decrypted ones. The editor recognizes it and
+   saves files the same way. Mixing both isn't possible.
+3. **Deploy to game** copies the saved files into the game folder, encrypted where the game needs it. It lists them first. Close the
    game before.
 
 Every file that is overwritten is copied to `work/backup` before: `original/` has the very first version, the other folders one

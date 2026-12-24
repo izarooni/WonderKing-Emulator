@@ -1,14 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { loadConfig } from '../server/config.js';
-import { tempApp } from './helpers.js';
+import { real, tempApp } from './helpers.js';
 
-const dir = loadConfig().valueDir, read = p => fs.readFileSync(path.join(dir, p.slice(6)));
 const ITEMS = 'value/baseitemdata.dat', SKILLS = 'value/basemagicdata.dat', CLASSES = 'value/basecharacterstatdata.dat', PETS = 'value/basepetstatdata.dat', WORDS = 'value/PetWord.dat', TEXTS = 'value/SkillAccount.dat', MALL = 'value/Client_BillingItemData.dat';
 const app = async (...files) => {
-  const { ws, docs } = await tempApp(Object.fromEntries(files.map(p => [p, read(p)])));
+  const { ws, docs } = await tempApp(Object.fromEntries(files.map(p => [p, real(p)])));
   const at = (p, key) => docs.rows(p).rows.find(r => r.key === key)?.index;
   return { ws, docs, at, row: (p, key) => docs.row(p, undefined, at(p, key)), run: (p, ...ops) => docs.edit([{ path: p, ops }]).results[0] };
 };

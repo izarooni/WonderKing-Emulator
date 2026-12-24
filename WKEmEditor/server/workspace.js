@@ -22,14 +22,38 @@ const plainFiles = new Set(plainList.map(x => x.toLowerCase()));
 const family = p => p.toLowerCase().replace(/\d+/g, '#');
 const plainFamilies = new Set(plainList.map(family));
 
-/** value files which are still encoded in the server's folder, for example warp_10.dat */
-const storedXor = (p, b) => /^value\/npcdataH\.dat$/i.test(p)
+/** Whether the game has this file XOR 0xC5. client-plain.json has the exceptions, new files are like the others of their family */
+function gameEncoded(p) {
+  if (!p.startsWith('value/')) return false;
+  const rel = p.slice(6).toLowerCase();
+  if (VALUE_IN_CLIENT_ROOT.test(rel) || rel === 'npcdatah.dat') return false;
+  return /^warp_\d+\.dat$/.test(rel) || !plainFiles.has(rel) && !plainFamilies.has(family(rel));
+}
+/** Files which can still be encoded in a decrypted value folder, for example warp_10.dat */
+const leftEncoded = (p, b) => /^value\/npcdataH\.dat$/i.test(p) && b[0] === (0xCC ^ 0xC5)
   || /^value\/warp_\d+\.dat$/i.test(p) && b.length > 4 && b[1] === 0xC5 && b[2] === 0xC5 && b[3] === 0xC5;
+
+/** Whether a value folder has the original files of the game. The byte at 4 is a small version number, or that XOR 0xC5 */
+export function isEncrypted(valueDir) {
+  const found = { true: [], false: [] };
+  for (const name of ['item', 'magic', 'map', 'npcstat', 'shop', 'characterstat'].map(x => `base${x}data.dat`)) {
+    const file = path.join(valueDir, name);
+    if (!fs.existsSync(file)) continue;
+    const head = Buffer.alloc(5), fd = fs.openSync(file, 'r');
+    try { fs.readSync(fd, head, 0, 5, 0); } finally { fs.closeSync(fd); }
+    found[head[4] > 127].push(name);
+  }
+  if (found.true.length && found.false.length) {
+    throw new UserError(`${valueDir} has encrypted files (${found.true.join(', ')}) and decrypted ones (${found.false.join(', ')}). All must be the same.`);
+  }
+  return found.true.length > 0;
+}
 
 export class Workspace extends EventEmitter {
   constructor(cfg) {
     super();
     this.cfg = cfg;
+    this.encrypted = isEncrypted(cfg.valueDir);
     this.overlayDir = path.join(cfg.workDir, 'overlay');
     this.backupDir = path.join(cfg.workDir, 'backup');
     this.files = new Map();   // lower case path -> { path, size, mtime, overlay }
@@ -44,6 +68,8 @@ export class Workspace extends EventEmitter {
   }
 
   // ---- files
+  /** Whether the bytes b of a file on the disk are XOR 0xC5 */
+  storedEncoded(p, b) { return this.encrypted ? gameEncoded(p) : leftEncoded(p, b); }
   scan() {
     this.files.clear();
     const walk = (dir, prefix, filter, overlay) => {
@@ -112,7 +138,7 @@ export class Workspace extends EventEmitter {
     let b = this.cache.get(k);
     if (b) { this.cache.delete(k); this.cache.set(k, b); return b; }
     b = fs.readFileSync(this.diskPath(p));
-    if (storedXor(p, b)) b = xorCopy(b);
+    if (this.storedEncoded(p, b)) b = xorCopy(b);
     this.cache.set(k, b);
     this.cacheSize += b.length;
     for (const [ok, ob] of this.cache) {
@@ -195,8 +221,8 @@ export class Workspace extends EventEmitter {
       const target = value ? this.diskPath(p) : path.join(this.overlayDir, p);
       this.backup('saved', p, target);
       if (data) {
-        // new files are stored decoded; a file which was encoded stays so
-        const encoded = value && fs.existsSync(target) && storedXor(p, fs.readFileSync(target));
+        // in a decrypted folder new files are stored decoded; a file which was encoded stays so
+        const encoded = this.encrypted ? gameEncoded(p) : value && fs.existsSync(target) && leftEncoded(p, fs.readFileSync(target));
         writeAtomic(target, encoded ? xorCopy(data) : data);
       } else {
         fs.rmSync(target, { force: true });
@@ -227,11 +253,7 @@ export class Workspace extends EventEmitter {
   }
   clientBytes(p) {
     const raw = fs.readFileSync(this.diskPath(p));
-    if (!p.startsWith('value/')) return raw;
-    const rel = p.slice(6).toLowerCase();
-    if (VALUE_IN_CLIENT_ROOT.test(rel)) return raw;
-    const plain = plainFiles.has(rel) || !fs.existsSync(this.clientPath(p)) && plainFamilies.has(family(rel));
-    return plain ? raw : xorCopy(raw);
+    return this.storedEncoded(p, raw) === gameEncoded(p) ? raw : xorCopy(raw);
   }
   /** What deploy() would write: [{ path, state: 'new'|'changed'|'deleted' }] */
   deployPlan() {

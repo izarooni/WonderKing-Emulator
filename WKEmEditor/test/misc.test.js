@@ -2,11 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadConfig } from '../server/config.js';
 import { SUM_FILES, byteSum, withSumHeads } from '../server/formats/misc-checks.js';
-import { tempApp } from './helpers.js';
+import { real, tempApp } from './helpers.js';
 
-const real = p => fs.readFileSync(path.join(loadConfig().valueDir, p.slice(6)));
 const app = (...paths) => tempApp(Object.fromEntries(paths.map(p => [p, real(p)])));
 
 test('the checksums of the Sum files match, and follow a change', async () => {
@@ -58,11 +56,7 @@ test('animations: frames can be added and removed', async () => {
 });
 
 test('every way to change a Sum file corrects its H file, and both are deployed together', async () => {
-  const { tempApp } = await import('./helpers.js');
-  const fs = await import('node:fs'), path = await import('node:path');
-  const { loadConfig } = await import('../server/config.js');
-  const { SUM_FILES, byteSum } = await import('../server/formats/misc-checks.js');
-  const { sum, head } = SUM_FILES[0], real = p => fs.readFileSync(path.join(loadConfig().valueDir, p.slice(6)));
+  const { sum, head } = SUM_FILES[0];
   const { ws, docs } = await tempApp({ [sum]: real(sum), [head]: real(head) });
   const fits = () => assert.equal(ws.read(head).readInt32LE(4), byteSum(ws.read(sum)));
   fits();

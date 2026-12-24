@@ -1,15 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { loadConfig } from '../server/config.js';
 import { hasChecksum } from '../server/binary.js';
 import { byteSum } from '../server/formats/misc-checks.js';
 import { wearSlots } from '../server/api/sprites.js';
-import { tempApp } from './helpers.js';
+import { real, tempApp } from './helpers.js';
 
-const real = p => fs.readFileSync(path.join(loadConfig().valueDir, p));
-const load = (...names) => tempApp(Object.fromEntries(names.map(n => [`value/${n}`, real(n)])));
+const load = (...names) => tempApp(Object.fromEntries(names.map(n => [`value/${n}`, real(`value/${n}`)])));
 const NPC = 'value/npcdataSum.dat', WEAR = 'value/wearitemdataSum.dat', ITEMS = 'value/baseitemdata.dat', WEAR_SIZE = 6448;
 /** What the client checks while it loads: the checksum and the item id in every record [004144A0] */
 function checkWear(ws) {

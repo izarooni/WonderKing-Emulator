@@ -1,16 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import path from 'node:path';
 import { hasChecksum } from '../server/binary.js';
-import { loadConfig } from '../server/config.js';
 import { groupOf, titleOf } from '../server/api/layouts.js';
 import { hasPicture } from '../server/formats/layouts.js';
-import { realApp, tempApp } from './helpers.js';
+import { real, realApp, tempApp } from './helpers.js';
 
-const dir = loadConfig().valueDir, read = p => fs.readFileSync(path.join(dir, p.slice(6)));
 const RESTART = 'value/1_PopupGameRestart.dat', STORE = 'value/1_PopupItemStore.dat', LOGIN = 'value/1_LoginPart.dat', WORLD = 'value/0_PopupWorldMap_39.dat';
-const app = () => tempApp(Object.fromEntries([RESTART, STORE, LOGIN, WORLD].map(p => [p, read(p)])));
+const app = () => tempApp(Object.fromEntries([RESTART, STORE, LOGIN, WORLD].map(p => [p, real(p)])));
 
 test('exactly the window layouts are matched', async () => {
   const { ws, docs } = await realApp();
