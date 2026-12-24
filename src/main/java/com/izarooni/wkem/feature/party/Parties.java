@@ -466,6 +466,17 @@ public class Parties {
         pay(payments);
     }
 
+    /**
+     * @return the killer of an npc and everyone who shares the experience of it, see {@link #reward}
+     */
+    public static List<Player> getHunters(Player killer) {
+        synchronized (lock) {
+            List<Player> hunters = getNearby(get(killer), killer);
+            if (hunters.isEmpty()) hunters.add(killer);
+            return hunters;
+        }
+    }
+
     static void addPoints(Party party, long points) {
         points = Math.min(Integer.MAX_VALUE, party.points + points);
         if (points == party.points) return;

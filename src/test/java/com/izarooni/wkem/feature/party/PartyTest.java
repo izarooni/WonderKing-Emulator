@@ -341,6 +341,7 @@ public class PartyTest {
             updates();
             chat();
             hunting();
+            questKills();
             loot();
             skills();
             malformed();
@@ -784,6 +785,53 @@ public class PartyTest {
             }
         }
         check(false, "no npc to kill");
+    }
+
+    private static String quest(FakeUser u, String command) throws Exception {
+        return Commands.getCommands().get("quest").handler.run(u.getPlayer(), command.split(" "));
+    }
+
+    private static void kill(FakeUser killer, Map map, int npcID) {
+        Npc npc = map.getNpcs().values().stream().filter(n -> n.getTemplate().id == npcID && !n.isDead()).findFirst().get();
+        check(Combat.damageNpc(killer.getPlayer(), map, npc, npc.getHp()), "killed npc " + npcID);
+    }
+
+    private static void questKills() throws Exception {
+        // quest 44: the mission in map 11 is to kill npc 185
+        Map mission = new Map(11), other = new Map(302);
+        FakeUser[] p = party(mission, 50, 50, 50, 50);
+        FakeUser stranger = enter(mission, 50);
+        other.addEntity(p[2].getPlayer());
+        p[3].getPlayer().setHp(0);
+        for (FakeUser u : new FakeUser[]{p[0], p[1], p[2], p[3], stranger}) {
+            check(quest(u, "accept 44").startsWith("Accepted"), "quest 44 accepted");
+            check(!quest(u, "list").contains("done"), "mission not cleared yet");
+        }
+        kill(p[0], mission, 185);
+        check(quest(p[0], "list").contains("done"), "mission of the killer");
+        check(quest(p[1], "list").contains("done"), "mission of a member in the map");
+        check(!quest(p[2], "list").contains("done"), "mission of a member in another map");
+        check(!quest(p[3], "list").contains("done"), "mission of a dead member");
+        check(!quest(stranger, "list").contains("done"), "mission of someone else");
+        quit(p);
+        quit(stranger);
+
+        // quest 2: kill npc 20 three times, in any map
+        Map field = null;
+        for (int id = 1; id < 400 && field == null; id++) {
+            if (MapFactory.get(id) == null) continue;
+            Map map = new Map(id);
+            if (map.getNpcs().values().stream().filter(n -> n.getTemplate().id == 20).count() > 1) field = map;
+        }
+        p = party(field, 50, 50);
+        for (FakeUser u : p) quest(u, "accept 2");
+        kill(p[0], field, 20);
+        for (FakeUser u : p) check(quest(u, "list").contains("npc 20 1/3"), "one kill for both");
+        leave(p[1]);
+        kill(p[1], field, 20);
+        check(quest(p[0], "list").contains("npc 20 1/3"), "not in the party anymore");
+        check(quest(p[1], "list").contains("npc 20 2/3"), "alone");
+        quit(p);
     }
 
     private static void loot() throws Exception {

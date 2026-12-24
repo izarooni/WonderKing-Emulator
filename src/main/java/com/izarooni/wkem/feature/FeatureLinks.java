@@ -92,7 +92,9 @@ class FeatureLinks {
     private static void connectCombat() {
         DamageLimit.setSkillLevels(Skills::getSkillLevel);
         DamageLimit.setSkillLimit(SkillDamage::getMaxDamage);
-        Combat.addKillListener((player, npc) -> QuestProgress.onNpcKilled(player, npc.getTemplate().id));
+        Combat.addKillListener((player, npc) -> {
+            for (Player hunter : Parties.getHunters(player)) QuestProgress.onNpcKilled(hunter, npc.getTemplate().id);
+        });
         Combat.addKillListener((player, npc) -> {
             short card = MonsterBook.rollCardDrop(npc.getTemplate().id);
             Map map = player.getMap();
