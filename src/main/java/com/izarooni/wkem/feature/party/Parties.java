@@ -14,6 +14,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
 
 /**
  * Everything that changes a party. Parties only exist in memory and only have members who are in the game: the client
@@ -63,7 +64,16 @@ public class Parties {
     // players who were told that they left a party since they entered their map
     private static final Set<Integer> left = new HashSet<>();
 
+    private static volatile Predicate<Player> refusesInvitations = player -> false;
+
     private Parties() {
+    }
+
+    /**
+     * @param refuses if the player doesn't want to be asked by anyone
+     */
+    public static void setRefusesInvitations(Predicate<Player> refuses) {
+        refusesInvitations = refuses;
     }
 
     public static boolean isSameParty(Player a, Player b) {
@@ -156,7 +166,7 @@ public class Parties {
     static void invite(Player inviter, Player target, String username, boolean request, int lootMode, int payment) {
         synchronized (lock) {
             int result = check(inviter, target, request);
-            if (result == PartyPackets.Joined && (invitations.containsKey(target.getId())
+            if (result == PartyPackets.Joined && (refusesInvitations.test(target) || invitations.containsKey(target.getId())
                     || invitations.values().stream().anyMatch(i -> i.inviter == inviter))) {
                 result = PartyPackets.Refusing;
             }

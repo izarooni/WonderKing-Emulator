@@ -5,6 +5,7 @@ import com.izarooni.wkem.feature.cashshop.CashShop;
 import com.izarooni.wkem.feature.combat.Combat;
 import com.izarooni.wkem.feature.combat.DamageLimit;
 import com.izarooni.wkem.feature.combat.MapDrops;
+import com.izarooni.wkem.feature.friends.GameOptions;
 import com.izarooni.wkem.feature.inventory.EquipRules;
 import com.izarooni.wkem.feature.inventory.ItemDrops;
 import com.izarooni.wkem.feature.inventory.ItemUse;
@@ -99,6 +100,7 @@ class FeatureLinks {
 
     private static void connectParties() {
         SkillEffects.setPartyPredicate(Parties::isSameParty);
+        Parties.setRefusesInvitations(player -> GameOptions.isRefused(player, GameOptions.RefuseParty));
         Combat.setExpReward(Parties::reward);
         MapDrops.setLootRule(new PartyLoot());
     }

@@ -3,6 +3,7 @@ package com.izarooni.wkem.feature;
 import com.izarooni.wkem.feature.cashshop.CashShopFeature;
 import com.izarooni.wkem.feature.combat.CombatFeature;
 import com.izarooni.wkem.feature.console.ConsoleFeature;
+import com.izarooni.wkem.feature.friends.FriendsFeature;
 import com.izarooni.wkem.feature.inventory.InventoryFeature;
 import com.izarooni.wkem.feature.jobs.JobsFeature;
 import com.izarooni.wkem.feature.monsterbook.MonsterBookFeature;
@@ -44,6 +45,7 @@ public class Features {
         features.add(new ShopsFeature());
         features.add(new MonsterBookFeature());
         features.add(new PartyFeature());
+        features.add(new FriendsFeature());
         features.add(new ConsoleFeature());
     }
 
