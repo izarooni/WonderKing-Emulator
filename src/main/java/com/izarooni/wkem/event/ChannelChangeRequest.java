@@ -1,15 +1,15 @@
 package com.izarooni.wkem.event;
 
 import com.izarooni.wkem.client.User;
+import com.izarooni.wkem.feature.portals.MapPackets;
 import com.izarooni.wkem.packet.accessor.EndianReader;
-import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.packet.magic.PacketOperations;
 import com.izarooni.wkem.server.world.Channel;
 import com.izarooni.wkem.server.world.Map;
 import com.izarooni.wkem.life.Player;
 import com.izarooni.wkem.service.Backbone;
 
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.List;
 
 /**
  * @author izarooni
@@ -33,32 +33,17 @@ public class ChannelChangeRequest extends PacketRequest {
             return;
         }
 
-        Channel channel = Backbone.getServers().get(ch.getServerId()).getChannels().get(channelID);
-        if (channel == null) {
+        List<Channel> channels = Backbone.getServers().get(ch.getServerId()).getChannels();
+        if (channelID < 0 || channelID >= channels.size() || player.getMap() == null) {
+            user.sendPacket(MapPackets.getFailed(PacketOperations.Channel_Change));
             return;
         }
-        // client socket doesn't change...
-        user.setChannel(channel);
+        Channel channel = channels.get(channelID);
         Map newMap = channel.getMap(player.getMapId());
-        user.sendPacket(getChannelChange(channelID, player)); // update client channel
-        newMap.addEntity(player); // respawn character in new channel map instance
-    }
-
-    public static EndianWriter getChannelChange(int channelID, Player player) {
-        ConcurrentHashMap<Integer, Player> inMap = player.getMap().getPlayers();
-
-        EndianWriter w = new EndianWriter(14 + (inMap.size() * 160));
-        w.writeShort(PacketOperations.Channel_Change.Id);
-        w.write(0);
-        w.write(1);
-        w.writeShort(channelID);
-        w.writeShort(player.getId());
-        w.writeShort(player.getLocation().getX());
-        w.writeShort(player.getLocation().getY());
-        w.writeShort(inMap.size());
-        for (Player players : inMap.values()) {
-            players.encode(w);
-        }
-        return w;
+        // client socket doesn't change...
+        ch.getPlayers().remove(player.getId(), player);
+        channel.getPlayers().put(player.getId(), player);
+        user.setChannel(channel);
+        newMap.enter(player, PacketOperations.Channel_Change); // respawn character in new channel map instance
     }
 }

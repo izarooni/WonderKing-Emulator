@@ -2,6 +2,7 @@ package com.izarooni.wkem.feature;
 
 import com.izarooni.wkem.feature.inventory.InventoryFeature;
 import com.izarooni.wkem.feature.jobs.JobsFeature;
+import com.izarooni.wkem.feature.portals.PortalsFeature;
 import com.izarooni.wkem.feature.skills.SkillsFeature;
 import com.izarooni.wkem.life.Player;
 
@@ -20,6 +21,7 @@ public class Features {
         features.add(new SkillsFeature());
         // after everything that changes stats: HP is limited to the maximum when it's loaded
         features.add(new JobsFeature());
+        features.add(new PortalsFeature());
     }
 
     private Features() {

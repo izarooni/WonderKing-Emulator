@@ -12,7 +12,9 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.List;
+import java.util.Comparator;
 
 /**
  * @author izarooni
@@ -29,14 +31,21 @@ public class MapFactory {
         return templateMaps.get(mapID);
     }
 
+    public static List<TemplateMap> find(String name) {
+        return templateMaps.values().stream()
+                .filter(m -> m.name.toLowerCase().contains(name.toLowerCase()))
+                .sorted(Comparator.comparingInt(m -> m.id))
+                .collect(Collectors.toList());
+    }
+
     static void createCache() throws IOException {
         loadMapNames();
-        for (Map.Entry<Integer, TemplateMap> e : templateMaps.entrySet()) {
-            TemplateMap template = e.getValue();
+        for (TemplateMap template : new ArrayList<>(templateMaps.values())) {
             try {
                 loadMapData(template);
             } catch (Exception ex) {
                 LOGGER.error("Failed to load map '{}'", template.toString(), ex);
+                templateMaps.remove(template.id); // incomplete
             }
         }
     }
@@ -84,7 +93,8 @@ public class MapFactory {
             template.flag3 = reader.readUnsignedInt();
             template.mapWidth = reader.readInt();
             template.mapHeight = reader.readInt();
-            reader.skip(4 * 4);
+            reader.skip(3 * 4);
+            template.townID = reader.readInt();
             template.bgCount = reader.readInt();
             template.tileCount1 = reader.readInt();
             template.animCount = reader.readInt();
@@ -190,20 +200,54 @@ public class MapFactory {
             sp.entityType = reader.readInt();
             template.spawnPoints.add(sp);
         }
+        int portalSize = isPortalSize(reader, 88) ? 88 : 84;
+        if (portalSize == 84 && !isPortalSize(reader, 84)) {
+            throw new RuntimeException("unknown portal format");
+        }
         int portalCount = reader.readShort();
-        template.portals = new ArrayList<>(portalCount);
         for (int i = 0; i < portalCount; i++) {
+            int end = reader.getPosition() + portalSize;
             TemplateMapPortal p = new TemplateMapPortal();
             p.location = new Vector2D(reader.readInt(), reader.readInt());
             p.width = reader.readInt();
             p.height = reader.readInt();
-            p.flag = reader.readShort();
-            p.unk1 = reader.readShort();
-            p.unk2 = reader.readLong();
-            p.unk3 = reader.readInt();
-            p.destinationID = reader.readShort();
-            reader.skip(54);
+            reader.readInt();
+            p.type = reader.readInt();
+            p.unk1 = reader.readInt();
+            p.unk2 = reader.readInt();
+            p.destinationID = reader.readInt();
+            p.destinationID2 = reader.readInt();
+            p.destinationID3 = reader.readInt();
+            insertInt(reader, p.items = new int[3]);
+            insertInt(reader, p.itemCounts = new int[3]);
+            insertInt(reader, p.quests = new int[3]);
+            p.mission = reader.readInt() == 1;
+            p.hidden = portalSize == 88 && reader.readInt() != 0;
+            reader.seek(end);
             template.portals.add(p);
+        }
+        int returnCount = reader.readShort();
+        for (int i = 0; i < returnCount; i++) {
+            template.returnPoints.add(new Rectangle(reader.readInt(), reader.readInt(), reader.readInt(), reader.readInt()));
+        }
+        // the remaining 36 byte records are only used by the client
+    }
+
+    /**
+     * Files of maps 21 to 26, 267 to 273, 996 and 997 have shorter portals. Nothing in them says so but the end of the file.
+     */
+    private static boolean isPortalSize(EndianReader reader, int size) {
+        int start = reader.getPosition();
+        try {
+            for (int recordSize : new int[]{size, 16, 36}) { // portals, return points, others
+                reader.skip(reader.readShort() * recordSize);
+                if (reader.available() < 0) return false;
+            }
+            return reader.available() == 0;
+        } catch (RuntimeException e) {
+            return false; // beyond the end of the file
+        } finally {
+            reader.seek(start);
         }
     }
 

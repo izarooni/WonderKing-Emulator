@@ -1,14 +1,19 @@
 package com.izarooni.wkem.server.world;
 
 import com.izarooni.wkem.client.User;
+import com.izarooni.wkem.feature.portals.MapPackets;
+import com.izarooni.wkem.feature.portals.MapTransfers;
 import com.izarooni.wkem.io.MapFactory;
+import com.izarooni.wkem.io.NpcFactory;
 import com.izarooni.wkem.io.meta.TemplateMap;
 import com.izarooni.wkem.io.meta.TemplateMapPortal;
 import com.izarooni.wkem.io.meta.TemplateSpawnPoint;
 import com.izarooni.wkem.life.Entity;
 import com.izarooni.wkem.life.Npc;
 import com.izarooni.wkem.life.Player;
+import com.izarooni.wkem.packet.accessor.EndianWriter;
 import com.izarooni.wkem.packet.magic.GamePacketCreator;
+import com.izarooni.wkem.packet.magic.PacketOperations;
 import com.izarooni.wkem.util.Disposable;
 import com.izarooni.wkem.util.PacketAnnouncer;
 import org.slf4j.Logger;
@@ -16,7 +21,6 @@ import org.slf4j.LoggerFactory;
 
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
@@ -26,23 +30,28 @@ import java.util.stream.Stream;
 public class Map implements PacketAnnouncer, Disposable {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(Map.class);
+    private static final int MaxNpcs = 500; // size of the client's npc array [004478D0]
 
     private final int id;
     private final TemplateMap template;
-    private final AtomicInteger UID;
     // maybe convert to an EnumMap for entity types in the future
     private final ConcurrentHashMap<Integer, Player> players;
-    private ConcurrentHashMap<Integer, Npc> npcs;
+    private final ConcurrentHashMap<Integer, Npc> npcs;
+    private int lastNpcID;
 
     public Map(int id) {
         this.id = id;
 
         template = MapFactory.get(id);
-        UID = new AtomicInteger(1);
+        if (template == null) throw new IllegalArgumentException("no data for map " + id);
         players = new ConcurrentHashMap<>(10);
+        npcs = new ConcurrentHashMap<>();
         if (template.spawnPoints != null) {
-            npcs = new ConcurrentHashMap<>(template.spawnPoints.size());
             for (TemplateSpawnPoint sp : template.spawnPoints) {
+                if (NpcFactory.getNpc(sp.id) == null) {
+                    LOGGER.warn("Unknown npc in {} of {}", sp, template);
+                    continue;
+                }
                 addEntity(new Npc(sp));
             }
         }
@@ -92,50 +101,64 @@ public class Map implements PacketAnnouncer, Disposable {
     }
 
     public void addEntity(Entity entity) {
-        entity.setObjectID(UID.getAndIncrement());
-
         if (entity instanceof Player) {
             Player player = (Player) entity;
-            User user = player.getUser();
+            enter(player, player.getMap() == null ? PacketOperations.Game_Enter : PacketOperations.Map_Transfer);
+        } else if (entity instanceof Npc) {
+            addNpc((Npc) entity);
+        }
+    }
 
+    /**
+     * Moves the player from their current map, if any, to their location in this one
+     *
+     * @param op which kind of transfer the client expects, see {@link MapPackets}
+     */
+    public void enter(Player player, PacketOperations op) {
+        synchronized (player) {
             Map oldMap = player.getMap();
             if (oldMap != null) {
                 oldMap.removeEntity(player);
             }
-            player.setMap(this);
-            player.setMapId(getId());
 
-            sendPacket(GamePacketCreator.getPlayerAppear(player));
-            if (oldMap == null) { // entering the game; the map id and location were in getPlayerInfo
-                user.sendPacket(GamePacketCreator.getPlayersInMap(player, this));
-            } else {
-                user.sendPacket(GamePacketCreator.getPlayerMapTransfer(player, this));
-            }
-            user.sendPacket(GamePacketCreator.getGameEnter());
+            synchronized (this) { // nobody may enter or spawn between creating the lists and becoming visible
+                player.setObjectID(player.getId());
+                player.setMap(this);
+                player.setMapId(getId());
 
-            for (Player others : players.values()) {
-                user.sendPacket(GamePacketCreator.getPlayerAppear(others));
-            }
-
-            if (npcs != null) {
-                for (Npc npc : npcs.values()) {
-                    if (!npc.isDead()) user.sendPacket(GamePacketCreator.getNpcAppear(npc));
+                for (EndianWriter w : MapPackets.getEnterMap(op, player, this)) {
+                    player.getUser().sendPacket(w);
                 }
+                sendPacket(GamePacketCreator.getPlayerAppear(player));
+                players.put(player.getId(), player);
             }
-
-            players.put(player.getId(), player);
-        } else if (entity instanceof Npc) {
-            npcs.put(entity.getObjectID(), (Npc) entity);
         }
+        MapTransfers.entered(player);
     }
 
-    public void removeEntity(Entity entity) {
+    private synchronized void addNpc(Npc npc) {
+        for (int i = 1; i < MaxNpcs; i++) {
+            int objectID = (lastNpcID + i) % MaxNpcs;
+            if (objectID == 0 || npcs.containsKey(objectID)) continue;
+
+            lastNpcID = objectID;
+            npc.setObjectID(objectID);
+            npcs.put(objectID, npc);
+            sendPacket(GamePacketCreator.getNpcAppear(npc));
+            return;
+        }
+        LOGGER.warn("Too many npcs in {}", template);
+    }
+
+    public synchronized void removeEntity(Entity entity) {
         if (entity instanceof Player) {
             Player player = (Player) entity;
-            players.remove(player.getId());
+            players.remove(player.getId(), player);
             player.setMap(null);
 
             sendPacket(GamePacketCreator.getPlayerDisappear(player));
+        } else if (entity instanceof Npc && npcs.remove(entity.getObjectID(), entity)) {
+            sendPacket(GamePacketCreator.getNpcDisappear(entity.getObjectID()));
         }
     }
 }
