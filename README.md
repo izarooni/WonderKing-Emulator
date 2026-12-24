@@ -10,6 +10,15 @@ Both channel and server ID starts at 0
 10002 + (channelID + (serverID * 15))
 ``` 
 
+## Gameplay
+| Quests | Combat |
+|---|---|
+| ![Quests](images/gameplay/quest.gif) | ![Combat](images/gameplay/combat.gif) |
+| **Skills and quick slots** | **NPC shops** |
+| ![Skills](images/gameplay/skills.gif) | ![Shops](images/gameplay/shop.gif) |
+| **Portals** | **Item Mall** |
+| ![Portals](images/gameplay/portal.gif) | ![Item Mall](images/gameplay/item-mall.gif) |
+
 ## Developing
 Only one argument is mandatory when starting your server.
 ```$xslt
