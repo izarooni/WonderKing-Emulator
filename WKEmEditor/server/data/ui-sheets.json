@@ -1,0 +1,3948 @@
+{
+ "value/0_ChannelSelectPart_0_x.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "byButton": {
+   "10": "picdata/1_UIsource_151.dat",
+   "11": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_ChannelSelectPart_0.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/0_ChannelSelectPart_1_x.dat": {
+  "used": false,
+  "buttons": "picdata/0_Interfacepic_1.dat",
+  "byButton": {
+   "2": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_ChannelSelectPart_1.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/0_CharacterCreatePart_0_x.dat": {
+  "used": false,
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/0_CharacterCreatePart_0.dat": {
+  "used": false,
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "17": "picdata/0_InterfaceSource_2_edit.dat",
+   "18": "picdata/0_InterfaceSource_2_edit.dat",
+   "19": "picdata/0_InterfaceSource_2_edit.dat",
+   "20": "picdata/0_InterfaceSource_2_edit.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_CharacterCreatePart_1_x.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "byButton": {
+   "6": "picdata/1_UIsource_151.dat",
+   "7": "picdata/1_UIsource_151.dat",
+   "8": "picdata/1_UIsource_151.dat",
+   "9": "picdata/1_UIsource_151.dat",
+   "10": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_CharacterCreatePart_1.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "byButton": {
+   "6": "picdata/1_UIsource_151.dat",
+   "7": "picdata/1_UIsource_151.dat",
+   "8": "picdata/1_UIsource_151.dat",
+   "9": "picdata/1_UIsource_151.dat",
+   "10": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_CharacterCreatePart_2_x.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat",
+   "2": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_CharacterCreatePart_2.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/0_CharacterCreatePart_3_x.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "byButton": {
+   "6": "picdata/1_UIsource_151.dat",
+   "7": "picdata/1_UIsource_151.dat",
+   "8": "picdata/1_UIsource_151.dat",
+   "9": "picdata/1_UIsource_151.dat",
+   "10": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_CharacterCreatePart_3.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/0_CharacterCreateTest_0_x.dat": {
+  "used": false,
+  "buttons": "picdata/0_Interfacepic_1.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/0_CharacterCreateTest_0.dat": {
+  "used": false,
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "12": "picdata/0_Interfacepic_1.dat",
+   "13": "picdata/0_Interfacepic_1.dat",
+   "14": "picdata/0_Interfacepic_1.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_CharacterDel_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_CharacterSelectPart_0_x.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "byButton": {
+   "5": "picdata/1_UIsource_151.dat",
+   "6": "picdata/1_UIsource_151.dat",
+   "7": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_CharacterSelectPart_0.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/0_CharacterSelectPart_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_4.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "groups"
+  ]
+ },
+ "value/0_CharacterSelectState_0.dat": {
+  "used": false,
+  "window": "picdata/0_Interfacepic_1.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_GameChannel_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_1.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_LoginPart_0_x.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "checks": "picdata/0_Interfacepic_1.dat",
+  "guessed": [
+   "buttons",
+   "checks"
+  ]
+ },
+ "value/0_LoginPart_0.dat": {
+  "used": false,
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "checks": "picdata/0_Interfacepic_1.dat",
+  "guessed": [
+   "buttons",
+   "checks"
+  ]
+ },
+ "value/0_MainPopup_0.dat": {
+  "used": false
+ },
+ "value/0_popup_0_value.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_4.dat",
+  "checks": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "checks"
+  ]
+ },
+ "value/0_Popup167Map_0.dat": {
+  "address": "00638260",
+  "window": "picdata/0_Popup_1.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "used": true
+ },
+ "value/0_PopupBackup_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "2": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupBasket_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_Popup_2.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupBuySell_0.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0_edit.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat",
+   "4": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupBuySell_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupBuySellText_0.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupChat_0.dat": {
+  "used": false,
+  "window": "picdata/0_CharicterSelectBack_0.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "byButton": {
+   "2": "picdata/0_InterfaceSource_0_edit.dat",
+   "6": "picdata/0_InterfaceSource_0_edit.dat",
+   "13": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "groups": "picdata/0_InterfaceSource_2_edit.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/0_PopupChat_4.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0_edit.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "5": "picdata/0_InterfaceSource_0.dat",
+   "6": "picdata/0_Interfacepic_1.dat",
+   "10": "picdata/0_InterfaceSource_0.dat",
+   "13": "picdata/0_InterfaceSource_2_edit.dat",
+   "16": "picdata/0_InterfaceSource_2_edit.dat"
+  },
+  "groups": "picdata/0_InterfaceSource_2_edit.dat",
+  "checks": "picdata/0_InterfaceSource_2_edit.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups",
+   "checks"
+  ]
+ },
+ "value/0_PopupCombinateSelect_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_4.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "2": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupCombinateSelect_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_0.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "2": "picdata/0_InterfaceSource_2_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupCombination_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_6.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "36": "picdata/0_InterfaceSource_0_edit.dat",
+   "37": "picdata/0_InterfaceSource_0_edit.dat",
+   "38": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupCombination_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupCombination_2.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupCombinationDevelop_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_6.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "33": "picdata/0_InterfaceSource_0_edit.dat",
+   "35": "picdata/0_InterfaceSource_0_edit.dat",
+   "36": "picdata/1_UIsource_151.dat"
+  },
+  "groups": "picdata/0_InterfaceSource_0.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/0_PopupCombinationDevelop_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupCombinationDevelop_2.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupConsent_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupCook_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_3.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "1": "picdata/0_Popup_3.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupCookDevelop_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_3.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "1": "picdata/0_Popup_3.dat",
+   "12": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupCookDevelop_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_3.dat",
+  "buttons": "picdata/0_Popup_3.dat",
+  "byButton": {
+   "2": "picdata/0_InterfaceSource_2_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupDetailSkillInfo_0.dat": {
+  "address": "00638E90",
+  "window": "picdata/magicpic_1.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "used": true,
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/0_PopupDropItem_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupEnd_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupEvent_0.dat": {
+  "address": "0058E410",
+  "window": "picdata/1_UIsource_178.dat",
+  "buttons": "picdata/1_UIsource_178.dat",
+  "byButton": {
+   "1": "picdata/1_WarningMessage130.dat",
+   "4": "picdata/1_WarningMessage130.dat"
+  },
+  "used": true
+ },
+ "value/0_PopupEventSub_0.dat": {
+  "address": "0058F010",
+  "window": "picdata/1_UIsource_166.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "used": true
+ },
+ "value/0_PopupGameMenu_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_3.dat",
+  "buttons": "picdata/0_Popup_3.dat",
+  "byButton": {
+   "2": "picdata/0_InterfaceSource_2_edit.dat"
+  },
+  "checks": "picdata/0_Interfacepic_1.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "checks"
+  ]
+ },
+ "value/0_PopupGuide_0.dat": {
+  "used": false
+ },
+ "value/0_PopupGuideInfo_0.dat": {
+  "address": "0063BE80",
+  "buttons": "picdata/base_guide_01.dat",
+  "used": true,
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/0_PopupGuild_0.dat": {
+  "used": false,
+  "window": "picdata/UI_02.dat",
+  "buttons": "picdata/UI_02.dat",
+  "byButton": {
+   "27": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupGuild_1.dat": {
+  "used": false,
+  "window": "picdata/UI_02.dat",
+  "buttons": "picdata/UI_02.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupGuild_2.dat": {
+  "used": false,
+  "window": "picdata/UI_02.dat",
+  "buttons": "picdata/UI_02.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupGuild_3.dat": {
+  "used": false,
+  "window": "picdata/UI_02.dat",
+  "buttons": "picdata/UI_02.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupGuild_4.dat": {
+  "used": false,
+  "window": "picdata/UI_02.dat",
+  "buttons": "picdata/UI_02.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupGuild_BuMaster.dat": {
+  "used": false,
+  "window": "picdata/0_Interfacepic_1.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupGuild_Jangro.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_4.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupGuild_Master.dat": {
+  "used": false,
+  "window": "picdata/0_Loading_0_x.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupHelp_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_1.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "10": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupInchent_0.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0_edit.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_2_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupInchent_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupInventory_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "byButton": {
+   "2": "picdata/0_InterfaceSource_0.dat"
+  },
+  "groups": "picdata/0_InterfaceSource_2_edit.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/0_PopupInventory_1.dat": {
+  "used": false,
+  "window": "picdata/0_Interfacepic_1.dat",
+  "buttons": "picdata/0_Interfacepic_1.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupItemInventory_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupItemSelfShop_0.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "24": "picdata/1_UIsource_151.dat"
+  },
+  "checks": "picdata/0_InterfaceSource_0.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "checks"
+  ]
+ },
+ "value/0_PopupItemSelfShop_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupItemSelfShopInfo_0.dat": {
+  "used": false,
+  "window": "picdata/UI_02.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupItemSelfShopShopping_0.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "15": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupItemSelfShopShopping_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupItemShop_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "2": "picdata/0_InterfaceSource_2_edit.dat",
+   "3": "picdata/0_InterfaceSource_2_edit.dat",
+   "4": "picdata/0_InterfaceSource_2_edit.dat",
+   "5": "picdata/0_InterfaceSource_2_edit.dat",
+   "6": "picdata/0_InterfaceSource_2_edit.dat",
+   "12": "picdata/0_InterfaceSource_0.dat",
+   "17": "picdata/0_InterfaceSource_0.dat",
+   "18": "picdata/0_InterfaceSource_0.dat",
+   "19": "picdata/0_InterfaceSource_0.dat",
+   "20": "picdata/0_InterfaceSource_0.dat",
+   "21": "picdata/0_InterfaceSource_0.dat",
+   "22": "picdata/0_InterfaceSource_0.dat",
+   "23": "picdata/0_InterfaceSource_0.dat",
+   "24": "picdata/0_Interfacepic_1.dat"
+  },
+  "groups": "picdata/0_InterfaceSource_2_edit.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/0_PopupItemShop_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupJoy_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_5.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "6": "picdata/0_InterfaceSource_0.dat",
+   "7": "picdata/0_InterfaceSource_0.dat",
+   "8": "picdata/0_InterfaceSource_0.dat",
+   "9": "picdata/0_InterfaceSource_0.dat",
+   "26": "picdata/0_InterfaceSource_0_edit.dat",
+   "27": "picdata/0_InterfaceSource_0_edit.dat",
+   "29": "picdata/0_InterfaceSource_0_edit.dat",
+   "30": "picdata/0_Popup_5.dat",
+   "32": "picdata/0_Popup_5.dat",
+   "33": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupKeySetup_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_1.dat",
+  "buttons": "picdata/0_Popup_1.dat",
+  "byButton": {
+   "9": "picdata/1_UIsource_151.dat",
+   "10": "picdata/0_InterfaceSource_0.dat",
+   "13": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupLevelUpQuest_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_1.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupMainInterface_0_x.dat": {
+  "used": false,
+  "window": "picdata/0_Interfacepic_1.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "byButton": {
+   "8": "picdata/0_InterfaceSource_2_edit.dat",
+   "9": "picdata/0_InterfaceSource_2_edit.dat",
+   "11": "picdata/0_Interfacepic_1.dat"
+  },
+  "groups": "picdata/0_InterfaceSource_2_edit.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/0_PopupMainInterface_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_4.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "byButton": {
+   "8": "picdata/0_InterfaceSource_2_edit.dat",
+   "9": "picdata/0_InterfaceSource_2_edit.dat",
+   "11": "picdata/0_Interfacepic_1.dat"
+  },
+  "groups": "picdata/0_InterfaceSource_2_edit.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/0_PopupMessenger_0.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupMessenger_1.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0_edit.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupMessenger_2.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0_edit.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupMessenger_3.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_4.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupMineral_0.dat": {
+  "used": false,
+  "window": "picdata/0_Loading_0.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "21": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupMiniMap_0.dat": {
+  "used": false,
+  "window": "picdata/ui_01_8b.dat",
+  "buttons": "picdata/ui_01_8b.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupNameChange_0.dat": {
+  "address": "00582650",
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "used": true,
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/0_PopupNickNameChange_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupNPCTeleport_0.dat": {
+  "address": "0063D0A0",
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_160.dat",
+   "3": "picdata/1_UIsource_160.dat",
+   "4": "picdata/1_UIsource_160.dat",
+   "5": "picdata/1_UIsource_160.dat",
+   "6": "picdata/1_UIsource_160.dat"
+  },
+  "used": true
+ },
+ "value/0_PopupNPCTeleport_1.dat": {
+  "address": "0063CCF0",
+  "used": true,
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupOneAndOneChating_0.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupOption_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "3": "picdata/0_Popup_2.dat",
+   "5": "picdata/0_Popup_2.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupParty_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_3.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "groups": "picdata/0_InterfaceSource_0.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "groups"
+  ]
+ },
+ "value/0_PopupParty_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_4.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupPat_0.dat": {
+  "used": false,
+  "window": "picdata/0_Loading_0_x.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupPatInfo_0.dat": {
+  "address": "00582F10",
+  "window": "picdata/1_UIsource_155.dat",
+  "buttons": "picdata/1_UIsource_155.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat",
+   "5": "picdata/1_UIsource_151.dat",
+   "6": "picdata/1_UIsource_151.dat",
+   "7": "picdata/1_UIsource_151.dat",
+   "8": "picdata/1_UIsource_151.dat"
+  },
+  "used": true
+ },
+ "value/0_PopupPatQuickSlot_0_x.dat": {
+  "used": false,
+  "window": "picdata/0_ChannelBack_0.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupPatQuickSlot_0.dat": {
+  "used": false,
+  "window": "picdata/0_ChannelBack_0.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupPatShop_0.dat": {
+  "address": "005860D0",
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_Interfacepic_1.dat",
+  "byButton": {
+   "2": "picdata/0_InterfaceSource_2_edit.dat",
+   "3": "picdata/0_InterfaceSource_2_edit.dat",
+   "4": "picdata/0_InterfaceSource_2_edit.dat",
+   "5": "picdata/0_InterfaceSource_2_edit.dat",
+   "6": "picdata/0_InterfaceSource_2_edit.dat"
+  },
+  "used": true
+ },
+ "value/0_PopupPatShop_1.dat": {
+  "address": "00585B90",
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "used": true,
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/0_PopupPatSimpleData_0_x.dat": {
+  "address": "00586D80",
+  "window": "picdata/0_InterfaceSource_2_edit.dat",
+  "used": true
+ },
+ "value/0_PopupPatSimpleData_0.dat": {
+  "address": "00586D80",
+  "window": "picdata/0_InterfaceSource_2_edit.dat",
+  "used": true
+ },
+ "value/0_PopupPetQuest_0.dat": {
+  "address": "005A6D30",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/0_PopupPlayerLayer_0.dat": {
+  "address": "0063E1D0",
+  "window": "picdata/0_Interfacepic_1.dat",
+  "buttons": "picdata/0_Interfacepic_1.dat",
+  "used": true
+ },
+ "value/0_PopupQuest_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_4.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "14": "picdata/0_InterfaceSource_0.dat",
+   "24": "picdata/0_InterfaceSource_0.dat",
+   "28": "picdata/0_InterfaceSource_0.dat"
+  },
+  "groups": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/0_PopupQuest_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupQuestAlba_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_4.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "14": "picdata/0_InterfaceSource_0.dat",
+   "24": "picdata/0_InterfaceSource_0.dat",
+   "28": "picdata/0_InterfaceSource_0.dat"
+  },
+  "groups": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/0_PopupQuestAlbaWindow_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_3.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/0_Popup_3.dat",
+   "8": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupQuestClear_0.dat": {
+  "address": "0063E830",
+  "used": true,
+  "window": "picdata/0_Loading_0_x.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupQuestConvert_0.dat": {
+  "used": false
+ },
+ "value/0_PopupQuestMapRanking_0.dat": {
+  "address": "0063EFD0",
+  "window": "picdata/ui_01_8b.dat",
+  "buttons": "picdata/ui_01_8b.dat",
+  "used": true
+ },
+ "value/0_PopupRenewItem_0.dat": {
+  "address": "005E7C60",
+  "used": true,
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupRestart_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupSelectItem_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_152.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupSelectItem_1.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_0.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_Popup_0.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupShout_0.dat": {
+  "address": "005E8CD0",
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/0_PopupSignboard_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_0.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupSkillInfo_0.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupSystemMsg_0.dat": {
+  "address": "006389C0",
+  "window": "picdata/1_UIsource_191.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "used": true
+ },
+ "value/0_PopupTalk_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_3.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupTalk_1.dat": {
+  "used": false,
+  "window": "picdata/0_Loading_0_x.dat",
+  "buttons": "picdata/0_Interfacepic_1.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_2_edit.dat",
+   "2": "picdata/0_InterfaceSource_2_edit.dat",
+   "3": "picdata/0_InterfaceSource_2_edit.dat",
+   "4": "picdata/0_InterfaceSource_2_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupTeleportTicket_0.dat": {
+  "address": "005E9C70",
+  "used": true,
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupTest_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_133.dat",
+  "buttons": "picdata/0_InterfaceSource_0.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupTip_0.dat": {
+  "address": "0063FE40",
+  "window": "picdata/0_Popup_1.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "used": true,
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/0_PopupUserInfo_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/0_InterfaceSource_0_edit.dat",
+   "2": "picdata/0_Popup_2.dat",
+   "3": "picdata/0_Popup_2.dat",
+   "4": "picdata/0_Popup_2.dat",
+   "5": "picdata/0_Popup_2.dat",
+   "6": "picdata/0_Popup_2.dat",
+   "7": "picdata/0_Popup_2.dat",
+   "30": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "groups": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/0_PopupUserMenu_0.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0_edit.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupUserSimpleData_0_x.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupUserSimpleData_0.dat": {
+  "used": false,
+  "window": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupUserSkill_0_x.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_1.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupUserSkill_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_1.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/0_PopupWarning_0.dat": {
+  "address": "004DA430",
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/0_PopupWarp_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_154.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/0_PopupWarpKey_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_2.dat",
+  "buttons": "picdata/0_InterfaceSource_2_edit.dat",
+  "byButton": {
+   "3": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/0_PopupWorldMap_0_x.dat": {
+  "used": false
+ },
+ "value/0_PopupWorldMap_0.dat": {
+  "used": false
+ },
+ "value/0_PopupWorldMap_5.dat": {
+  "used": false,
+  "window": "picdata/0_worldmappic_5.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "28": "picdata/0_InterfaceSource_0_edit.dat"
+  }
+ },
+ "value/0_PopupWorldMap_39.dat": {
+  "used": true,
+  "window": "picdata/0_worldmappic_39.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "39": "picdata/0_InterfaceSource_0_edit.dat"
+  }
+ },
+ "value/0_PopupWorldMap_57.dat": {
+  "used": true,
+  "window": "picdata/0_worldmappic_57.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "37": "picdata/0_InterfaceSource_0_edit.dat"
+  }
+ },
+ "value/0_PopupWorldMap_197.dat": {
+  "used": true,
+  "window": "picdata/0_worldmappic_197.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "17": "picdata/0_InterfaceSource_0_edit.dat"
+  }
+ },
+ "value/0_PopupWorldMap_222.dat": {
+  "used": true,
+  "window": "picdata/0_worldmappic_222.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "33": "picdata/0_InterfaceSource_0_edit.dat"
+  }
+ },
+ "value/0_PopupWorldMap_303.dat": {
+  "used": true,
+  "window": "picdata/0_worldmappic_303.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "40": "picdata/0_InterfaceSource_0_edit.dat"
+  }
+ },
+ "value/0_PopupWorldMapAll_x.dat": {
+  "address": "00572920",
+  "window": "picdata/0_PopupWorldMap.dat",
+  "buttons": "picdata/ui_01_8b.dat",
+  "used": true
+ },
+ "value/0_PopupWorldMapAll.dat": {
+  "address": "00572920",
+  "window": "picdata/0_PopupWorldMap.dat",
+  "buttons": "picdata/ui_01_8b.dat",
+  "used": true
+ },
+ "value/0_PopupYesNo_0.dat": {
+  "address": "00641E60",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_151.dat",
+   "3": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/0_PopupYourInfo_0.dat": {
+  "used": false,
+  "window": "picdata/0_Popup_4.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_ChannelSelect.dat": {
+  "address": "0062E0B0",
+  "window": "picdata/ChannelSelectBase_0.dat",
+  "buttons": "picdata/1_UIsource_135.dat",
+  "used": true,
+  "byButton": {
+   "0": "picdata/ChannelSelectBtn_0.dat",
+   "1": "picdata/ChannelSelectBtn_0.dat",
+   "2": "picdata/ChannelSelectBtn_0.dat",
+   "3": "picdata/ChannelSelectBtn_0.dat",
+   "4": "picdata/ChannelSelectBtn_0.dat",
+   "5": "picdata/ChannelSelectBtn_0.dat",
+   "6": "picdata/ChannelSelectBtn_0.dat",
+   "7": "picdata/ChannelSelectBtn_0.dat",
+   "8": "picdata/ChannelSelectBtn_0.dat",
+   "9": "picdata/ChannelSelectBtn_0.dat",
+   "10": "picdata/ChannelSelectBtn_0.dat",
+   "11": "picdata/ChannelSelectBtn_0.dat",
+   "12": "picdata/ChannelSelectBtn_0.dat",
+   "13": "picdata/ChannelSelectBtn_0.dat",
+   "14": "picdata/ChannelSelectBtn_0.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_CharacterCreate.dat": {
+  "address": "00626760",
+  "window": "picdata/cloudeffectpic_1_8b.dat",
+  "buttons": "picdata/1_UIsource_135.dat",
+  "used": true,
+  "byButton": {
+   "13": "picdata/1_UIsource_137.dat",
+   "14": "picdata/1_UIsource_133.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_CharacterDel_0.dat": {
+  "address": "00629730",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_151.dat",
+   "3": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_CharacterSelect.dat": {
+  "address": "00629B90",
+  "buttons": "picdata/1_UIsource_135.dat",
+  "checks": "picdata/1_UIsource_135.dat",
+  "used": true
+ },
+ "value/1_DynamicMessage.dat": {
+  "address": "00539620",
+  "window": "picdata/1_UIsource_148.dat",
+  "used": true
+ },
+ "value/1_EventChildrensDay.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_158.dat",
+  "buttons": "picdata/1_UIsource_158.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_EventPuzzleJoin.dat": {
+  "address": "0058DA20",
+  "window": "picdata/1_UIsource_166.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_166.dat",
+   "3": "picdata/1_UIsource_166.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_ExplainMessage.dat": {
+  "address": "00539E70",
+  "window": "picdata/1_UIsource_148.dat",
+  "used": true
+ },
+ "value/1_GameChannel.dat": {
+  "address": "00525540",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_LoginPart.dat": {
+  "address": "0062CC00",
+  "used": true,
+  "buttons": "picdata/1_UIsource_135.dat",
+  "checks": "picdata/1_UIsource_135.dat",
+  "guessed": [
+   "buttons",
+   "checks"
+  ]
+ },
+ "value/1_MainInterfaceBottom.dat": {
+  "address": "004FA7E0",
+  "window": "picdata/1_UIsource_148.dat",
+  "buttons": "picdata/1_UIsource_148.dat",
+  "used": true,
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat",
+   "3": "picdata/1_UIsource_151.dat",
+   "4": "picdata/1_UIsource_151.dat",
+   "5": "picdata/1_UIsource_135.dat",
+   "7": "picdata/1_UIsource_151.dat",
+   "11": "picdata/1_UIsource_170.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_MainInterfaceBuff_0.dat": {
+  "address": "004E3560",
+  "window": "picdata/0_Popup_4.dat",
+  "used": true
+ },
+ "value/1_MainInterfaceCharicterInfo_0.dat": {
+  "address": "004E3E20",
+  "window": "picdata/1_UIsource_148.dat",
+  "buttons": "picdata/1_UIsource_148.dat",
+  "used": true
+ },
+ "value/1_MainInterfaceMenu.dat": {
+  "used": false,
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "9": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/1_MainInterfaceMiniMap_0.dat": {
+  "address": "004E6550",
+  "used": true,
+  "buttons": "picdata/1_UIsource_148.dat",
+  "window": "picdata/1_UIsource_148.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_MainInterfaceMiniMapName_0.dat": {
+  "address": "004E6C70",
+  "window": "picdata/1_UIsource_148.dat",
+  "buttons": "picdata/1_UIsource_148.dat",
+  "used": true
+ },
+ "value/1_MainInterfacePartyInfo_0.dat": {
+  "address": "004EC890",
+  "window": "picdata/1_UIsource_148.dat",
+  "buttons": "picdata/1_UIsource_148.dat",
+  "groups": "picdata/1_UIsource_148.dat",
+  "checks": "picdata/1_UIsource_148.dat",
+  "used": true
+ },
+ "value/1_MainInterfaceQuickSlot.dat": {
+  "used": false,
+  "window": "picdata/ui_01_8b.dat",
+  "buttons": "picdata/1_UIsource_148.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_MainInterfaceTop_0.dat": {
+  "address": "004E7900",
+  "window": "picdata/ui_01_8b.dat",
+  "used": true,
+  "buttons": "picdata/1_UIsource_148.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/1_Minimap_Interface_0.dat": {
+  "address": "004E8B40",
+  "used": true,
+  "window": "picdata/1_UIsource_148.dat",
+  "buttons": "picdata/1_UIsource_148.dat",
+  "byButton": {
+   "6": "picdata/m_minimap_ui_01_8b.dat",
+   "7": "picdata/m_minimap_ui_01_8b.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/1_Minimap_UI_0.dat": {
+  "address": "004E99E0",
+  "used": true
+ },
+ "value/1_MyCharacterBasicInfo.dat": {
+  "address": "0054ACB0",
+  "used": true
+ },
+ "value/1_MyCharacterStatsInfo.dat": {
+  "address": "00548840",
+  "used": true
+ },
+ "value/1_NewGameChannel.dat": {
+  "address": "00528300",
+  "window": "picdata/ChannelSelectInsideBase_0.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "2": "picdata/ChannelSelectBtn_0.dat",
+   "3": "picdata/ChannelSelectBtn_0.dat",
+   "4": "picdata/ChannelSelectBtn_0.dat",
+   "5": "picdata/ChannelSelectBtn_0.dat",
+   "6": "picdata/ChannelSelectBtn_0.dat",
+   "7": "picdata/ChannelSelectBtn_0.dat",
+   "8": "picdata/ChannelSelectBtn_0.dat",
+   "9": "picdata/ChannelSelectBtn_0.dat",
+   "10": "picdata/ChannelSelectBtn_0.dat",
+   "11": "picdata/ChannelSelectBtn_0.dat",
+   "12": "picdata/ChannelSelectBtn_0.dat",
+   "13": "picdata/ChannelSelectBtn_0.dat",
+   "14": "picdata/ChannelSelectBtn_0.dat",
+   "15": "picdata/ChannelSelectBtn_0.dat",
+   "16": "picdata/ChannelSelectBtn_0.dat"
+  },
+  "used": true
+ },
+ "value/1_NewMainInterfaceQuickSlot.dat": {
+  "address": "005E4830",
+  "window": "picdata/1_UIsource_170.dat",
+  "used": true,
+  "buttons": "picdata/1_UIsource_148.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_135.dat",
+   "3": "picdata/1_UIsource_135.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/1_NewMainInterfaceQuickSlot1.dat": {
+  "address": "005E2520",
+  "window": "picdata/1_UIsource_170.dat",
+  "buttons": "picdata/1_UIsource_170.dat",
+  "used": true,
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat",
+   "7": "picdata/1_UIsource_148.dat",
+   "8": "picdata/1_UIsource_148.dat",
+   "9": "picdata/1_UIsource_148.dat",
+   "10": "picdata/1_UIsource_148.dat",
+   "11": "picdata/1_UIsource_148.dat",
+   "12": "picdata/1_UIsource_148.dat",
+   "13": "picdata/1_UIsource_148.dat",
+   "14": "picdata/1_UIsource_148.dat",
+   "15": "picdata/1_UIsource_148.dat",
+   "16": "picdata/1_UIsource_148.dat",
+   "17": "picdata/1_UIsource_148.dat",
+   "18": "picdata/1_UIsource_148.dat",
+   "19": "picdata/1_UIsource_148.dat",
+   "20": "picdata/1_UIsource_148.dat",
+   "21": "picdata/1_UIsource_148.dat",
+   "22": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "window",
+   "byButton"
+  ]
+ },
+ "value/1_PopTrustStore.dat": {
+  "address": "005EEA20",
+  "window": "picdata/1_UIsource_171.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_171.dat",
+  "used": true
+ },
+ "value/1_PopupBackup_0.dat": {
+  "address": "00537C20",
+  "window": "picdata/1_UIsource_152.dat",
+  "buttons": "picdata/0_InterfaceSource_0_edit.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat",
+   "2": "picdata/1_UIsource_151.dat",
+   "3": "picdata/1_UIsource_151.dat",
+   "4": "picdata/1_UIsource_151.dat",
+   "5": "picdata/1_UIsource_151.dat",
+   "6": "picdata/1_UIsource_151.dat",
+   "7": "picdata/1_UIsource_151.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupBackup_1.dat": {
+  "address": "00537580",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupBalloonExchange.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_154.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupBalloonLimit.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_175.dat",
+  "buttons": "picdata/1_UIsource_148.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupBaseEvent_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_152.dat",
+  "buttons": "picdata/1_UIsource_159.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupBaseEventGongji_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_171.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupBusinessAsk_0.dat": {
+  "address": "005206B0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "used": true,
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat",
+   "2": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupBusinessAsk_1.dat": {
+  "address": "00520AE0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "used": true,
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat",
+   "2": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupCashAllBuy.dat": {
+  "address": "00597120",
+  "window": "picdata/1_UIsource_163.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_159.dat",
+   "3": "picdata/1_UIsource_159.dat",
+   "4": "picdata/1_UIsource_159.dat"
+  },
+  "groups": "picdata/1_UIsource_159.dat",
+  "checks": "picdata/1_UIsource_159.dat",
+  "used": true,
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupCashBuySlot.dat": {
+  "address": "005952E0",
+  "window": "picdata/1_UIsource_159.dat",
+  "buttons": "picdata/1_UIsource_159.dat",
+  "used": true
+ },
+ "value/1_PopupCashEnchant.dat": {
+  "address": "0056B3A0",
+  "window": "picdata/enchant_UI.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupCashItemPresent.dat": {
+  "address": "005981C0",
+  "window": "picdata/1_UIsource_163.dat",
+  "buttons": "picdata/1_UIsource_159.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat",
+   "3": "picdata/1_UIsource_163.dat",
+   "4": "picdata/1_UIsource_163.dat",
+   "5": "picdata/1_UIsource_163.dat",
+   "6": "picdata/1_UIsource_163.dat",
+   "7": "picdata/1_UIsource_163.dat",
+   "8": "picdata/1_UIsource_163.dat",
+   "9": "picdata/1_UIsource_163.dat",
+   "10": "picdata/1_UIsource_163.dat",
+   "11": "picdata/1_UIsource_163.dat",
+   "12": "picdata/1_UIsource_163.dat"
+  },
+  "groups": "picdata/1_UIsource_159.dat",
+  "checks": "picdata/1_UIsource_159.dat",
+  "used": true,
+  "guessed": [
+   "window",
+   "byButton"
+  ]
+ },
+ "value/1_PopupCashItemSpend.dat": {
+  "address": "005EA240",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_151.dat",
+   "3": "picdata/1_UIsource_151.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupCashOptionEnchant.dat": {
+  "address": "0056D550",
+  "window": "picdata/enchant_UI.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "4": "picdata/enchant_UI.dat",
+   "5": "picdata/enchant_UI.dat",
+   "6": "picdata/enchant_UI.dat",
+   "7": "picdata/enchant_UI.dat",
+   "8": "picdata/enchant_UI.dat",
+   "9": "picdata/enchant_UI.dat",
+   "10": "picdata/enchant_UI.dat",
+   "11": "picdata/enchant_UI.dat",
+   "12": "picdata/enchant_UI.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupCashShopBox.dat": {
+  "address": "005943F0",
+  "window": "picdata/1_UIsource_159.dat",
+  "buttons": "picdata/1_UIsource_159.dat",
+  "used": true
+ },
+ "value/1_PopupCashShopCashCharge.dat": {
+  "address": "00595D90",
+  "used": true,
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/1_WarningMessage130.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/1_PopupCashShopCoupon.dat": {
+  "address": "005968D0",
+  "used": true,
+  "window": "picdata/1_UIsource_163.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupCashShopMain.dat": {
+  "address": "0059A050",
+  "used": true,
+  "buttons": "picdata/1_UIsource_159.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_148.dat"
+  },
+  "groups": "picdata/1_UIsource_159.dat",
+  "guessed": [
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/1_PopupCashShopMainInventroy.dat": {
+  "address": "0059B5C0",
+  "window": "picdata/1_UIsource_159.dat",
+  "buttons": "picdata/1_UIsource_159.dat",
+  "groups": "picdata/1_UIsource_159.dat",
+  "used": true
+ },
+ "value/1_PopupCashShopMenu.dat": {
+  "address": "0059C380",
+  "used": true,
+  "buttons": "picdata/1_UIsource_159.dat",
+  "groups": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "buttons",
+   "groups"
+  ]
+ },
+ "value/1_PopupCashShopMove.dat": {
+  "address": "0059D3C0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/1_WarningMessage130.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupCashShopPresentSlot.dat": {
+  "address": "0059DFA0",
+  "window": "picdata/1_UIsource_159.dat",
+  "buttons": "picdata/1_UIsource_159.dat",
+  "used": true
+ },
+ "value/1_PopupCharacterClickMenu.dat": {
+  "address": "00616780",
+  "used": true,
+  "window": "picdata/1_uisource_179.dat",
+  "buttons": "picdata/1_uisource_179.dat",
+  "byButton": {
+   "8": "picdata/1_UIsource_170.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/1_PopupCharacterInfo_0.dat": {
+  "address": "00541330",
+  "window": "picdata/1_UIsource_169.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_170.dat",
+  "used": true,
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupChat_4.dat": {
+  "address": "004F04D0",
+  "window": "picdata/1_UIsource_148.dat",
+  "used": true,
+  "buttons": "picdata/1_UIsource_148.dat",
+  "byButton": {
+   "5": "picdata/1_UIsource_159.dat",
+   "14": "picdata/1_UIsource_135.dat",
+   "16": "picdata/1_UIsource_135.dat"
+  },
+  "groups": "picdata/1_UIsource_148.dat",
+  "checks": "picdata/1_UIsource_148.dat",
+  "guessed": [
+   "buttons",
+   "byButton",
+   "groups",
+   "checks"
+  ]
+ },
+ "value/1_PopupCheckCard.dat": {
+  "address": "0058A480",
+  "window": "picdata/1_UIsource_158.dat",
+  "buttons": "picdata/1_UIsource_158.dat",
+  "used": true
+ },
+ "value/1_PopupCommunity.dat": {
+  "address": "004FB500",
+  "window": "picdata/1_UIsource_149.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_169.dat",
+  "used": true
+ },
+ "value/1_PopupCommunityFriendChat.dat": {
+  "address": "004FEFF0",
+  "window": "picdata/1_UIsource_149.dat",
+  "buttons": "picdata/1_UIsource_148.dat",
+  "used": true,
+  "byButton": {
+   "6": "picdata/1_UIsource_159.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupCommunityNote.dat": {
+  "address": "0050D0A0",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "window": "picdata/1_UIsource_169.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_169.dat",
+   "2": "picdata/1_UIsource_169.dat",
+   "3": "picdata/1_UIsource_169.dat",
+   "4": "picdata/1_UIsource_169.dat",
+   "5": "picdata/1_UIsource_169.dat",
+   "6": "picdata/1_UIsource_169.dat",
+   "7": "picdata/1_UIsource_169.dat",
+   "8": "picdata/1_UIsource_169.dat",
+   "9": "picdata/1_UIsource_169.dat",
+   "10": "picdata/1_UIsource_169.dat",
+   "11": "picdata/1_UIsource_169.dat",
+   "12": "picdata/1_UIsource_169.dat",
+   "13": "picdata/1_UIsource_169.dat",
+   "15": "picdata/1_UIsource_170.dat"
+  },
+  "groups": "picdata/1_UIsource_169.dat",
+  "checks": "picdata/1_UIsource_169.dat",
+  "guessed": [
+   "window",
+   "byButton",
+   "groups",
+   "checks"
+  ]
+ },
+ "value/1_PopupCommunityNoteRead_0.dat": {
+  "address": "0050D770",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "window": "picdata/1_UIsource_172.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_170.dat"
+  },
+  "guessed": [
+   "window",
+   "byButton"
+  ]
+ },
+ "value/1_PopupCommunityNoteWrite_0.dat": {
+  "address": "0050E690",
+  "used": true,
+  "window": "picdata/1_UIsource_172.dat",
+  "buttons": "picdata/1_UIsource_170.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupCommunityParty_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_164.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_164.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "groups"
+  ]
+ },
+ "value/1_PopupCommunityParty_1.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_164.dat",
+  "buttons": "picdata/1_UIsource_164.dat",
+  "byButton": {
+   "6": "picdata/1_UIsource_151.dat"
+  },
+  "groups": "picdata/1_UIsource_135.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/1_PopupCommunityParty_2.dat": {
+  "address": "00509140",
+  "window": "picdata/1_UIsource_149.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "7": "picdata/1_UIsource_178.dat",
+   "8": "picdata/1_UIsource_178.dat"
+  },
+  "groups": "picdata/1_UIsource_149.dat",
+  "used": true
+ },
+ "value/1_PopupCook_0.dat": {
+  "address": "00579050",
+  "window": "picdata/1_UIsource_156.dat",
+  "buttons": "picdata/1_UIsource_156.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat",
+   "2": "picdata/1_UIsource_151.dat",
+   "16": "picdata/1_UIsource_157.dat",
+   "17": "picdata/1_UIsource_135.dat",
+   "19": "picdata/1_UIsource_157.dat"
+  },
+  "used": true,
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupCookDevelopPopup.dat": {
+  "address": "0052DA70",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupCookStudying.dat": {
+  "address": "0052DFC0",
+  "window": "picdata/1_UIsource_154.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupDropItem.dat": {
+  "address": "00589500",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupEventGongji_0.dat": {
+  "used": false,
+  "window": "picdata/1_uisource_178.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupEventPresent_0.dat": {
+  "address": "0058F5B0",
+  "window": "picdata/1_UIsource_173.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_159.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupEventSpring.dat": {
+  "address": "00590140",
+  "used": true,
+  "window": "picdata/1_UIsource_171.dat",
+  "buttons": "picdata/1_UIsource_171.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_175.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/1_PopupFriend.dat": {
+  "address": "004FD1D0",
+  "window": "picdata/1_UIsource_149.dat",
+  "buttons": "picdata/1_UIsource_170.dat",
+  "byButton": {
+   "5": "picdata/1_UIsource_151.dat",
+   "6": "picdata/1_UIsource_151.dat",
+   "8": "picdata/1_UIsource_151.dat",
+   "9": "picdata/1_UIsource_151.dat",
+   "10": "picdata/1_UIsource_151.dat",
+   "11": "picdata/1_UIsource_151.dat",
+   "12": "picdata/1_UIsource_151.dat",
+   "13": "picdata/1_UIsource_151.dat",
+   "14": "picdata/1_UIsource_151.dat",
+   "15": "picdata/1_UIsource_151.dat",
+   "16": "picdata/1_UIsource_151.dat",
+   "17": "picdata/1_UIsource_151.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupFriendDelete.dat": {
+  "address": "004FCBE0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupFriendInfo.dat": {
+  "address": "004FC450",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupGacha_0.dat": {
+  "address": "005A72A0",
+  "window": "picdata/japan_MG_US01.dat",
+  "buttons": "picdata/japan_MG_US01.dat",
+  "byButton": {
+   "5": "picdata/japan_MG_US03.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupGachaChange_0.dat": {
+  "address": "005A5AB0",
+  "window": "picdata/japan_MG_US03.dat",
+  "buttons": "picdata/japan_MG_US03.dat",
+  "used": true
+ },
+ "value/1_PopupGameInChannelChangeBase.dat": {
+  "address": "005F97F0",
+  "window": "picdata/ChannelSelectInsideBase_0.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupGameInChannelChangeBtn.dat": {
+  "address": "005FA360",
+  "window": "picdata/1_UIsource_144.dat",
+  "buttons": "picdata/ChannelSelectBtn_0.dat",
+  "used": true
+ },
+ "value/1_PopupGameMenu.dat": {
+  "address": "00529580",
+  "window": "picdata/1_UIsource_169.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "checks": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "9": "picdata/1_UIsource_148.dat",
+   "10": "picdata/1_UIsource_148.dat",
+   "11": "picdata/1_UIsource_148.dat",
+   "12": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupGameMenuNew.dat": {
+  "address": "00615570",
+  "window": "picdata/1_UIsource_179.dat",
+  "buttons": "picdata/1_UIsource_179.dat",
+  "checks": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "3": "picdata/1_UIsource_151.dat",
+   "4": "picdata/1_UIsource_151.dat",
+   "5": "picdata/1_UIsource_151.dat",
+   "6": "picdata/1_UIsource_151.dat",
+   "7": "picdata/1_UIsource_151.dat",
+   "8": "picdata/1_UIsource_151.dat",
+   "9": "picdata/1_UIsource_148.dat",
+   "10": "picdata/1_UIsource_148.dat",
+   "11": "picdata/1_UIsource_148.dat",
+   "12": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupGameOver.dat": {
+  "address": "00526D20",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupGameRestart.dat": {
+  "address": "00526460",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupGuidePopup.dat": {
+  "used": false,
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupGuild.dat": {
+  "address": "00500180",
+  "window": "picdata/1_UIsource_149.dat",
+  "used": true,
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "25": "picdata/1_UIsource_149.dat",
+   "26": "picdata/1_UIsource_149.dat",
+   "30": "picdata/1_UIsource_149.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/1_PopupGuildLayer_0.dat": {
+  "address": "00505380",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "7": "picdata/1_UIsource_170.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupGuildLayer_1.dat": {
+  "address": "005058B0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupGuildLayer_2.dat": {
+  "address": "005065F0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupGuildLayer_3.dat": {
+  "address": "00507620",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupHelpWindow.dat": {
+  "address": "0052A8E0",
+  "window": "picdata/1_UIsource_154.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupInventory.dat": {
+  "address": "0050E8D0",
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_159.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_159.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupInventoryCashItem.dat": {
+  "address": "0050FD20",
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupInventoryEquipment.dat": {
+  "address": "00512BD0",
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupInventoryItem.dat": {
+  "address": "00514EA0",
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_150.dat",
+   "2": "picdata/1_UIsource_150.dat",
+   "3": "picdata/1_UIsource_150.dat",
+   "4": "picdata/1_UIsource_150.dat",
+   "5": "picdata/1_UIsource_150.dat",
+   "6": "picdata/1_UIsource_150.dat",
+   "7": "picdata/1_UIsource_150.dat",
+   "8": "picdata/1_UIsource_150.dat",
+   "9": "picdata/1_UIsource_150.dat",
+   "10": "picdata/1_UIsource_150.dat",
+   "11": "picdata/1_UIsource_150.dat",
+   "12": "picdata/1_UIsource_150.dat",
+   "13": "picdata/1_UIsource_150.dat",
+   "14": "picdata/1_UIsource_150.dat",
+   "15": "picdata/1_UIsource_150.dat",
+   "16": "picdata/1_UIsource_150.dat",
+   "17": "picdata/1_UIsource_150.dat",
+   "18": "picdata/1_UIsource_150.dat",
+   "19": "picdata/1_UIsource_150.dat",
+   "20": "picdata/1_UIsource_150.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupItemBusiness.dat": {
+  "address": "00521900",
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "4": "picdata/1_UIsource_159.dat"
+  },
+  "guessed": [
+   "window",
+   "byButton"
+  ]
+ },
+ "value/1_PopupItemBusinessText.dat": {
+  "address": "00523D60",
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupItemEnchant.dat": {
+  "address": "0056F680",
+  "window": "picdata/1_UIsource_153.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupItemMixerPopup.dat": {
+  "address": "005576C0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupItemMixture.dat": {
+  "address": "00557CB0",
+  "window": "picdata/1_UIsource_155.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "36": "picdata/1_UIsource_155.dat",
+   "37": "picdata/0_InterfaceSource_0_edit.dat"
+  },
+  "guessed": [
+   "window",
+   "byButton"
+  ]
+ },
+ "value/1_PopupItemStore_1.dat": {
+  "address": "0052FB90",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupItemStore.dat": {
+  "address": "00534D70",
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "groups": "picdata/1_UIsource_151.dat"
+ },
+ "value/1_PopupJewelleryCashOptionEnchant.dat": {
+  "address": "00570990",
+  "window": "picdata/enchant_UI.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "4": "picdata/enchant_UI_02.dat",
+   "5": "picdata/enchant_UI_02.dat",
+   "6": "picdata/enchant_UI_02.dat"
+  },
+  "used": true,
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupJoy_0.dat": {
+  "address": "005279C0",
+  "used": true,
+  "window": "picdata/1_UIsource_152.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupKeySetting.dat": {
+  "address": "005D81F0",
+  "window": "picdata/1_UIsource_153.dat",
+  "buttons": "picdata/1_UIsource_153.dat",
+  "used": true
+ },
+ "value/1_PopupLearnItemMixture.dat": {
+  "address": "0055E3C0",
+  "window": "picdata/1_UIsource_153.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "33": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupLearnItemMixturePopup.dat": {
+  "address": "0055DEB0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupMapGuide.dat": {
+  "address": "00577500",
+  "window": "picdata/1_UIsource_172.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupMemoriesTeleport.dat": {
+  "address": "005E6A10",
+  "used": true,
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_170.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupMemoriesTeleportDelete.dat": {
+  "address": "005E76D0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupMyCharacterInfo.dat": {
+  "address": "00548D60",
+  "window": "picdata/1_uisource_181.dat",
+  "buttons": "picdata/1_uisource_181.dat",
+  "used": true,
+  "byButton": {
+   "6": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupMyCharacterPvPInfo.dat": {
+  "address": "0054B060",
+  "window": "picdata/1_uisource_181.dat",
+  "buttons": "picdata/1_uisource_181.dat",
+  "used": true
+ },
+ "value/1_PopupMyCharacterStatsInfo.dat": {
+  "address": "00547FA0",
+  "window": "picdata/1_uisource_181.dat",
+  "buttons": "picdata/1_uisource_181.dat",
+  "used": true
+ },
+ "value/1_PopupMyPlayerLayer_0.dat": {
+  "address": "005A4E00",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_170.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupNewHelp.dat": {
+  "used": false,
+  "window": "picdata/NewHelp/Popup_New_help_01.dat",
+  "buttons": "picdata/NewHelp/Popup_New_help_01.dat",
+  "groups": "picdata/NewHelp/Popup_New_help_01.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "groups"
+  ]
+ },
+ "value/1_PopupNewKeySetting.dat": {
+  "address": "005E06A0",
+  "window": "picdata/1_UIsource_153.dat",
+  "buttons": "picdata/1_UIsource_153.dat",
+  "used": true
+ },
+ "value/1_PopupOmicuzi_0.dat": {
+  "address": "005AABE0",
+  "window": "picdata/omi_ui_source_01_8b.dat",
+  "used": true,
+  "buttons": "picdata/omi_UI_source_01_8b.dat"
+ },
+ "value/1_PopupOmicuzi_1.dat": {
+  "address": "005AA840",
+  "used": true,
+  "window": "picdata/omi_UI_source_01_8b.dat",
+  "buttons": "picdata/omi_UI_source_01_8b.dat"
+ },
+ "value/1_PopupOneAndOneChating.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupOptionList.dat": {
+  "address": "00528CC0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupPartyAnswer_0.dat": {
+  "used": false,
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_151.dat",
+   "3": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/1_PopupPartyAnswer_1.dat": {
+  "address": "0050AF80",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_151.dat",
+   "3": "picdata/1_UIsource_151.dat"
+  },
+  "groups": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/1_PopupPartyBoard_0.dat": {
+  "address": "0053B070",
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "9": "picdata/1_UIsource_157.dat",
+   "10": "picdata/1_UIsource_157.dat",
+   "11": "picdata/1_UIsource_157.dat",
+   "12": "picdata/1_UIsource_157.dat",
+   "13": "picdata/1_UIsource_157.dat",
+   "14": "picdata/1_UIsource_157.dat",
+   "15": "picdata/1_UIsource_157.dat",
+   "16": "picdata/1_UIsource_157.dat",
+   "17": "picdata/1_UIsource_157.dat",
+   "18": "picdata/1_UIsource_157.dat"
+  },
+  "used": true,
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupPartyBoard_1.dat": {
+  "address": "0053B070",
+  "window": "picdata/1_UIsource_178.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "0": "picdata/1_UIsource_150.dat",
+   "5": "picdata/1_UIsource_150.dat",
+   "18": "picdata/1_UIsource_150.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupPartyBoardInfo.dat": {
+  "address": "0053E780",
+  "window": "picdata/1_UIsource_157.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupPartyBoardLayer.dat": {
+  "address": "0053EFB0",
+  "window": "picdata/1_UIsource_149.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupPartyBoardRegistration.dat": {
+  "address": "0053F590",
+  "used": true,
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupPartyBoardRequest.dat": {
+  "address": "0053FBB0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupPartyIcon_0.dat": {
+  "address": "00540680",
+  "window": "picdata/1_UIsource_151.dat",
+  "buttons": "picdata/1_UIsource_178.dat",
+  "used": true
+ },
+ "value/1_PopupPartyMouseRBtn_0.dat": {
+  "address": "0050BA40",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/1_WarningMessage130.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupPartyPointSelect_0.dat": {
+  "address": "004E7FD0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "1": "picdata/1_WarningMessage130.dat"
+  },
+  "groups": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupPCInven.dat": {
+  "address": "00517F40",
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupPCroom_0.dat": {
+  "address": "005A5600",
+  "used": true,
+  "window": "picdata/1_UIsource_167.dat",
+  "buttons": "picdata/1_UIsource_148.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupPet.dat": {
+  "address": "00587600",
+  "window": "picdata/1_UIsource_155.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupPetManaSet.dat": {
+  "address": "00588700",
+  "window": "picdata/1_UIsource_178.dat",
+  "buttons": "picdata/1_UIsource_178.dat",
+  "used": true
+ },
+ "value/1_PopupPickGage_1.dat": {
+  "address": "005B30F0",
+  "used": true,
+  "window": "picdata/1_uisource_176_8b.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupPickGage.dat": {
+  "address": "005B33B0",
+  "window": "picdata/1_UIsource_176_8b.dat",
+  "used": true
+ },
+ "value/1_PopupPossibleMission.dat": {
+  "address": "00561140",
+  "window": "picdata/1_UIsource_152.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupPresentBox_0.dat": {
+  "address": "0059F4D0",
+  "window": "picdata/1_UIsource_163.dat",
+  "buttons": "picdata/1_UIsource_163.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_159.dat",
+   "3": "picdata/1_UIsource_159.dat",
+   "4": "picdata/1_UIsource_159.dat",
+   "5": "picdata/1_UIsource_159.dat"
+  },
+  "groups": "picdata/1_UIsource_159.dat",
+  "used": true
+ },
+ "value/1_PopupPresentBox_1.dat": {
+  "address": "005A0DA0",
+  "window": "picdata/1_UIsource_163.dat",
+  "buttons": "picdata/1_UIsource_163.dat",
+  "used": true
+ },
+ "value/1_PopupPresentBox_2.dat": {
+  "address": "0059FEA0",
+  "window": "picdata/1_UIsource_163.dat",
+  "buttons": "picdata/1_UIsource_163.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupPvPHpGauge.dat": {
+  "address": "00618A10",
+  "window": "picdata/1_UIsource_165.dat",
+  "buttons": "picdata/PopupPvP/Popup_Pvp_01.dat",
+  "used": true,
+  "byButton": {
+   "1": "picdata/1_UIsource_165.dat",
+   "2": "picdata/1_UIsource_165.dat"
+  },
+  "guessed": [
+   "window",
+   "byButton"
+  ]
+ },
+ "value/1_PopupPvPMapSelect.dat": {
+  "address": "00613760",
+  "window": "picdata/1_uisource_179.dat",
+  "buttons": "picdata/1_uisource_179.dat",
+  "used": true,
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupPvPRequest.dat": {
+  "address": "00614980",
+  "window": "picdata/1_uisource_179.dat",
+  "buttons": "picdata/1_uisource_179.dat",
+  "used": true
+ },
+ "value/1_PopupPvPShoppingBasket.dat": {
+  "address": "0051D940",
+  "window": "picdata/1_UIsource_179.dat",
+  "buttons": "picdata/1_UIsource_179.dat",
+  "used": true
+ },
+ "value/1_PopupPvPStart.dat": {
+  "address": "00617510",
+  "window": "picdata/1_uisource_168.dat",
+  "buttons": "picdata/1_uisource_168.dat",
+  "byButton": {
+   "3": "picdata/1_uisource_165.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupQuest_0.dat": {
+  "address": "00564CB0",
+  "window": "picdata/1_UIsource_169.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupQuest_1.dat": {
+  "address": "00568D80",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupQuestAlba_0.dat": {
+  "address": "0056A6C0",
+  "window": "picdata/1_UIsource_152.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_152.dat",
+   "3": "picdata/1_UIsource_152.dat",
+   "4": "picdata/1_UIsource_152.dat",
+   "5": "picdata/1_UIsource_152.dat",
+   "6": "picdata/1_UIsource_152.dat",
+   "7": "picdata/1_UIsource_152.dat",
+   "14": "picdata/1_UIsource_152.dat",
+   "15": "picdata/1_UIsource_152.dat",
+   "18": "picdata/1_UIsource_152.dat",
+   "19": "picdata/1_UIsource_152.dat",
+   "20": "picdata/1_UIsource_152.dat",
+   "21": "picdata/1_UIsource_152.dat",
+   "22": "picdata/1_UIsource_152.dat",
+   "23": "picdata/1_UIsource_152.dat",
+   "24": "picdata/1_UIsource_152.dat",
+   "25": "picdata/1_UIsource_152.dat",
+   "28": "picdata/1_UIsource_152.dat",
+   "29": "picdata/1_UIsource_152.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupQuestAlbaWindow_0_new.dat": {
+  "address": "005C7CF0",
+  "window": "picdata/1_UIsource_175.dat",
+  "buttons": "picdata/1_UIsource_175.dat",
+  "used": true
+ },
+ "value/1_PopupQuestAlbaWindow_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_157.dat",
+  "buttons": "picdata/1_UIsource_157.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupQuestConvert_0.dat": {
+  "address": "00555C60",
+  "window": "picdata/1_ChangeJobBack_147_8b.dat",
+  "buttons": "picdata/1_ChangeJob_145.dat",
+  "byButton": {
+   "6": "picdata/1_ChangeJob_146.dat",
+   "7": "picdata/1_ChangeJob_146.dat",
+   "8": "picdata/1_ChangeJob_146.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupQuestTell_0.dat": {
+  "address": "005A88E0",
+  "window": "picdata/1_uisource_195_8b.dat",
+  "buttons": "picdata/1_uisource_195_8b.dat",
+  "groups": "picdata/1_uisource_195_8b.dat",
+  "used": true
+ },
+ "value/1_PopupResurrection.dat": {
+  "address": "005E8560",
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_170.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupSelectItem_new.dat": {
+  "address": "005C9420",
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_175.dat",
+  "used": true,
+  "byButton": {
+   "1": "picdata/1_UIsource_144.dat",
+   "2": "picdata/1_UIsource_144.dat",
+   "3": "picdata/1_UIsource_144.dat",
+   "4": "picdata/1_UIsource_144.dat",
+   "5": "picdata/1_UIsource_144.dat",
+   "6": "picdata/1_UIsource_144.dat",
+   "7": "picdata/1_UIsource_144.dat",
+   "8": "picdata/1_UIsource_144.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupSelectItem.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_150.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupSkill.dat": {
+  "address": "0054DCA0",
+  "window": "picdata/1_UIsource_152.dat",
+  "buttons": "picdata/1_UIsource_155.dat",
+  "byButton": {
+   "22": "picdata/1_UIsource_151.dat",
+   "23": "picdata/1_UIsource_151.dat",
+   "24": "picdata/1_UIsource_151.dat",
+   "25": "picdata/1_UIsource_151.dat",
+   "26": "picdata/1_UIsource_151.dat",
+   "27": "picdata/1_UIsource_151.dat",
+   "28": "picdata/1_UIsource_151.dat",
+   "29": "picdata/1_UIsource_151.dat",
+   "30": "picdata/1_UIsource_151.dat",
+   "31": "picdata/1_UIsource_151.dat",
+   "32": "picdata/1_UIsource_151.dat",
+   "33": "picdata/1_UIsource_151.dat",
+   "34": "picdata/1_UIsource_151.dat",
+   "35": "picdata/1_UIsource_151.dat",
+   "36": "picdata/1_UIsource_151.dat",
+   "37": "picdata/1_UIsource_151.dat",
+   "38": "picdata/1_UIsource_151.dat",
+   "39": "picdata/1_UIsource_151.dat",
+   "40": "picdata/1_UIsource_151.dat",
+   "41": "picdata/1_UIsource_151.dat"
+  },
+  "used": true,
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupSpecialTaring.dat": {
+  "used": false,
+  "window": "picdata/enchant_UI.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupStoreHouse.dat": {
+  "address": "0051A790",
+  "window": "picdata/1_UIsource_150.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/1_PopupTalk_0_new.dat": {
+  "address": "005C4070",
+  "window": "picdata/1_UIsource_175.dat",
+  "buttons": "picdata/1_UIsource_175.dat",
+  "byButton": {
+   "8": "picdata/1_UIsource_170.dat",
+   "9": "picdata/1_UIsource_170.dat",
+   "10": "picdata/1_UIsource_170.dat",
+   "11": "picdata/1_UIsource_170.dat",
+   "12": "picdata/1_UIsource_170.dat",
+   "13": "picdata/1_UIsource_170.dat"
+  },
+  "used": true
+ },
+ "value/1_PopupTalk_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_154.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_159.dat",
+   "6": "picdata/1_UIsource_159.dat",
+   "7": "picdata/1_UIsource_159.dat",
+   "14": "picdata/1_UIsource_159.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/1_PopupToyExchange.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_154.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupUserMenu_0.dat": {
+  "address": "00630C60",
+  "window": "picdata/1_UIsource_169.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "6": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupUserShop.dat": {
+  "address": "0057AF30",
+  "window": "picdata/1_UIsource_157.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupUserShopMain.dat": {
+  "address": "0057BCE0",
+  "window": "picdata/1_UIsource_156.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_156.dat"
+  },
+  "checks": "picdata/1_UIsource_156.dat",
+  "used": true,
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupUserShopSub.dat": {
+  "address": "00580200",
+  "window": "picdata/1_UIsource_155.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "13": "picdata/1_WarningMessage130.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupUserShopSubPopup_0.dat": {
+  "address": "0057F910",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupUserShopSubPopup_1.dat": {
+  "address": "0057FE60",
+  "used": true,
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupWarningInventory.dat": {
+  "address": "00519250",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupWarningMessage.dat": {
+  "address": "005EC6F0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "used": true
+ },
+ "value/1_PopupWarOfGuildNpcTalk_new.dat": {
+  "address": "005C8B20",
+  "window": "picdata/1_UIsource_175.dat",
+  "buttons": "picdata/1_UIsource_175.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_170.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupWarOfGuildNpcTalk.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_157.dat",
+  "buttons": "picdata/1_UIsource_157.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupWarOfGuildReadyButton.dat": {
+  "address": "005A1180",
+  "window": "picdata/1_UIsource_165.dat",
+  "buttons": "picdata/1_UIsource_168.dat",
+  "checks": "picdata/1_UIsource_168.dat",
+  "used": true
+ },
+ "value/1_PopupWarOfGuildResult.dat": {
+  "address": "005A1B50",
+  "window": "picdata/1_UIsource_149.dat",
+  "used": true
+ },
+ "value/1_PopupWarOfGuildTest.dat": {
+  "address": "005A2130",
+  "window": "picdata/1_UIsource_161.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_148.dat",
+   "3": "picdata/1_UIsource_148.dat",
+   "4": "picdata/1_UIsource_148.dat",
+   "5": "picdata/1_UIsource_148.dat",
+   "6": "picdata/1_UIsource_148.dat",
+   "7": "picdata/1_UIsource_148.dat",
+   "8": "picdata/1_UIsource_148.dat",
+   "9": "picdata/1_UIsource_148.dat",
+   "10": "picdata/1_UIsource_148.dat",
+   "11": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_PopupWarOfGuildVSBar.dat": {
+  "address": "005A2FE0",
+  "window": "picdata/1_UIsource_165.dat",
+  "buttons": "picdata/1_UIsource_165.dat",
+  "used": true
+ },
+ "value/1_PopupWarOfGuildWinLose.dat": {
+  "address": "005A39F0",
+  "buttons": "picdata/1_UIsource_165.dat",
+  "used": true
+ },
+ "value/1_PopupWarp.dat": {
+  "address": "00640350",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupWarpKey.dat": {
+  "address": "00641150",
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_PopupWonderBell_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_161.dat",
+  "buttons": "picdata/1_UIsource_159.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupWonderStone_1.dat": {
+  "address": "005AFC60",
+  "used": true,
+  "window": "picdata/1_uisource_177_8b.dat",
+  "buttons": "picdata/1_uisource_177_8b.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/1_PopupWonderStone.dat": {
+  "address": "005AFF90",
+  "window": "picdata/1_UIsource_176_8b.dat",
+  "buttons": "picdata/1_UIsource_176_8b.dat",
+  "used": true
+ },
+ "value/1_PopupWonderTitle.dat": {
+  "address": "005B51C0",
+  "used": true,
+  "window": "picdata/mine_back.dat"
+ },
+ "value/1_ServerSelect.dat": {
+  "address": "0062DB10",
+  "used": true,
+  "buttons": "picdata/1_UIsource_135.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/1_WhiteExplainMessage.dat": {
+  "address": "0053A750",
+  "window": "picdata/1_UIsource_148.dat",
+  "used": true
+ },
+ "value/1_XMasCoinExchange.dat": {
+  "address": "00590380",
+  "window": "picdata/1_UIsource_166.dat",
+  "buttons": "picdata/1_UIsource_166.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat"
+  },
+  "used": true
+ },
+ "value/1_XMasEventBase_0.dat": {
+  "address": "0058B0B0",
+  "window": "picdata/1_UIsource_166.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/1_XMasLadder_0.dat": {
+  "address": "0058B680",
+  "window": "picdata/1_UIsource_166.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_148.dat",
+   "3": "picdata/1_UIsource_166.dat",
+   "4": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/1_XMasSantaSocksExchange.dat": {
+  "address": "00590E30",
+  "window": "picdata/1_UIsource_166.dat",
+  "buttons": "picdata/1_UIsource_166.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat"
+  },
+  "used": true
+ },
+ "value/1_XMasSelectItem_0.dat": {
+  "address": "0058CE50",
+  "window": "picdata/1_UIsource_166.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_166.dat",
+   "3": "picdata/1_UIsource_166.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/2_CharacterSelect.dat": {
+  "used": false,
+  "buttons": "picdata/1_UIsource_135.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/2_PopupCharacterInfo_0.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_169.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "groups": "picdata/1_UIsource_135.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "groups"
+  ]
+ },
+ "value/AttractivePoint/1_PopupAttractivePoint.dat": {
+  "address": "00605170",
+  "used": true,
+  "window": "picdata/1_uisource_179.dat",
+  "buttons": "picdata/1_UIsource_148.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/CashItemRecall/1_PopupCashItemRecall.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/CPetToolTip.dat": {
+  "address": "00587BF0",
+  "window": "picdata/1_WarningMessage130.dat",
+  "used": true
+ },
+ "value/ItemTip/1_PopupItemTipBasis.dat": {
+  "address": "005CAED0",
+  "window": "picdata/1_UIsource_144.dat",
+  "used": true
+ },
+ "value/ItemTip/1_PopupItemTipExplanation.dat": {
+  "address": "005CFA10",
+  "window": "picdata/1_UIsource_144.dat",
+  "used": true
+ },
+ "value/ItemTip/1_PopupItemTipOption.dat": {
+  "address": "005CC760",
+  "window": "picdata/1_UIsource_144.dat",
+  "used": true
+ },
+ "value/ItemTip/1_PopupItemTipRandomBox.dat": {
+  "address": "005D6840",
+  "window": "picdata/1_UIsource_153.dat",
+  "used": true
+ },
+ "value/ItemTip/1_PopupItemTipSetItemOption.dat": {
+  "address": "005D0330",
+  "window": "picdata/1_UIsource_144.dat",
+  "used": true
+ },
+ "value/ItemTip/1_PopupItemTipSetItemPackage.dat": {
+  "address": "005D3E70",
+  "window": "picdata/1_UIsource_144.dat",
+  "used": true
+ },
+ "value/ItemTip/1_PopupItemTipTimeLimit.dat": {
+  "address": "005D36C0",
+  "window": "picdata/1_UIsource_144.dat",
+  "used": true
+ },
+ "value/ItemTip/1_PopupItemTipUsePeriod.dat": {
+  "address": "005D5070",
+  "window": "picdata/1_UIsource_144.dat",
+  "used": true
+ },
+ "value/MonsterBook/1_PopupMonsterBookBase.dat": {
+  "address": "005B6AE0",
+  "window": "picdata/MonsterBook/monsterbook_UI_01.dat",
+  "buttons": "picdata/MonsterBook/monsterbook_UI_02.dat",
+  "groups": "picdata/MonsterBook/monsterbook_UI_02.dat",
+  "used": true
+ },
+ "value/MonsterBook/1_PopupMonsterBookCashCardBase.dat": {
+  "address": "005B94A0",
+  "window": "picdata/MonsterBook/monsterbook_UI_03.dat",
+  "buttons": "picdata/MonsterBook/monsterbook_UI_03.dat",
+  "used": true
+ },
+ "value/MonsterBook/1_PopupMonsterBookCashLeftMenu.dat": {
+  "address": "005B9D40",
+  "used": true,
+  "window": "picdata/MonsterBook/monsterbook_UI_02.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/MonsterBook/1_PopupMonsterBookCashRightMenu.dat": {
+  "address": "005BA1A0",
+  "used": true,
+  "buttons": "picdata/MonsterBook/monsterbook_UI_02.dat",
+  "window": "picdata/MonsterBook/monsterbook_UI_01.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/MonsterBook/1_PopupMonsterBookNormalCardBase.dat": {
+  "address": "005B7980",
+  "window": "picdata/MonsterBook/monsterbook_UI_03.dat",
+  "buttons": "picdata/MonsterBook/monsterbook_UI_02.dat",
+  "used": true
+ },
+ "value/MonsterBook/1_PopupMonsterBookNormalLeftMenu.dat": {
+  "address": "005B8540",
+  "used": true,
+  "window": "picdata/MonsterBook/monsterbook_UI_02.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/MonsterBook/1_PopupMonsterBookNormalRightMenu.dat": {
+  "address": "005B89A0",
+  "window": "picdata/MonsterBook/monsterbook_UI_01.dat",
+  "buttons": "picdata/MonsterBook/monsterbook_UI_02.dat",
+  "used": true
+ },
+ "value/NickNameChange/1_PopupNickNameChange.dat": {
+  "address": "005EAF70",
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/NickNameChange/1_PopupNickNameWarning.dat": {
+  "address": "005EBD60",
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true
+ },
+ "value/PartySetting.dat": {
+  "used": false,
+  "window": "picdata/1_WarningMessage130.dat",
+  "buttons": "picdata/1_WarningMessage130.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_151.dat",
+   "3": "picdata/1_UIsource_151.dat"
+  },
+  "groups": "picdata/1_UIsource_135.dat",
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton",
+   "groups"
+  ]
+ },
+ "value/PlayerInfo/1_ItemInfo.dat": {
+  "address": "0054BEB0",
+  "used": true,
+  "buttons": "picdata/1_UIsource_135.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/PlayerInfo/1_ItemInfoCash.dat": {
+  "used": false,
+  "window": "picdata/1_popup_skillbase.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/PlayerInfo/1_ItemInfoNormal.dat": {
+  "used": false,
+  "buttons": "picdata/1_UIsource_135.dat",
+  "guessed": [
+   "buttons"
+  ]
+ },
+ "value/PlayerInfo/1_PopupPlayerInfo.dat": {
+  "address": "005466C0",
+  "window": "picdata/1_uisource_180.dat",
+  "buttons": "picdata/1_uisource_180.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat",
+   "6": "picdata/1_UIsource_148.dat",
+   "7": "picdata/1_UIsource_170.dat",
+   "8": "picdata/1_UIsource_170.dat"
+  },
+  "used": true,
+  "guessed": [
+   "window",
+   "byButton"
+  ]
+ },
+ "value/PlayerInfo/1_PopupPlayerInfoText.dat": {
+  "address": "00547C70",
+  "used": true
+ },
+ "value/PopConfirmation.dat": {
+  "address": "005EE050",
+  "used": true,
+  "window": "picdata/1_UIsource_171.dat",
+  "buttons": "picdata/1_UIsource_171.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/PopConfirmation2.dat": {
+  "address": "005ED480",
+  "used": true,
+  "window": "picdata/1_UIsource_171.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "3": "picdata/1_UIsource_171.dat"
+  },
+  "guessed": [
+   "window",
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/popup_0_value.dat": {
+  "used": false,
+  "window": "picdata/UI_02.dat",
+  "checks": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "checks"
+  ]
+ },
+ "value/PopupCharmExchange.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_149.dat",
+  "buttons": "picdata/1_UIsource_170.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupCharmMake1.dat": {
+  "used": false,
+  "window": "picdata/1_popup_skillbase.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupCharmMake2.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_175.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupCharmMake3.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_191.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupCharmMake4.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_160.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupCharmMake5.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_154.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupCharmMake6.dat": {
+  "used": false,
+  "window": "picdata/ui_01_8b.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupEvent/1_PopupEasterAmuletExchange.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_173.dat",
+  "buttons": "picdata/1_UIsource_173.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupEvent/1_PopupEasterEggExchange.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_173.dat",
+  "buttons": "picdata/1_UIsource_173.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupEvent/1_PopupEasterEventChoice.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_173.dat",
+  "buttons": "picdata/1_UIsource_173.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupEvent/LevelUpReward/1_PopupLevelUpReward.dat": {
+  "address": "00592200",
+  "window": "picdata/1_UIsource_170.dat",
+  "buttons": "picdata/1_uisource_174.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_148.dat",
+   "2": "picdata/1_UIsource_148.dat"
+  },
+  "used": true,
+  "guessed": [
+   "window",
+   "byButton"
+  ]
+ },
+ "value/PopupEvent/PvPCompensationEvent/1_PopupPvpCompensation.dat": {
+  "address": "00591A20",
+  "window": "picdata/1_uisource_178.dat",
+  "buttons": "picdata/1_uisource_178.dat",
+  "used": true
+ },
+ "value/PopupEvent/USA_SummerEvent/1_Trade_DrawingStraws.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_173.dat",
+  "buttons": "picdata/1_UIsource_173.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupEvent/USA_SummerEvent/1_TradeMileStone.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_173.dat",
+  "buttons": "picdata/1_UIsource_173.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupEvent/USA_SummerEvent/1_WonderCoinAcquirementGage.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_173.dat",
+  "buttons": "picdata/1_UIsource_135.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/PopupPVP/1_PopupPvPUser.dat": {
+  "address": "0061DAB0",
+  "window": "picdata/PopupPvP/Popup_Pvp_03.dat",
+  "buttons": "picdata/PopupPvP/Popup_Pvp_03.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_159.dat",
+   "3": "picdata/1_UIsource_159.dat",
+   "4": "picdata/1_UIsource_159.dat",
+   "5": "picdata/1_UIsource_159.dat",
+   "6": "picdata/1_UIsource_159.dat",
+   "7": "picdata/1_UIsource_159.dat",
+   "8": "picdata/1_UIsource_159.dat",
+   "9": "picdata/1_UIsource_159.dat",
+   "10": "picdata/1_UIsource_159.dat",
+   "11": "picdata/1_UIsource_135.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/PopupPVP/1_PopupPvPUserList.dat": {
+  "address": "0061F960",
+  "window": "picdata/PopupPvP/Popup_Pvp_04.dat",
+  "buttons": "picdata/PopupPvP/Popup_Pvp_04.dat",
+  "byButton": {
+   "1": "picdata/PopupPvP/Popup_Pvp_01.dat",
+   "2": "picdata/PopupPvP/Popup_Pvp_01.dat",
+   "3": "picdata/PopupPvP/Popup_Pvp_01.dat",
+   "4": "picdata/PopupPvP/Popup_Pvp_01.dat",
+   "5": "picdata/PopupPvP/Popup_Pvp_01.dat",
+   "6": "picdata/PopupPvP/Popup_Pvp_01.dat",
+   "7": "picdata/PopupPvP/Popup_Pvp_01.dat"
+  },
+  "used": true
+ },
+ "value/PopupPVP/PopupPvPNpcTalk.dat": {
+  "address": "005C7810",
+  "used": true,
+  "buttons": "picdata/1_UIsource_175.dat",
+  "window": "picdata/1_UIsource_175.dat",
+  "guessed": [
+   "window"
+  ]
+ },
+ "value/PopupWhiteDayEvent.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_155.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/SearchItemUI.dat": {
+  "address": "005F6BC0",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "used": true,
+  "window": "picdata/1_UIsource_152.dat",
+  "byButton": {
+   "2": "picdata/1_UIsource_152.dat",
+   "3": "picdata/1_UIsource_152.dat"
+  },
+  "guessed": [
+   "window",
+   "byButton"
+  ]
+ },
+ "value/SexChange/1_PopupSexChange.dat": {
+  "used": false,
+  "window": "picdata/1_UIsource_160.dat",
+  "buttons": "picdata/1_UIsource_151.dat",
+  "guessed": [
+   "window",
+   "buttons"
+  ]
+ },
+ "value/SkillToolTip/1_SkillToolTip_Name.dat": {
+  "used": false
+ },
+ "value/SkillUI/1_popup_skillbase_1.dat": {
+  "address": "00605D60",
+  "window": "picdata/1_popup_skillbase.dat",
+  "buttons": "picdata/1_popup_skillbase.dat",
+  "used": true,
+  "byButton": {
+   "2": "picdata/1_UIsource_148.dat",
+   "3": "picdata/1_UIsource_159.dat",
+   "5": "picdata/1_UIsource_148.dat",
+   "6": "picdata/1_UIsource_148.dat",
+   "12": "picdata/1_UIsource_151.dat",
+   "14": "picdata/1_UIsource_151.dat",
+   "19": "picdata/1_UIsource_148.dat",
+   "20": "picdata/1_UIsource_151.dat",
+   "21": "picdata/1_UIsource_148.dat",
+   "22": "picdata/1_UIsource_151.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/SkillUI/1_popup_skillTap.dat": {
+  "used": false,
+  "groups": "picdata/1_UIsource_135.dat",
+  "guessed": [
+   "groups"
+  ]
+ },
+ "value/TrustStoreEntryBox.dat": {
+  "address": "005EF2F0",
+  "window": "picdata/1_UIsource_169.dat",
+  "buttons": "picdata/1_UIsource_171.dat",
+  "byButton": {
+   "1": "picdata/1_UIsource_151.dat"
+  },
+  "used": true
+ },
+ "value/TrustStoreEntryItem.dat": {
+  "address": "005F0580",
+  "buttons": "picdata/1_UIsource_171.dat",
+  "used": true
+ },
+ "value/TrustStoreNonSearch.dat": {
+  "address": "005F19C0",
+  "used": true
+ },
+ "value/TrustStoreSearch.dat": {
+  "address": "005F2380",
+  "used": true,
+  "buttons": "picdata/1_UIsource_151.dat",
+  "byButton": {
+   "7": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "buttons",
+   "byButton"
+  ]
+ },
+ "value/TrustStoreSearchBase.dat": {
+  "address": "005F3260",
+  "buttons": "picdata/1_UIsource_171.dat",
+  "used": true
+ },
+ "value/TrustStoreSearchHead.dat": {
+  "address": "005F44B0",
+  "buttons": "picdata/1_UIsource_171.dat",
+  "used": true
+ },
+ "value/TrustStoreTakeItemSearch.dat": {
+  "address": "005F50B0",
+  "window": "picdata/1_UIsource_171.dat",
+  "buttons": "picdata/1_UIsource_171.dat",
+  "used": true,
+  "byButton": {
+   "0": "picdata/1_UIsource_148.dat"
+  },
+  "guessed": [
+   "byButton"
+  ]
+ },
+ "value/WorldMap/0_PopupWorldMapReForm.dat": {
+  "address": "00575CC0",
+  "window": "picdata/0_PopupWorldMap.dat",
+  "buttons": "picdata/ui_01_8b.dat",
+  "used": true
+ }
+}

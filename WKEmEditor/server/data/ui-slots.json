@@ -1,0 +1,752 @@
+{
+ "0": {
+  "format": "A1R5G5B5",
+  "width": 16,
+  "height": 16,
+  "files": [
+   "picdata/focus.dat"
+  ]
+ },
+ "3": {
+  "format": "A4R4G4B4",
+  "width": 512,
+  "height": 512,
+  "files": []
+ },
+ "6": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": []
+ },
+ "7": {
+  "format": "A1R5G5B5",
+  "width": 512,
+  "height": 512,
+  "files": []
+ },
+ "8": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": []
+ },
+ "9": {
+  "format": "A4R4G4B4",
+  "width": 512,
+  "height": 512,
+  "files": []
+ },
+ "10": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": []
+ },
+ "11": {
+  "format": "DXT1",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/mappic_12_1b.dat"
+  ]
+ },
+ "12": {
+  "format": "DXT1",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/mappic_12_1b.dat"
+  ]
+ },
+ "20": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": []
+ },
+ "21": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": []
+ },
+ "22": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": []
+ },
+ "23": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": []
+ },
+ "44": {
+  "format": "A1R5G5B5",
+  "width": 16,
+  "height": 16,
+  "files": []
+ },
+ "45": {
+  "format": "A1R5G5B5",
+  "width": 512,
+  "height": 512,
+  "files": []
+ },
+ "46": {
+  "format": 23,
+  "width": 512,
+  "height": 512,
+  "files": []
+ },
+ "51": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_Interfacepic_1.dat"
+  ]
+ },
+ "52": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_191.dat",
+   "picdata/1_UIsource_192.dat",
+   "picdata/1_UIsource_193.dat",
+   "picdata/1_UIsource_194.dat"
+  ]
+ },
+ "53": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_Popup_1.dat"
+  ]
+ },
+ "55": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": []
+ },
+ "56": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_GameGuide_0.dat"
+  ]
+ },
+ "69": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_Popup_2.dat"
+  ]
+ },
+ "70": {
+  "format": "DXT5",
+  "width": 1024,
+  "height": 1024,
+  "files": []
+ },
+ "71": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_Loading_0.dat",
+   "picdata/0_Loading_0_x.dat"
+  ]
+ },
+ "79": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_Popup_3.dat"
+  ]
+ },
+ "80": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_Popup_4.dat"
+  ]
+ },
+ "100": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_InterfaceSource_0_edit.dat"
+  ]
+ },
+ "101": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_LoginBack_0.dat",
+   "picdata/0_LoginBack_0_x.dat"
+  ]
+ },
+ "102": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_ChannelBack_0.dat",
+   "picdata/0_ChannelBack_0_x.dat"
+  ]
+ },
+ "103": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_CharicterSelectBack_0.dat",
+   "picdata/0_CharicterSelectBack_0_x.dat"
+  ]
+ },
+ "104": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_CharicterCreateBack_0.dat",
+   "picdata/0_CharicterCreateBack_0_x.dat"
+  ]
+ },
+ "105": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_CharicterBrush_0.dat"
+  ]
+ },
+ "106": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_CharicterCreateTest_0.dat",
+   "picdata/0_CharicterCreateTest_0_x.dat"
+  ]
+ },
+ "107": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_CharicterBrush_1.dat"
+  ]
+ },
+ "108": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_InterfaceSource_1_edit.dat"
+  ]
+ },
+ "109": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_InterfaceSource_2_edit.dat"
+  ]
+ },
+ "110": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/Guide_back_800.dat"
+  ]
+ },
+ "111": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/Guide_back_1024.dat"
+  ]
+ },
+ "112": {
+  "format": "DXT5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/script_8b.dat"
+  ]
+ },
+ "113": {
+  "format": "DXT5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/ui_01_8b.dat"
+  ]
+ },
+ "114": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/UI_02.dat"
+  ]
+ },
+ "115": {
+  "format": "DXT5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/cloudeffectpic_1_8b.dat"
+  ]
+ },
+ "116": {
+  "format": "DXT1",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/sky_1b.dat",
+   "picdata/sky_x_1b.dat"
+  ]
+ },
+ "117": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/login_logo.dat"
+  ]
+ },
+ "118": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_Popup_5.dat"
+  ]
+ },
+ "119": {
+  "format": "A1R5G5B5",
+  "width": 512,
+  "height": 512,
+  "files": []
+ },
+ "120": {
+  "format": "DXT5",
+  "width": 512,
+  "height": 512,
+  "files": []
+ },
+ "121": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_InterfaceSource_0.dat"
+  ]
+ },
+ "122": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_PopupWorldMap.dat"
+  ]
+ },
+ "123": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/base_guide_02.dat"
+  ]
+ },
+ "124": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/base_guide_03.dat"
+  ]
+ },
+ "125": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/base_guide_04.dat"
+  ]
+ },
+ "126": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/base_guide_05.dat"
+  ]
+ },
+ "127": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/base_guide_01.dat"
+  ]
+ },
+ "128": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/0_Popup_6.dat"
+  ]
+ },
+ "130": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_WarningMessage130.dat"
+  ]
+ },
+ "131": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_131.dat"
+  ]
+ },
+ "132": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_132.dat"
+  ]
+ },
+ "133": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_133.dat"
+  ]
+ },
+ "134": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_134.dat"
+  ]
+ },
+ "135": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_135.dat"
+  ]
+ },
+ "136": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_136.dat"
+  ]
+ },
+ "137": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_137.dat"
+  ]
+ },
+ "138": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_138.dat"
+  ]
+ },
+ "139": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_139.dat"
+  ]
+ },
+ "140": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_140.dat"
+  ]
+ },
+ "141": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_141.dat"
+  ]
+ },
+ "142": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_142.dat"
+  ]
+ },
+ "143": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_143.dat"
+  ]
+ },
+ "144": {
+  "format": "A4R4G4B4",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_144.dat"
+  ]
+ },
+ "145": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_ChangeJob_145.dat"
+  ]
+ },
+ "146": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_ChangeJob_146.dat"
+  ]
+ },
+ "147": {
+  "format": "DXT5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_ChangeJobBack_147_8b.dat"
+  ]
+ },
+ "148": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_148.dat"
+  ]
+ },
+ "149": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_149.dat"
+  ]
+ },
+ "150": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_150.dat"
+  ]
+ },
+ "151": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_151.dat"
+  ]
+ },
+ "152": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_152.dat"
+  ]
+ },
+ "153": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_153.dat"
+  ]
+ },
+ "154": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_154.dat"
+  ]
+ },
+ "155": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_155.dat"
+  ]
+ },
+ "156": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_156.dat"
+  ]
+ },
+ "157": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_157.dat"
+  ]
+ },
+ "158": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_158.dat"
+  ]
+ },
+ "159": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_159.dat"
+  ]
+ },
+ "160": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_160.dat"
+  ]
+ },
+ "161": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_161.dat"
+  ]
+ },
+ "162": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_162.dat"
+  ]
+ },
+ "163": {
+  "format": "A1R5G5B5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_UIsource_163.dat"
+  ]
+ },
+ "195": {
+  "format": "DXT5",
+  "width": 1024,
+  "height": 1024,
+  "files": [
+   "picdata/1_uisource_195_8b.dat"
+  ]
+ },
+ "641": {
+  "format": "A1R5G5B5",
+  "width": 512,
+  "height": 512,
+  "files": [
+   "picdata/magicpic_1.dat"
+  ]
+ },
+ "642": {
+  "format": null,
+  "width": 512,
+  "height": 512,
+  "files": [
+   "picdata/magicpic_1_Back.dat"
+  ]
+ },
+ "643": {
+  "format": null,
+  "width": 512,
+  "height": 512,
+  "files": [
+   "picdata/magicpic_2.dat"
+  ]
+ },
+ "644": {
+  "format": null,
+  "width": 512,
+  "height": 512,
+  "files": [
+   "picdata/magicpic_2_back.dat"
+  ]
+ },
+ "645": {
+  "format": "A1R5G5B5",
+  "width": 512,
+  "height": 512,
+  "files": []
+ },
+ "646": {
+  "format": null,
+  "width": 512,
+  "height": 512,
+  "files": [
+   "picdata/magicpic_3.dat"
+  ]
+ },
+ "647": {
+  "format": null,
+  "width": 512,
+  "height": 512,
+  "files": [
+   "picdata/magicpic_3_back.dat"
+  ]
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "picdata/0_popupworldmap.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_popup_hunter.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_popup_knight.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_popup_magician.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_popup_ninja.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_popup_saint.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_popup_skillbase.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_popup_warrior.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_144.dat": [
+  1024,
+  1024,
+  "A4R4G4B4"
+ ],
+ "picdata/1_uisource_148.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_149.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_151.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_152.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_153.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_159.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_160.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_165.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_166.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_167.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_168.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_169.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_170.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_171.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_172.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_173.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_174.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_175.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_176_8b.dat": [
+  1024,
+  1024,
+  "DXT5"
+ ],
+ "picdata/1_uisource_177_8b.dat": [
+  1024,
+  1024,
+  "DXT5"
+ ],
+ "picdata/1_uisource_178.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_179.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_180.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_181.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/1_uisource_197.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/channelselectbase_0.dat": [
+  1024,
+  1024,
+  "A4R4G4B4"
+ ],
+ "picdata/channelselectbtn_0.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/channelselectinsidebase_0.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/enchant_ui.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/enchant_ui_02.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/g_back_8b.dat": [
+  1024,
+  1024,
+  "DXT5"
+ ],
+ "picdata/japan_mg_us01.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/japan_mg_us02.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/japan_mg_us03.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/m_minimap_ui_01_8b.dat": [
+  1024,
+  1024,
+  "DXT5"
+ ],
+ "picdata/mine_back.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/monsterbook/monsterbook_ui_01.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/monsterbook/monsterbook_ui_02.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/monsterbook/monsterbook_ui_03.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/newhelp/popup_new_help_01.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/omi_ui_source_01_8b.dat": [
+  1024,
+  1024,
+  "A8R8G8B8"
+ ],
+ "picdata/omi_ui_source_02_8b.dat": [
+  1024,
+  1024,
+  "A8R8G8B8"
+ ],
+ "picdata/omi_ui_source_03_8b.dat": [
+  1024,
+  1024,
+  "A8R8G8B8"
+ ],
+ "picdata/particle2_8b.dat": [
+  1024,
+  1024,
+  "DXT5"
+ ],
+ "picdata/popuppvp/popup_pvp_01.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/popuppvp/popup_pvp_02_8b.dat": [
+  1024,
+  1024,
+  "DXT5"
+ ],
+ "picdata/popuppvp/popup_pvp_03.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/popuppvp/popup_pvp_04.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/popuppvp/popup_pvp_effectpic_01_8b.dat": [
+  1024,
+  1024,
+  "DXT5"
+ ],
+ "picdata/popuppvp/popup_pvp_effectpic_04_8b.dat": [
+  1024,
+  1024,
+  "DXT5"
+ ],
+ "picdata/title_frame.dat": [
+  1024,
+  1024,
+  "A1R5G5B5"
+ ],
+ "picdata/ui_01_8b.dat": [
+  1024,
+  1024,
+  "DXT5"
+ ],
+ "picdata/w_tutorial_ui_01.dat": [
+  1024,
+  1024,
+  "A4R4G4B4"
+ ],
+ "picdata/w_tutorial_ui_02.dat": [
+  1024,
+  1024,
+  "A4R4G4B4"
+ ],
+ "picdata/w_tutorial_ui_03.dat": [
+  1024,
+  1024,
+  "A4R4G4B4"
+ ]
+}

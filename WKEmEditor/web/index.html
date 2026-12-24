@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WKEm editor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23c4157f' d='M1 3h3l2 7 2-5 2 5 2-7h3l-4 11H9L8 11l-1 3H5z'/%3E%3C/svg%3E">
+<script>/* before the first paint, so that night mode doesn't flash white */ try { document.documentElement.dataset.theme = localStorage.getItem('wkem-theme') || 'auto'; } catch {}</script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

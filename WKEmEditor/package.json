@@ -1,0 +1,8 @@
+{
+  "name": "wkem-editor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser editor and repacker for the WonderKing data files",
+  "type": "module",
+  "scripts": { "start": "node server/main.js", "test": "node --test" }
+}
