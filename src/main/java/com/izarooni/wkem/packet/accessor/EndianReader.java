@@ -175,6 +175,6 @@ public class EndianReader {
     }
 
     public float readFloat() {
-        return ((float) ((int) this.readByte() | (int) this.readByte() << 8 | (int) this.readByte() << 16 | (int) this.readByte() << 24));
+        return Float.intBitsToFloat(readInt());
     }
 }
